@@ -196,6 +196,17 @@
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
 }
 
+/* ---------- share the excitement ---------- */
+
+.vm-sharebox { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; justify-content: space-between; }
+.vm-sharebox__copy { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+.vm-sharebox__copy p { margin: 0; max-width: 46ch; color: #e4dbf1; }
+.vm-sharebox__img { flex: 0 1 520px; min-width: 0; width: 100%; height: auto; border-radius: 18px; display: block; }
+.vm-sharebox__img[data-size="story"] { flex-basis: 360px; }
+@media (max-width: 760px) {
+  .vm-sharebox__img, .vm-sharebox__img[data-size="story"] { flex: 1 1 100%; }
+}
+
 /* ---------- sign-up ---------- */
 
 .vm-intro { margin: 0; color: var(--vm-soft); max-width: 62ch; }

@@ -62,6 +62,9 @@
     $('reg-bar').setAttribute('aria-valuenow', String(n));
     $('reg-fill').style.width = `${Math.min(100, (n / s.maxDuos) * 100)}%`;
 
+    // once sign-ups are closed or full, the share images say "Watch live"
+    if (!s.regOpen && window.vibesmasShare) window.vibesmasShare.signupsClosed();
+
     if (!s.regOpen) {
       const full = n >= s.maxDuos;
       $('reg-text').textContent = full
