@@ -22,6 +22,10 @@ Fortnite Zero Build duos tournament on Saturday, December 12, 2026.
 - `/vibesmas/leaderboard`: live standings (refreshes every 30 s). Only
   games published in the admin count. Points: 1st 10, 2nd 8, 3rd 6, 4th 4,
   5th 2, +1 per duo kill; ties go to total kills.
+- **Share the excitement** (`#share` on `/vibesmas`, `js/vibesmas-share.js`):
+  ready-made images in `assets/vibesmas` (square, story, wide). The `-live`
+  versions are used once sign-ups close or fill up. The text is part of the
+  pictures, so remake them if the date, times or prizes change.
 - **Free agents:** on `/vibesmas/signup`, "I need a partner" signs up one
   player (Epic and Discord required, Twitch if they'll stream, optional
   note). Vince pairs two of them in the admin's **Free agents** tab, which

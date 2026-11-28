@@ -18,7 +18,7 @@
 
 <meta property="og:title" content="Vibesmas Tournament · VibesByVince">
 <meta property="og:description" content="Fortnite Zero Build duos for Twitch streamers. Saturday, December 12, 2026. $450 in prizes.">
-<meta property="og:image" content="https://vibesbyvince.com/assets/video/vibesmas-poster.jpg">
+<meta property="og:image" content="https://vibesbyvince.com/assets/vibesmas/vibesmas-wide.jpg">
 <meta property="og:url" content="https://vibesbyvince.com/vibesmas">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,6 +36,7 @@
       <a href="#prizes">Prizes</a>
       <a href="#format">Points</a>
       <a href="#rules">Rules</a>
+      <a href="#share">Share</a>
       <a href="#duos">Duos</a>
       <a href="/vibesmas/leaderboard">Leaderboard</a>
       <a href="/vibesmas/watch">Watch live</a>
@@ -131,6 +132,27 @@
 
   <div class="vm-cane vm-cane--rule" aria-hidden="true"></div>
 
+  <section class="vm-sharebox" id="share" aria-labelledby="share-h">
+    <div class="vm-sharebox__copy">
+      <h2 id="share-h" class="vm-h2">Share the excitement</h2>
+      <p>Post it, story it, drop it in your Discord. The date, times and prizes are all on there.</p>
+      <div class="vm-radios" role="group" aria-label="Image size">
+        <label class="vm-radio"><input type="radio" name="share-size" value="square" checked><span>Square</span></label>
+        <label class="vm-radio"><input type="radio" name="share-size" value="story"><span>Story</span></label>
+        <label class="vm-radio"><input type="radio" name="share-size" value="wide"><span>Wide</span></label>
+      </div>
+      <p class="vm-small" id="share-hint">Best for Instagram and Discord posts.</p>
+      <div class="vm-actions">
+        <button class="vm-btn vm-btn--cane" type="button" id="share-native" hidden>Share image</button>
+        <a class="vm-btn vm-btn--ghost" id="share-save" href="/assets/vibesmas/vibesmas-square.jpg" download="vibesmas-tournament-square.jpg">Save image</a>
+        <button class="vm-btn vm-btn--ghost" type="button" id="share-caption">Copy caption</button>
+      </div>
+      <p class="vm-small" id="share-status" role="status"></p>
+    </div>
+    <img class="vm-sharebox__img" id="share-img" src="/assets/vibesmas/vibesmas-square.jpg" width="1080" height="1080" loading="lazy"
+         alt="Vibesmas Tournament: Saturday, December 12. Fortnite Zero Build duos, 5 games, 21+. 9 AM PST, 10 AM MST, 11 AM CST, 12 PM EST. $450 in prizes: $200 first, $100 second, $50 third, $100 ugliest Christmas sweater. vibesbyvince.com/vibesmas">
+  </section>
+
   <section class="vm-two" id="format">
     <div class="vm-col">
       <h2 class="vm-h2">Format</h2>
@@ -223,6 +245,7 @@
   </footer>
 </main>
 
+<script src="/js/vibesmas-share.js"></script>
 <script src="/js/vibesmas.js"></script>
 <script src="/js/vibesmas-snow.js" defer></script>
 <script src="/js/easter-egg.js" defer></script>
