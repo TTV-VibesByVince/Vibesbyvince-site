@@ -440,3 +440,28 @@
 }
 .vm-snow-btn:hover, .vm-snow-btn[aria-pressed="true"] { color: #fff; }
 .vm-snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ---------- score entry (admin and mods) ---------- */
+.vm-scores { display: flex; flex-direction: column; gap: 14px; }
+.vm-scores p { margin: 0; }
+.vm-sc { border-radius: 20px; border: 1px solid var(--vm-line); background: var(--vm-panel); overflow: hidden; }
+.vm-sc-row { display: grid; grid-template-columns: minmax(150px, 1fr) auto auto 64px minmax(150px, 0.8fr); gap: 14px; align-items: center; padding: 10px 18px; border-top: 1px solid rgba(180, 140, 255, 0.1); }
+.vm-sc-row:focus-within { background: rgba(180, 140, 255, 0.07); }
+.vm-sc-who { min-width: 0; overflow-wrap: anywhere; }
+.vm-sc-who small { display: block; font-size: 13px; color: var(--vm-dim); }
+.vm-sc-field { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--vm-dim); }
+.vm-sc-field .vm-num { width: 72px; }
+.vm-sc-pts { font: 700 20px 'Rajdhani', sans-serif; text-align: right; white-space: nowrap; }
+.vm-sc-status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--vm-dim); min-height: 20px; }
+.vm-sc-status.is-conflict { grid-column: 1 / -1; padding: 10px 12px; border-radius: 12px; background: rgba(245, 196, 81, 0.12); color: #f7dc9a; font-size: 14px; }
+.vm-sc-warn { color: #f7dc9a !important; }
+.vm-sc-missing { font-size: 14px; min-height: 44px; }
+.vm-sc-h { margin: 10px 0 0; font: 700 18px 'Inter', sans-serif; letter-spacing: 0; }
+.vm-sc-hist { max-height: 340px; overflow-y: auto; }
+.vm-mod-login { max-width: 420px; }
+.vm-mod-login .vm-input { font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+.vm-mod-code { margin: 6px 0 12px !important; font: 700 30px 'Rajdhani', sans-serif; letter-spacing: 0.1em; user-select: all; }
+@media (max-width: 760px) {
+  .vm-sc-row { grid-template-columns: auto auto 1fr; padding: 14px; gap: 8px 12px; }
+  .vm-sc-who, .vm-sc-status { grid-column: 1 / -1; }
+}

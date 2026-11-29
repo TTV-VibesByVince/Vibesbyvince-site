@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibesmas Scores · VibesByVince</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08050d">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/vibesmas.css">
+</head>
+<body class="vm-body">
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<main class="vm-page vm-page--tight">
+  <div class="vm-admin-bar">
+    <div class="vm-row" style="align-items:baseline;gap:14px">
+      <h1>Vibesmas scores</h1>
+      <span class="vm-meta" id="who"></span>
+    </div>
+    <div class="vm-row">
+      <a class="vm-pillbtn" href="/vibesmas/leaderboard" target="_blank" rel="noopener">Leaderboard &nearr;</a>
+      <button class="vm-linkbtn" type="button" id="logout" hidden>Log out</button>
+    </div>
+  </div>
+
+  <form class="vm-card vm-mod-login" id="login" hidden>
+    <label class="vm-field" for="code">Your mod code
+      <input class="vm-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXXX-XXXXX">
+    </label>
+    <p class="vm-flash vm-flash--warn" id="login-error" role="alert" hidden></p>
+    <button class="vm-btn" type="submit" id="login-btn">Log in</button>
+  </form>
+
+  <section id="scores" class="vm-scores" aria-label="Enter scores" hidden></section>
+</main>
+
+<script src="/js/vibesmas-scores.js"></script>
+<script src="/js/vibesmas-mod.js"></script>
+</body>
+</html>

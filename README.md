@@ -57,6 +57,13 @@ Fortnite Zero Build duos tournament on Saturday, December 12, 2026.
   enter each game's placements and kills, publish games, set the status
   (before / live / 24-hour review / final), the game in progress and the
   ugly Christmas sweater contest winner. Activity log on the side.
+- `/vibesmas/mod` - score entry for mods. Vince makes each mod a code in the
+  admin's Mods tab (stored only as a hash, shown once, removable, expires
+  after Dec 14). Codes can only enter and publish scores; ten wrong codes
+  from one connection lock it out for 15 minutes. Several people can score
+  at once: each duo saves on its own, and a score changed by someone else
+  asks before it's replaced. Code: `worker/vibesmas-scores.js`,
+  `js/vibesmas-scores.js` (also used by the admin), `js/vibesmas-mod.js`.
 - Code: `worker/vibesmas.js` (tables `vibesmas_*` in the same D1 database,
   created automatically), `vibesmas.html`, `vibesmas/*.html`,
   `js/vibesmas*.js`, `css/vibesmas.css`. Tournament dates and the duo cap
