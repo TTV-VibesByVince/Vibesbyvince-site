@@ -10,8 +10,12 @@
 //   GET    /api/vibesmas/admin/state
 //   POST   /api/vibesmas/admin/duo       approve / decline / reset / delete,
 //                                        edit a team, remove one player
-//   POST   /api/vibesmas/admin/scores    save or publish one game's results
+//   GET    /api/vibesmas/admin/scorestate, POST score / publish (one duo's
+//                                        result, one game; vibesmas-scores.js)
+//   GET    /api/vibesmas/admin/mods      mod codes; POST adds or removes one
 //   POST   /api/vibesmas/admin/settings  phase, current game, outfit winner
+//
+// Mods (with a code): /api/vibesmas/mod/login, scorestate, score, publish
 //
 // Each duo gets a random private key when it signs up. Only a hash of the
 // key is stored, so the key in the duo's status link can't be recovered
@@ -25,6 +29,7 @@
 import { db, requireAdmin, getSetting, setSetting, json } from './calendar.js';
 import { appConfigured, appHelix } from './twitch-app.js';
 import { proxied } from './streamteams.js';
+import { scoreTables, modsRoute, modRoute, scoreRoute } from './vibesmas-scores.js';
 
 export const TOURNAMENT = {
   start: '2026-12-12T17:00:00Z', // 9:00 AM PST / 10:00 AM MST
@@ -99,6 +104,7 @@ async function vdb(env) {
     try {
       await d.prepare('ALTER TABLE vibesmas_duos ADD COLUMN checked_in_at TEXT').run();
     } catch {}
+    await scoreTables(d);
     ready = true;
   }
   return d;
@@ -120,6 +126,12 @@ export async function handleVibesmas(request, env, url, ctx) {
 
     const d = await vdb(env);
     if (!d) return json({ error: 'db_not_configured' }, 503);
+
+    if (path.startsWith('/api/vibesmas/mod/')) {
+      const bad = method === 'GET' ? null : sameOrigin(request, url);
+      if (bad) return bad;
+      return await modRoute(request, env, url, d, scoreOpts(d));
+    }
 
     if (path === '/api/vibesmas' && method === 'GET') return await publicState(env, d, ctx);
     if (path === '/api/vibesmas/signup' && method === 'POST') {
@@ -185,6 +197,16 @@ function regOpen(now = Date.now()) {
 
 async function log(d, actor, text) {
   await d.prepare('INSERT INTO vibesmas_log (at, actor, text) VALUES (?, ?, ?)').bind(nowIso(), actor, text).run();
+}
+
+// What the score routes (vibesmas-scores.js) need from here.
+function scoreOpts(d) {
+  return {
+    gameCount: TOURNAMENT.games,
+    phase: async () => (await readSettings(d)).phase,
+    purge: purgePublic,
+    log: (actor, text) => log(d, actor, text),
+  };
 }
 
 async function approvedCount(d) {
@@ -883,43 +905,10 @@ async function adminRoute(request, env, url, d, admin) {
     return json({ ok: true });
   }
 
-  if (sub === 'scores' && request.method === 'POST') {
-    const b = (await readJson(request)) || {};
-    const game = Number(b.game);
-    if (!Number.isInteger(game) || game < 1 || game > TOURNAMENT.games) return json({ error: 'bad_game' }, 400);
-    const rows = Array.isArray(b.rows) ? b.rows : [];
-    const { results: approved } = await d.prepare("SELECT id FROM vibesmas_duos WHERE status = 'approved'").all();
-    const ids = new Set((approved || []).map((r) => r.id));
-    const seen = new Set();
-    const clean_ = [];
-    for (const r of rows) {
-      const id = Number(r.id);
-      if (!ids.has(id)) continue;
-      if (r.placement === '' || r.placement === null || r.placement === undefined) continue;
-      const placement = Number(r.placement);
-      const kills = Number(r.kills || 0);
-      if (!Number.isInteger(placement) || placement < 1 || placement > 100) return json({ error: 'bad_placement', id }, 400);
-      if (!Number.isInteger(kills) || kills < 0 || kills > 99) return json({ error: 'bad_kills', id }, 400);
-      if (seen.has(placement)) return json({ error: 'duplicate_placement', placement }, 400);
-      seen.add(placement);
-      clean_.push({ id, placement, kills });
-    }
-    const t = nowIso();
-    const stmts = [d.prepare('DELETE FROM vibesmas_scores WHERE game = ?').bind(game)];
-    for (const r of clean_) {
-      stmts.push(d.prepare('INSERT INTO vibesmas_scores (game, duo_id, placement, kills) VALUES (?, ?, ?, ?)').bind(game, r.id, r.placement, r.kills));
-    }
-    const publish = b.publish === true ? 1 : b.publish === false ? 0 : null;
-    if (publish === null) {
-      stmts.push(d.prepare('INSERT INTO vibesmas_games (game, published, updated_at) VALUES (?, 0, ?) ON CONFLICT(game) DO UPDATE SET updated_at = excluded.updated_at').bind(game, t));
-    } else {
-      stmts.push(d.prepare('INSERT INTO vibesmas_games (game, published, updated_at) VALUES (?, ?, ?) ON CONFLICT(game) DO UPDATE SET published = excluded.published, updated_at = excluded.updated_at').bind(game, publish, t));
-    }
-    await d.batch(stmts);
-    await log(d, actor, publish === 1 ? `published game ${game}` : publish === 0 ? `unpublished game ${game}` : `saved a draft of game ${game}`);
-    await purgePublic();
-    return json({ ok: true });
-  }
+  if (sub === 'mods') return await modsRoute(request, d, (text) => log(d, actor, text));
+
+  const scored = await scoreRoute(request, sub, d, { ...scoreOpts(d), actor: 'Vince' });
+  if (scored) return scored;
 
   if (sub === 'settings' && request.method === 'POST') {
     const b = (await readJson(request)) || {};

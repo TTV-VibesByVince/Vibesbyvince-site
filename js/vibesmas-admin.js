@@ -5,10 +5,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const API = '/api/vibesmas/admin';
-  const PTS = { 1: 10, 2: 8, 3: 6, 4: 4, 5: 2 };
   let S = null;
   let filter = 'pending';
-  let game = null;
 
   const ERRORS = {
     started: "The tournament has started, so players can't be removed. No substitutes once it starts.",
@@ -31,7 +29,12 @@
     db_not_configured: 'The database isn’t connected (D1 binding "DB").',
     bad_origin: 'That request was blocked. Reload the page and try again.',
     full: 'All 40 spots are taken. Remove or decline a duo first.',
-    duplicate_placement: 'Two duos have the same placement. Fix it before saving.',
+    duplicate_placement: 'Two duos have the same place. Fix it before publishing.',
+    no_scores: "This game doesn't have any scores yet.",
+    duo_gone: "This duo isn't approved anymore.",
+    mod_name: "Enter the mod's name (24 characters at most).",
+    mod_taken: 'That mod already has a code. Remove it first to make a new one.',
+    too_many_mods: 'You can have 10 mods at most.',
     bad_placement: 'Placements must be whole numbers from 1 to 100.',
     bad_kills: 'Kills must be whole numbers from 0 to 99.',
   };
@@ -54,7 +57,12 @@
     try {
       data = await res.json();
     } catch {}
-    if (!res.ok) throw new Error(ERRORS[data && data.error] || (data && data.message) || `Error ${res.status}`);
+    if (!res.ok) {
+      const err = new Error(ERRORS[data && data.error] || (data && data.message) || `Error ${res.status}`);
+      err.code = data && data.error;
+      err.data = data;
+      throw err;
+    }
     return data;
   }
 
@@ -80,12 +88,16 @@
     }
   }
 
+  const scores = window.vibesmasScores($('pane-scores'), api);
+
   // ---------- tabs ----------
 
   document.querySelectorAll('[data-tab]').forEach((b) =>
     b.addEventListener('click', () => {
       document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-      ['approvals', 'agents', 'scores', 'results'].forEach((t) => ($(`pane-${t}`).hidden = t !== b.dataset.tab));
+      ['approvals', 'agents', 'scores', 'results', 'mods'].forEach((t) => ($(`pane-${t}`).hidden = t !== b.dataset.tab));
+      if (b.dataset.tab === 'scores') scores.start();
+      if (b.dataset.tab === 'mods') loadMods();
     }),
   );
   document.querySelectorAll('[data-filter]').forEach((b) =>
@@ -407,121 +419,77 @@
     $('tab-approvals').textContent = n('pending') ? `Approvals (${n('pending')})` : 'Approvals';
   }
 
-  // ---------- scores ----------
+  // ---------- mods ----------
 
-  function gameInfo(g) {
-    return S.games.find((x) => x.game === g);
+  let newCode = '';
+  function showCode(name, code) {
+    newCode = code || '';
+    $('mod-new').hidden = !code;
+    $('mod-new-text').textContent = code ? `${name}'s code:` : '';
+    $('mod-code').textContent = newCode;
   }
 
-  function renderGameSelect() {
-    const sel = $('game');
-    sel.textContent = '';
-    for (let g = 1; g <= S.games_total; g++) {
-      const info = gameInfo(g);
-      const o = el('option', '', `Game ${g}${info ? (info.published ? ' · published' : ' · draft') : ''}`);
-      o.value = String(g);
-      sel.append(o);
-    }
-    if (!game) {
-      const firstOpen = [...Array(S.games_total).keys()].map((i) => i + 1).find((g) => !(gameInfo(g) && gameInfo(g).published));
-      game = S.currentGame || firstOpen || 1;
-    }
-    sel.value = String(game);
-  }
-  $('game').addEventListener('change', () => {
-    game = Number($('game').value);
-    renderScores();
-  });
-
-  function checkScores() {
-    const places = new Map();
-    let dupes = false;
-    $('score-rows').querySelectorAll('tr').forEach((tr) => {
-      const p = tr.querySelector('[data-k="placement"]');
-      const k = tr.querySelector('[data-k="kills"]');
-      const pv = p.value === '' ? null : Number(p.value);
-      const kv = k.value === '' ? 0 : Number(k.value);
-      tr.querySelector('.total').textContent = pv ? (PTS[pv] || 0) + kv : '–';
-      p.removeAttribute('aria-invalid');
-      if (pv) {
-        if (places.has(pv)) {
-          dupes = true;
-          p.setAttribute('aria-invalid', 'true');
-          places.get(pv).setAttribute('aria-invalid', 'true');
-        } else places.set(pv, p);
-      }
-    });
-    $('score-warn').textContent = dupes ? 'Two duos have the same placement. Fix it before saving.' : '';
-    return !dupes;
-  }
-
-  function renderScores() {
-    const body = $('score-rows');
-    body.textContent = '';
-    const approved = S.duos.filter((d) => d.status === 'approved');
-    const saved = new Map(S.scores.filter((s) => s.game === game).map((s) => [s.duo_id, s]));
-    approved.forEach((d) => {
-      const tr = el('tr');
-      tr.dataset.id = d.id;
-      const th = el('th', '', d.name);
-      th.scope = 'row';
-      th.style.padding = '10px 8px 10px 20px';
-      const s = saved.get(d.id);
-      const mk = (k, val, max) => {
-        const td = el('td');
-        const i = el('input', 'vm-num');
-        i.type = 'number';
-        i.min = k === 'placement' ? '1' : '0';
-        i.max = String(max);
-        i.inputMode = 'numeric';
-        i.dataset.k = k;
-        i.value = val === undefined || val === null ? '' : String(val);
-        i.setAttribute('aria-label', `${d.name} ${k === 'placement' ? 'placement' : 'kills'}`);
-        i.addEventListener('input', checkScores);
-        td.append(i);
-        return td;
-      };
-      tr.append(th, mk('placement', s && s.placement, 100), mk('kills', s ? s.kills : '', 99), el('td', 'total', '–'));
-      body.append(tr);
-    });
-    if (!approved.length) {
-      const tr = el('tr');
-      const td = el('td', '', 'Approve some duos first.');
-      td.colSpan = 4;
-      td.style.padding = '18px 20px';
-      tr.append(td);
-      body.append(tr);
-    }
-    const info = gameInfo(game);
-    $('game-state').textContent = info ? (info.published ? `Published · last saved ${when(info.updated_at)}` : `Draft · last saved ${when(info.updated_at)}`) : 'Not scored yet';
-    $('publish').textContent = info && info.published ? `Update game ${game}` : `Publish game ${game}`;
-    $('unpublish').hidden = !(info && info.published);
-    // once a game is public, saving always updates the public scores
-    $('save-draft').hidden = !!(info && info.published);
-    checkScores();
-  }
-
-  function readScores() {
-    return [...$('score-rows').querySelectorAll('tr[data-id]')].map((tr) => ({
-      id: Number(tr.dataset.id),
-      placement: tr.querySelector('[data-k="placement"]').value,
-      kills: tr.querySelector('[data-k="kills"]').value || 0,
-    }));
-  }
-
-  async function saveScores(publish) {
-    if (!checkScores()) return;
+  async function loadMods() {
     try {
-      await api('scores', { game, rows: readScores(), publish });
-      flash(publish === true ? `Game ${game} is live on the leaderboard.` : publish === false ? `Game ${game} is hidden from the leaderboard.` : `Game ${game} draft saved.`);
-      await load();
+      const { mods } = await api('mods');
+      const list = $('mod-list');
+      list.textContent = '';
+      mods.forEach((m) => {
+        const card = el('article', 'vm-card');
+        const row = el('div', 'vm-row');
+        row.style.justifyContent = 'space-between';
+        const who = el('div');
+        who.append(el('b', '', m.name), el('div', 'vm-small', m.last_login_at ? `Last logged in ${when(m.last_login_at)}` : "Hasn't logged in yet"));
+        const del = el('button', 'vm-linkbtn vm-bad', 'Remove');
+        del.type = 'button';
+        del.addEventListener('click', async () => {
+          if (del.textContent === 'Remove') {
+            del.textContent = `Yes, remove ${m.name}`;
+            setTimeout(() => (del.textContent = 'Remove'), 5000);
+            return;
+          }
+          try {
+            await api('mods', { action: 'remove', id: m.id });
+            showCode();
+            flash(`${m.name}'s code no longer works.`);
+            await loadMods();
+            load();
+          } catch (err) {
+            fail(err);
+          }
+        });
+        row.append(who, del);
+        card.append(row);
+        list.append(card);
+      });
+      $('mod-empty').hidden = mods.length > 0;
     } catch (err) {
       fail(err);
     }
   }
-  $('publish').addEventListener('click', () => saveScores(true));
-  $('save-draft').addEventListener('click', () => saveScores(undefined));
-  $('unpublish').addEventListener('click', () => saveScores(false));
+
+  $('mod-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const out = await api('mods', { action: 'add', name: $('mod-name').value });
+      $('mod-name').value = '';
+      showCode(out.name, out.code);
+      await loadMods();
+      load();
+    } catch (err) {
+      fail(err);
+    }
+  });
+  async function copy(text, done) {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(done);
+    } catch {
+      fail(new Error("Couldn't copy. Select the code and copy it yourself."));
+    }
+  }
+  $('mod-copy-link').addEventListener('click', () => copy(`${location.origin}/vibesmas/mod#code=${newCode}`, 'Login link copied.'));
+  $('mod-copy-code').addEventListener('click', () => copy(newCode, 'Code copied.'));
 
   // ---------- results ----------
 
@@ -584,8 +552,6 @@
       $('signed-in').textContent = data.signedIn === 'local-dev' ? 'Local test mode' : `Signed in as ${data.signedIn}`;
       renderDuos();
       renderAgents();
-      renderGameSelect();
-      renderScores();
       renderResults();
       renderLog();
     } catch (err) {

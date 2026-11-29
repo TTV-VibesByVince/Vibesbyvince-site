@@ -37,6 +37,7 @@
     <button class="vm-tab" type="button" role="tab" data-tab="agents" aria-selected="false" id="tab-agents">Free agents</button>
     <button class="vm-tab" type="button" role="tab" data-tab="scores" aria-selected="false">Enter scores</button>
     <button class="vm-tab" type="button" role="tab" data-tab="results" aria-selected="false">Results</button>
+    <button class="vm-tab" type="button" role="tab" data-tab="mods" aria-selected="false">Mods</button>
   </div>
 
   <div class="vm-split">
@@ -74,26 +75,28 @@
       </section>
 
       <!-- scores -->
-      <section id="pane-scores" aria-label="Enter scores" hidden style="display:flex;flex-direction:column;gap:14px">
-        <div class="vm-row" style="justify-content:space-between">
-          <label class="vm-row" style="font-weight:600">Game
-            <select class="vm-select" id="game" style="width:auto;min-height:44px"></select>
-          </label>
-          <span class="vm-small" id="game-state"></span>
-        </div>
-        <p class="vm-small">Enter each duo's placement and total duo kills from their screenshots. Leave placement empty for a duo that didn't play. Points add up as you type. Nothing goes public until you publish.</p>
-        <div class="vm-tablewrap">
-          <table class="vm-table" style="min-width:560px">
-            <thead><tr><th scope="col">Duo</th><th scope="col">Placement</th><th scope="col">Duo kills</th><th scope="col" class="num">Points</th></tr></thead>
-            <tbody id="score-rows"></tbody>
-          </table>
-        </div>
-        <div class="vm-row">
-          <button class="vm-btn" type="button" id="publish">Publish game</button>
-          <button class="vm-btn vm-btn--ghost" type="button" id="save-draft">Save draft</button>
-          <button class="vm-linkbtn" type="button" id="unpublish" hidden>Unpublish</button>
-          <span class="vm-small" id="score-warn" style="color:#f7dc9a !important"></span>
-        </div>
+      <section id="pane-scores" class="vm-scores" aria-label="Enter scores" hidden></section>
+
+      <!-- mods -->
+      <section id="pane-mods" class="vm-scores" aria-label="Mods" hidden>
+        <p style="margin:0">Give each mod their own code. They can enter and publish scores, and nothing else. All codes stop working after December 14.</p>
+        <form class="vm-card" id="mod-form">
+          <div class="vm-row">
+            <input class="vm-input" id="mod-name" maxlength="24" placeholder="Mod's name" aria-label="Mod's name" autocomplete="off">
+            <button class="vm-btn vm-btn--small" type="submit">Make a code</button>
+          </div>
+          <div id="mod-new" role="status" hidden>
+            <p style="margin:0" id="mod-new-text"></p>
+            <p class="vm-mod-code" id="mod-code"></p>
+            <div class="vm-row">
+              <button class="vm-btn vm-btn--small" type="button" id="mod-copy-link">Copy login link</button>
+              <button class="vm-btn vm-btn--ghost vm-btn--small" type="button" id="mod-copy-code">Copy code</button>
+            </div>
+            <p class="vm-small" style="margin:10px 0 0">Send it privately. It's only shown this once. If it's lost, remove the mod and make a new code.</p>
+          </div>
+        </form>
+        <div id="mod-list" style="display:flex;flex-direction:column;gap:12px"></div>
+        <p class="vm-empty" id="mod-empty" hidden>No mods yet.</p>
       </section>
 
       <!-- results -->
@@ -129,6 +132,7 @@
   </div>
 </main>
 
+<script src="/js/vibesmas-scores.js"></script>
 <script src="/js/vibesmas-admin.js"></script>
 </body>
 </html>
