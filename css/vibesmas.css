@@ -465,3 +465,4 @@
   .vm-sc-row { grid-template-columns: auto auto 1fr; padding: 14px; gap: 8px 12px; }
   .vm-sc-who, .vm-sc-status { grid-column: 1 / -1; }
 }
+.vm-link-once { font-size: 16px; letter-spacing: 0; overflow-wrap: anywhere; font-family: 'Inter', sans-serif; font-weight: 600; }

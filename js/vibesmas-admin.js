@@ -264,10 +264,14 @@
     return Date.now() >= Date.parse(S.start);
   }
 
-  // Inline form for changing a team's name, players and streamer.
-  function editCard(d) {
+  // Inline form for changing a team's name, players and streamer. With no
+  // team (d = null) it adds a new one.
+  function editCard(d, done) {
+    const adding = !d;
+    d = d || { name: '', streams: 'p1', p1: {}, p2: {} };
     const card = el('article', 'vm-card');
-    card.append(el('b', '', `Edit ${d.name}`));
+    card.append(el('b', '', adding ? 'Add a team' : `Edit ${d.name}`));
+    if (adding) card.append(el('p', 'vm-small', "It's approved straight away. Afterwards you get the team's status link to send them, so they can check in."));
     const form = el('form', 'vm-form');
     form.style.gap = '16px';
     form.noValidate = true;
@@ -303,11 +307,11 @@
     const err = el('p', 'vm-flash vm-flash--warn');
     err.hidden = true;
     const row = el('div', 'vm-row');
-    const save = el('button', 'vm-btn vm-btn--small', 'Save changes');
+    const save = el('button', 'vm-btn vm-btn--small', adding ? 'Add team' : 'Save changes');
     save.type = 'submit';
     const cancel = el('button', 'vm-linkbtn', 'Cancel');
     cancel.type = 'button';
-    cancel.addEventListener('click', () => card.replaceWith(duoCard(d)));
+    cancel.addEventListener('click', () => (adding ? done() : card.replaceWith(duoCard(d))));
     row.append(save, cancel);
     form.append(err, row);
     form.addEventListener('submit', async (e) => {
@@ -320,8 +324,14 @@
         p2: { epic: v('p2-epic'), twitch: v('p2-twitch'), discord: v('p2-discord') },
       };
       try {
-        await api('duo', { id: d.id, action: 'edit', duo });
-        flash(`${duo.name} saved.`);
+        if (adding) {
+          const out = await api('add', { duo });
+          done(out);
+          flash(`${out.name} added and approved.`);
+        } else {
+          await api('duo', { id: d.id, action: 'edit', duo });
+          flash(`${duo.name} saved.`);
+        }
         await load();
       } catch (e2) {
         err.textContent = e2.message;
@@ -331,6 +341,49 @@
     card.append(form);
     return card;
   }
+
+  // ---------- add a team ----------
+
+  function closeAdd(out) {
+    const box = $('add-team');
+    box.textContent = '';
+    $('add-btn').hidden = false;
+    if (!out) return;
+    // show the new team's status link once, to send to them (kept until
+    // Done, even if another team is started)
+    const link = `${location.origin}/vibesmas/signup#k=${out.token}`;
+    const card = el('div', 'vm-card');
+    card.append(
+      el('b', '', `${out.name} is in.`),
+      el('p', 'vm-small', "Send them this status link privately. It's where they check in on tournament day. It's only shown this once."),
+    );
+    const code = el('p', 'vm-mod-code vm-link-once', link);
+    const row = el('div', 'vm-row');
+    const copy = el('button', 'vm-btn vm-btn--small', 'Copy link');
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        flash('Status link copied.');
+      } catch {
+        fail(new Error("Couldn't copy. Select the link and copy it yourself."));
+      }
+    });
+    const ok = el('button', 'vm-linkbtn', 'Done');
+    ok.type = 'button';
+    ok.addEventListener('click', () => card.remove());
+    row.append(copy, ok);
+    card.append(code, row);
+    $('add-links').prepend(card);
+  }
+
+  $('add-btn').addEventListener('click', () => {
+    $('add-btn').hidden = true;
+    const box = $('add-team');
+    box.textContent = '';
+    box.append(editCard(null, closeAdd));
+    box.querySelector('input').focus();
+  });
 
   // ---------- free agents ----------
 

@@ -46,7 +46,10 @@
       <!-- approvals -->
       <section id="pane-approvals" aria-label="Approvals" style="display:flex;flex-direction:column;gap:14px">
         <div class="vm-row" style="justify-content:space-between">
-          <p style="margin:0" id="counts"></p>
+          <div class="vm-row">
+            <p style="margin:0" id="counts"></p>
+            <button class="vm-btn vm-btn--small" type="button" id="add-btn">+ Add a team</button>
+          </div>
           <div class="vm-filter" role="group" aria-label="Show">
             <button class="vm-tab" type="button" data-filter="pending" aria-pressed="true">Waiting</button>
             <button class="vm-tab" type="button" data-filter="approved" aria-pressed="false">Approved</button>
@@ -55,6 +58,8 @@
             <button class="vm-tab" type="button" data-filter="all" aria-pressed="false">All</button>
           </div>
         </div>
+        <div id="add-links" style="display:flex;flex-direction:column;gap:14px"></div>
+        <div id="add-team"></div>
         <div id="duo-list" style="display:flex;flex-direction:column;gap:14px"></div>
         <p class="vm-empty" id="duo-empty" hidden></p>
       </section>
