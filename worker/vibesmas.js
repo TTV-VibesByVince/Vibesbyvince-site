@@ -8,6 +8,8 @@
 //   DELETE /api/vibesmas/status?t=…      withdraw it
 // Admin (Cloudflare Access + the same checks as the calendar admin):
 //   GET    /api/vibesmas/admin/state
+//   POST   /api/vibesmas/admin/add       Vince adds a team himself (approved,
+//                                        works after sign-ups close)
 //   POST   /api/vibesmas/admin/duo       approve / decline / reset / delete,
 //                                        edit a team, remove one player
 //   GET    /api/vibesmas/admin/scorestate, POST score / publish (one duo's
@@ -855,6 +857,30 @@ async function adminRoute(request, env, url, d, admin) {
     }
     await purgePublic();
     return json({ ok: true });
+  }
+
+  if (sub === 'add' && request.method === 'POST') {
+    // Vince adds a team himself, even after sign-ups close. It's approved
+    // straight away and gets its own status link (for check-in) to send them.
+    const b = (await readJson(request)) || {};
+    const v = validateDuo({ ...(b.duo || {}), age21: true, streamVod: true, rules: true });
+    if (v.error) return json(v, 400);
+    const x = v.duo;
+    if ((await approvedCount(d)) >= TOURNAMENT.maxDuos) return json({ error: 'full' }, 409);
+    const conflict = await checkConflicts(d, x);
+    if (conflict) return json(conflict, 409);
+    const tw = await checkTwitch(env, x);
+    if (tw) return json(tw, 400);
+    const token = newToken();
+    const t = nowIso();
+    await d
+      .prepare(`INSERT INTO vibesmas_duos (name, status, streams, p1_epic, p1_twitch, p1_discord, p2_epic, p2_twitch, p2_discord, token_hash, created_at, updated_at)
+        VALUES (?, 'approved', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(x.name, x.streams, x.p1_epic, x.p1_twitch, x.p1_discord, x.p2_epic, x.p2_twitch, x.p2_discord, await sha256Hex(token), t, t)
+      .run();
+    await log(d, actor, `added ${x.name}`);
+    await purgePublic();
+    return json({ ok: true, name: x.name, token }, 201);
   }
 
   if (sub === 'pair' && request.method === 'POST') {

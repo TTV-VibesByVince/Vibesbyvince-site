@@ -49,7 +49,9 @@ Fortnite Zero Build duos tournament on Saturday, December 12, 2026.
   off by default and hidden for reduced motion.
 - `/vibesmas/overlay`: OBS browser source (1920×1080, transparent).
   `?rows=5` sets how many duos show (3–10), `&side=left` moves the panel.
-- `/vibesmas/admin`: approve / decline (with a note the duo sees),
+- `/vibesmas/admin`: add a team yourself (approved straight away, also after
+  sign-ups close; shows the team's status link once to send them),
+  approve / decline (with a note the duo sees),
   mark or undo check-ins (and filter "Not checked in"),
   edit a team (name, players, who streams), remove one player before the
   tournament starts (the team is split and the other player goes back to
