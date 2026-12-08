@@ -5,6 +5,10 @@
 // own with a "rev" that changes on every save, so people scoring at the same
 // time can't overwrite each other without seeing it first.
 //
+// Split storm: a game can have 1 to MAX_CIRCLES circles, each with its own
+// winner. Up to that many duos can share 1st place (10 points each); every
+// other place stays unique, as the end-of-match screens show it.
+//
 // Mods sign in with a code Vince creates in the admin. Only a hash of each
 // code is stored. A code can only read and write scores, stops working when
 // Vince removes it, and expires on its own at MOD_CODES_END.
@@ -15,6 +19,7 @@ export const MOD_CODES_END = '2026-12-15T07:00:00Z'; // end of Dec 14, MST
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
 const CODE_LENGTH = 10;
 const MAX_MODS = 10;
+export const MAX_CIRCLES = 4;
 const MAX_FAILS = 10; // wrong codes per connection…
 const FAIL_WINDOW_MS = 15 * 60000; // …in this long
 
@@ -37,9 +42,13 @@ export async function scoreTables(d) {
       text TEXT NOT NULL
     )`),
   ]);
-  for (const col of ['rev INTEGER NOT NULL DEFAULT 1', 'by_name TEXT']) {
+  for (const [table, col] of [
+    ['vibesmas_scores', 'rev INTEGER NOT NULL DEFAULT 1'],
+    ['vibesmas_scores', 'by_name TEXT'],
+    ['vibesmas_games', 'circles INTEGER NOT NULL DEFAULT 1'],
+  ]) {
     try {
-      await d.prepare(`ALTER TABLE vibesmas_scores ADD COLUMN ${col}`).run();
+      await d.prepare(`ALTER TABLE ${table} ADD COLUMN ${col}`).run();
     } catch {}
   }
 }
@@ -144,13 +153,14 @@ export async function scoreRoute(request, sub, d, opts) {
     const [duos, scores, games, log, phase] = await Promise.all([
       d.prepare("SELECT id, name, p1_epic, p2_epic FROM vibesmas_duos WHERE status = 'approved' ORDER BY name COLLATE NOCASE").all(),
       d.prepare('SELECT game, duo_id, placement, kills, rev, by_name FROM vibesmas_scores').all(),
-      d.prepare('SELECT game, published FROM vibesmas_games').all(),
+      d.prepare('SELECT game, published, circles FROM vibesmas_games').all(),
       d.prepare('SELECT id, at, actor, text FROM vibesmas_score_log ORDER BY id DESC LIMIT 40').all(),
       opts.phase(),
     ]);
     return json({
       me: opts.actor,
       gameCount: opts.gameCount,
+      maxCircles: MAX_CIRCLES,
       locked: !!opts.isMod && phase === 'final',
       duos: duos.results || [],
       scores: scores.results || [],
@@ -159,22 +169,54 @@ export async function scoreRoute(request, sub, d, opts) {
     });
   }
 
-  if ((sub !== 'score' && sub !== 'publish') || method !== 'POST') return null;
+  if (!['score', 'publish', 'circles'].includes(sub) || method !== 'POST') return null;
   if (opts.isMod && (await opts.phase()) === 'final') return json({ error: 'final' }, 403);
   const b = await body(request);
   const game = Number(b.game);
   if (!Number.isInteger(game) || game < 1 || game > opts.gameCount) return json({ error: 'bad_game' }, 400);
   const slog = (text) => d.prepare('INSERT INTO vibesmas_score_log (at, actor, text) VALUES (?, ?, ?)').bind(nowIso(), opts.actor, text).run();
 
+  const gameRow = await d.prepare('SELECT published, circles FROM vibesmas_games WHERE game = ?').bind(game).first();
+  // places this game's scores take; null when they can't all be right
+  const placesProblem = async (circles) => {
+    const { results } = await d
+      .prepare("SELECT s.placement FROM vibesmas_scores s JOIN vibesmas_duos d ON d.id = s.duo_id AND d.status = 'approved' WHERE s.game = ?")
+      .bind(game)
+      .all();
+    const winners = results.filter((r) => r.placement === 1).length;
+    const others = results.filter((r) => r.placement !== 1).map((r) => r.placement);
+    if (winners > circles) return { error: 'too_many_winners', winners, circles, count: results.length };
+    if (new Set(others).size !== others.length) return { error: 'duplicate_placement', count: results.length };
+    return { count: results.length };
+  };
+
+  if (sub === 'circles') {
+    const circles = Number(b.circles);
+    if (!Number.isInteger(circles) || circles < 1 || circles > MAX_CIRCLES) return json({ error: 'bad_circles' }, 400);
+    const before = (gameRow && gameRow.circles) || 1;
+    if (circles === before) return json({ ok: true });
+    // a public game must stay valid: no fewer circles than it has winners
+    if (gameRow && gameRow.published) {
+      const check = await placesProblem(circles);
+      if (check.error === 'too_many_winners') return json(check, 409);
+    }
+    await d
+      .prepare('INSERT INTO vibesmas_games (game, published, circles, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(game) DO UPDATE SET circles = excluded.circles, updated_at = excluded.updated_at')
+      .bind(game, circles, nowIso())
+      .run();
+    const text = `set game ${game} to ${circles} storm circle${circles === 1 ? '' : 's'} (was ${before})`;
+    await slog(text);
+    await opts.log(opts.actor, text);
+    await opts.purge();
+    return json({ ok: true });
+  }
+
   if (sub === 'publish') {
     const on = b.publish === true;
     if (on) {
-      const { results } = await d
-        .prepare("SELECT s.placement FROM vibesmas_scores s JOIN vibesmas_duos d ON d.id = s.duo_id AND d.status = 'approved' WHERE s.game = ?")
-        .bind(game)
-        .all();
-      if (!results.length) return json({ error: 'no_scores' }, 409);
-      if (new Set(results.map((r) => r.placement)).size !== results.length) return json({ error: 'duplicate_placement' }, 409);
+      const check = await placesProblem((gameRow && gameRow.circles) || 1);
+      if (!check.count) return json({ error: 'no_scores' }, 409);
+      if (check.error) return json(check, 409);
     }
     await d
       .prepare('INSERT INTO vibesmas_games (game, published, updated_at) VALUES (?, ?, ?) ON CONFLICT(game) DO UPDATE SET published = excluded.published, updated_at = excluded.updated_at')

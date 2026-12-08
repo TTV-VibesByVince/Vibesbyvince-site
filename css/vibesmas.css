@@ -456,6 +456,7 @@
 .vm-sc-status.is-conflict { grid-column: 1 / -1; padding: 10px 12px; border-radius: 12px; background: rgba(245, 196, 81, 0.12); color: #f7dc9a; font-size: 14px; }
 .vm-sc-warn { color: #f7dc9a !important; }
 .vm-sc-missing { font-size: 14px; min-height: 44px; }
+.vm-sc-circles { font-size: 14px; color: var(--vm-dim); gap: 8px; }
 .vm-sc-h { margin: 10px 0 0; font: 700 18px 'Inter', sans-serif; letter-spacing: 0; }
 .vm-sc-hist { max-height: 340px; overflow-y: auto; }
 .vm-mod-login { max-width: 420px; }
