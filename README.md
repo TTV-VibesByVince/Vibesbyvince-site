@@ -64,7 +64,9 @@ Fortnite Zero Build duos tournament on Saturday, December 12, 2026.
   after Dec 14). Codes can only enter and publish scores; ten wrong codes
   from one connection lock it out for 15 minutes. Several people can score
   at once: each duo saves on its own, and a score changed by someone else
-  asks before it's replaced. Code: `worker/vibesmas-scores.js`,
+  asks before it's replaced. Each game has a Storm circles setting (1-4):
+  when the storm splits, up to that many duos can share 1st (10 points each);
+  every other place stays unique. Code: `worker/vibesmas-scores.js`,
   `js/vibesmas-scores.js` (also used by the admin), `js/vibesmas-mod.js`.
 - Code: `worker/vibesmas.js` (tables `vibesmas_*` in the same D1 database,
   created automatically), `vibesmas.html`, `vibesmas/*.html`,

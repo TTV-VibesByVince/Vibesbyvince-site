@@ -488,11 +488,14 @@ async function publicState(env, d, ctx) {
   const [{ results: duos }, { results: scores }, { results: games }, settings, lookingRow] = await Promise.all([
     d.prepare("SELECT * FROM vibesmas_duos WHERE status = 'approved' ORDER BY created_at").all(),
     d.prepare('SELECT * FROM vibesmas_scores').all(),
-    d.prepare('SELECT game FROM vibesmas_games WHERE published = 1').all(),
+    d.prepare('SELECT game, circles FROM vibesmas_games WHERE published = 1').all(),
     readSettings(d),
     d.prepare("SELECT COUNT(*) AS n FROM vibesmas_solo WHERE status = 'looking'").first(),
   ]);
   const published = (games || []).map((g) => g.game).sort((a, b) => a - b);
+  // games where the storm split: { "2": 3 } = game 2 had 3 circles (3 possible winners)
+  const split = {};
+  for (const g of games || []) if (g.circles > 1) split[g.game] = g.circles;
 
   const streamerLogins = [];
   for (const r of duos || []) {
@@ -520,6 +523,7 @@ async function publicState(env, d, ctx) {
     regOpen: regOpen(now) && roster.length < TOURNAMENT.maxDuos,
     ...settings,
     published,
+    split,
     standings: table,
     mvp,
   };

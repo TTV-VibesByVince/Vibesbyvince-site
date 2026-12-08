@@ -11,6 +11,8 @@
     codes_ended: 'The tournament is over, so mod codes are switched off. Thanks for helping!',
     final: 'Results are final, so scores are locked.',
     duplicate_placement: 'Two duos have the same place. Fix it before publishing.',
+    too_many_winners: 'More duos are in 1st than this game has storm circles. Fix the places or change Storm circles.',
+    bad_circles: 'Storm circles must be 1 to 4.',
     no_scores: "This game doesn't have any scores yet.",
     duo_gone: "This duo isn't in the tournament anymore.",
     bad_origin: 'That request was blocked. Reload the page and try again.',

@@ -144,7 +144,7 @@
     const body = $('tbody');
     body.textContent = '';
     list.forEach((d, i) => {
-      const tr = el('tr', (g ? gamePublished && i === 0 : anyScores && d.rank === 1) ? 'is-first' : '');
+      const tr = el('tr', (g ? gamePublished && d.games[g - 1].place === 1 : anyScores && d.rank === 1) ? 'is-first' : '');
       const rank = g ? (gamePublished ? d.games[g - 1].place : '–') : anyScores ? d.rank : '–';
       const rankTd = el('td', 'rank', rank);
       const r = Number(rank);
@@ -165,7 +165,7 @@
 
     $('caption').textContent = g
       ? gamePublished
-        ? `Game ${g} results`
+        ? `Game ${g} results${s.split && s.split[g] ? ` · storm split into ${s.split[g]} circles, each winner gets 1st` : ''}`
         : `Game ${g} hasn't been scored yet`
       : anyScores
         ? `Overall standings after ${s.published.length} of ${s.games} games`

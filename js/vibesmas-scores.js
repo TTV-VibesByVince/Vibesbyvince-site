@@ -44,8 +44,14 @@ window.vibesmasScores = (root, api) => {
   missingBox.type = 'checkbox';
   const missing = el('label', 'vm-row vm-sc-missing');
   missing.append(missingBox, 'Only duos without a score');
+  // storm circles: how many winners this game can have
+  const circlesSel = el('select', 'vm-select');
+  circlesSel.setAttribute('aria-label', 'Storm circles in this game');
+  circlesSel.style.cssText = 'width:auto;min-height:44px';
+  const circlesLabel = el('label', 'vm-row vm-sc-circles');
+  circlesLabel.append('Storm circles', circlesSel);
   const top = el('div', 'vm-row');
-  top.append(sel, state);
+  top.append(sel, circlesLabel, state);
   const find = el('div', 'vm-row');
   find.append(search, missing);
   const help = el('p', 'vm-small');
@@ -62,6 +68,10 @@ window.vibesmasScores = (root, api) => {
   // ---------- one duo ----------
 
   const pub = () => !!S.games.find((g) => g.game === game && g.published);
+  const circles = () => {
+    const g = S.games.find((x) => x.game === game);
+    return (g && g.circles) || 1;
+  };
   const serverScore = (id) => S.scores.find((s) => s.game === game && s.duo_id === id) || null;
   const text = (s) => (s ? `#${s.placement}, ${s.kills} kill${s.kills === 1 ? '' : 's'}` : 'cleared');
 
@@ -185,7 +195,9 @@ window.vibesmasScores = (root, api) => {
       const n = r.p.value === '' ? null : Number(r.p.value);
       if (n) places.set(n, [...(places.get(n) || []), r]);
     });
-    const dupes = [...places].filter(([, rs]) => rs.length > 1);
+    // 1st can be shared by one winner per storm circle; other places can't
+    const n = circles();
+    const dupes = [...places].filter(([p, rs]) => rs.length > (p === 1 ? n : 1));
     let shown = 0;
     let scored = 0;
     const q = search.value.trim().toLowerCase();
@@ -240,7 +252,20 @@ window.vibesmasScores = (root, api) => {
       : live
         ? "This game is public. Changes show on the leaderboard as soon as they're saved."
         : "Enter each duo's place and total duo kills. Each duo saves by itself. Leave a duo empty if they didn't play.";
-    warn.textContent = dupes.length ? dupes.map(([n, rs]) => `Same place (#${n}): ${rs.map((r) => r.name.textContent).join(', ')}.`).join(' ') : '';
+    if (n > 1 && !S.locked) {
+      help.textContent += ` The storm split into ${n} circles: enter 1 for every circle winner, even if their screen shows a different number. Everyone else gets the place on their end-of-match screen.`;
+    }
+    warn.textContent = dupes
+      .map(([p, rs]) => {
+        const names = rs.map((r) => r.name.textContent).join(', ');
+        if (p !== 1) return `Same place (#${p}): ${names}.`;
+        return n > 1
+          ? `${rs.length} duos at #1, but this game is set to ${n} storm circles: ${names}.`
+          : `Same place (#1): ${names}. If the storm split, set Storm circles to how many circles there were.`;
+      })
+      .join(' ');
+    if (document.activeElement !== circlesSel) circlesSel.value = String(n);
+    circlesSel.disabled = S.locked;
     paintActions(live);
   }
 
@@ -297,11 +322,21 @@ window.vibesmasScores = (root, api) => {
   }
 
   function drawGames() {
+    if (circlesSel.options.length !== S.maxCircles) {
+      circlesSel.textContent = '';
+      for (let i = 1; i <= S.maxCircles; i++) {
+        const o = el('option', '', i === 1 ? '1 (normal)' : String(i));
+        o.value = String(i);
+        circlesSel.append(o);
+      }
+    }
     const want = Array.from({ length: S.gameCount }, (_, i) => {
       const g = i + 1;
       const p = S.games.some((x) => x.game === g && x.published);
       const draft = S.scores.some((x) => x.game === g);
-      return `Game ${g}${p ? ' · public' : draft ? ' · draft' : ''}`;
+      const info = S.games.find((x) => x.game === g);
+      const split = info && info.circles > 1 ? ` · ${info.circles} circles` : '';
+      return `Game ${g}${split}${p ? ' · public' : draft ? ' · draft' : ''}`;
     });
     if (sel.options.length !== want.length) {
       sel.textContent = '';
@@ -397,6 +432,24 @@ window.vibesmasScores = (root, api) => {
     sel.value = String(next);
     confirming = false;
     rows.forEach((r, id) => fill(r, serverScore(id)));
+    paint();
+  });
+  circlesSel.addEventListener('change', async () => {
+    const want = Number(circlesSel.value);
+    epoch++;
+    try {
+      await api('circles', { game, circles: want });
+      const g = S.games.find((x) => x.game === game);
+      if (g) g.circles = want;
+      else S.games.push({ game, published: 0, circles: want });
+    } catch (err) {
+      circlesSel.value = String(circles());
+      warn.textContent = err.message;
+      epoch++;
+      return;
+    }
+    epoch++;
+    drawGames();
     paint();
   });
   search.addEventListener('input', paint);
