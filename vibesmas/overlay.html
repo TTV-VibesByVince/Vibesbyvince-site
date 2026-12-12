@@ -3,132 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibesmas leaderboard overlay</title>
+<title>Vibesmas Stream Overlay · VibesByVince</title>
 <meta name="robots" content="noindex, nofollow">
 <!--
-  OBS browser source for the Vibesmas leaderboard.
-  Add a Browser source with this URL, width 1920, height 1080.
-  Options (add to the URL):
-    ?rows=5        how many duos to show (3 to 10)
-    &side=left     put the panel on the left instead of the right
-  The background is transparent, so gameplay shows through.
+  Opened in a normal browser: the overlay builder (pick a look, copy a link).
+  Opened in OBS, or with any options in the address: the overlay itself, a
+  transparent 1920x1080 browser source. Options are listed in
+  /js/vibesmas-overlay.js. Old links (?rows=5&side=left) still work.
 -->
+<script>
+  (function () {
+    var q = location.search.length > 1;
+    var app = !!window.obsstudio || /OBS|Streamlabs|XSplit|Meld|TwitchStudio/i.test(navigator.userAgent);
+    var mode = q || app ? 'overlay' : 'builder';
+    document.documentElement.className = 'is-' + mode;
+    if (mode === 'builder') {
+      document.write('<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">' +
+        '<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/vibesmas.css">' +
+        '<meta name="theme-color" content="#08050d">');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="/css/vibesmas-overlay.css">
 <style>
 @font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url('/assets/fonts/inter-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Rajdhani'; font-weight: 700; font-display: swap; src: url('/assets/fonts/rajdhani-700-latin.woff2') format('woff2'); }
-html, body { margin: 0; background: transparent; overflow: hidden; }
-body { font-family: 'Inter', system-ui, sans-serif; color: #f1ecf7; }
-.panel {
-  position: absolute; top: 40px; right: 40px; width: 460px;
-  border-radius: 22px; background: rgba(12, 7, 20, 0.88);
-  border: 1px solid rgba(185, 140, 255, 0.35);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-}
-.panel.left { right: auto; left: 40px; }
-.lights { display: block; width: 460px; height: 30px; }
-.bulb { animation: tw 2.8s ease-in-out infinite; }
-.bulb:nth-of-type(3n) { animation-delay: .9s; }
-.bulb:nth-of-type(3n+1) { animation-delay: 1.8s; }
-@keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-.inner { padding: 8px 26px 24px; display: flex; flex-direction: column; gap: 16px; }
-.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-h1 { margin: 0; font: 700 40px/0.9 'Rajdhani', sans-serif; text-transform: uppercase; }
-.badge { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap; background: rgba(185,140,255,.2); color: #e6d8ff; }
-.badge.live { background: rgba(232, 54, 79, 0.22); color: #ffc2cb; }
-.badge.review { background: rgba(245, 196, 81, 0.2); color: #f7dc9a; }
-.badge.final { background: rgba(47, 168, 102, 0.22); color: #a6ecc4; }
-.cane { height: 6px; border-radius: 999px; background: repeating-linear-gradient(-45deg, #e8364f 0 12px, #fbf4f6 12px 24px); }
-ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.04); transition: transform .5s cubic-bezier(.16,1,.3,1); }
-li.first { background: rgba(245, 196, 81, 0.12); }
-.rank { width: 30px; font: 700 28px 'Rajdhani', sans-serif; color: #cbbfdf; }
-.r1 { color: #f5c451; } .r2 { color: #d9e3f0; } .r3 { color: #e0a77a; }
-.who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.who b { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.who span { font-size: 14px; color: #cbbfdf; }
-.pts { font: 700 34px 'Rajdhani', sans-serif; font-variant-numeric: tabular-nums; }
-.foot { margin: 0; font-size: 15px; color: #cbbfdf; }
-.foot b { color: #f1ecf7; }
-.empty { margin: 0; color: #cbbfdf; font-size: 17px; }
+html.is-overlay, html.is-overlay body { margin: 0; background: transparent; overflow: hidden; }
+html.is-overlay #builder, html.is-overlay .bg-glow { display: none; }
+html.is-builder #overlay { display: none; }
 </style>
 </head>
-<body>
-<section class="panel" id="panel" aria-label="Vibesmas leaderboard">
-  <svg class="lights" aria-hidden="true" viewBox="0 0 460 30">
-    <path d="M0 4 Q 57 24 115 6 T 230 6 T 345 6 T 460 4" fill="none" stroke="#2c3b2f" stroke-width="2"/>
-    <ellipse class="bulb" cx="30" cy="16" rx="5" ry="7.5" fill="#e8364f"/>
-    <ellipse class="bulb" cx="86" cy="16" rx="5" ry="7.5" fill="#2fa866"/>
-    <ellipse class="bulb" cx="143" cy="15" rx="5" ry="7.5" fill="#f5c451"/>
-    <ellipse class="bulb" cx="200" cy="16" rx="5" ry="7.5" fill="#5aa9ff"/>
-    <ellipse class="bulb" cx="258" cy="16" rx="5" ry="7.5" fill="#e8364f"/>
-    <ellipse class="bulb" cx="315" cy="15" rx="5" ry="7.5" fill="#2fa866"/>
-    <ellipse class="bulb" cx="372" cy="16" rx="5" ry="7.5" fill="#f5c451"/>
-    <ellipse class="bulb" cx="430" cy="16" rx="5" ry="7.5" fill="#5aa9ff"/>
-  </svg>
-  <div class="inner">
-    <div class="head">
-      <h1>Vibesmas<br>Leaderboard</h1>
-      <span class="badge" id="badge">Dec 12</span>
-    </div>
-    <div class="cane"></div>
-    <ol id="list"></ol>
-    <p class="empty" id="empty" hidden>Scores appear after game 1.</p>
-    <p class="foot">Full standings at <b>vibesbyvince.com/vibesmas</b></p>
-  </div>
-</section>
+<body class="vm-body">
 
+<div id="overlay"></div>
+
+<div class="bg-glow" aria-hidden="true"></div>
+<main class="vm-page vm-page--tight" id="builder">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <p class="vm-meta" style="margin:0"><a href="/vibesmas">Vibesmas Tournament</a> · For streamers</p>
+    <h1 class="vm-h1" style="margin:0;font-size:clamp(40px,5vw,60px)">Your stream overlay</h1>
+    <p style="margin:0">Pick how the live leaderboard looks on your stream, then copy the link into OBS. It updates by itself as games are scored, all tournament long.</p>
+  </div>
+
+  <div class="ob-grid">
+    <div class="vm-card ob-controls" aria-label="Overlay options">
+      <div class="ob-group"><span id="l-style">Style</span>
+        <div class="ob-seg" data-k="style" role="group" aria-labelledby="l-style">
+          <button type="button" data-v="full">Full panel</button><button type="button" data-v="compact">Compact</button><button type="button" data-v="ticker">Ticker bar</button>
+        </div>
+      </div>
+      <div class="ob-group" id="g-pos"><span id="l-pos">Position</span>
+        <div class="ob-seg" data-k="pos" role="group" aria-labelledby="l-pos" style="--n:2">
+          <button type="button" data-v="tl">Top left</button><button type="button" data-v="tr">Top right</button>
+          <button type="button" data-v="bl">Bottom left</button><button type="button" data-v="br">Bottom right</button>
+        </div>
+      </div>
+      <div class="ob-group" id="g-tpos" hidden><span id="l-tpos">Position</span>
+        <div class="ob-seg" data-k="tpos" role="group" aria-labelledby="l-tpos" style="--n:2">
+          <button type="button" data-v="tr">Top of screen</button><button type="button" data-v="br">Bottom of screen</button>
+        </div>
+      </div>
+      <div class="ob-group" id="g-rows"><span id="l-rows">How many duos</span>
+        <div class="ob-seg" data-k="rows" role="group" aria-labelledby="l-rows">
+          <button type="button" data-v="3">Top 3</button><button type="button" data-v="5">Top 5</button><button type="button" data-v="10">Top 10</button>
+        </div>
+      </div>
+      <div class="ob-group" id="g-size"><span id="l-size">Size</span>
+        <div class="ob-seg" data-k="size" role="group" aria-labelledby="l-size">
+          <button type="button" data-v="s">Small</button><button type="button" data-v="m">Medium</button><button type="button" data-v="l">Large</button>
+        </div>
+      </div>
+      <div class="ob-group"><label for="duo"><span>Your duo</span></label>
+        <select class="vm-select" id="duo"><option value="">None</option></select>
+        <p class="ob-note" style="margin-top:8px">Your duo is highlighted in green, and always shown, even when you're outside the top spots.</p>
+      </div>
+      <div class="ob-group"><span id="l-bg">Background</span>
+        <div class="ob-seg" data-k="see" role="group" aria-labelledby="l-bg" style="--n:2">
+          <button type="button" data-v="0">Solid</button><button type="button" data-v="1">See-through</button>
+        </div>
+      </div>
+      <label class="ob-check"><input type="checkbox" id="kills" checked> Show kills</label>
+    </div>
+
+    <div class="ob-out">
+      <div class="ob-stagewrap" id="wrap"><div class="ob-stage" id="stage"></div></div>
+      <p class="ob-note" id="sample">The preview shows example scores. Real scores show once game 1 is published.</p>
+      <div class="vm-card">
+        <div class="ob-url">
+          <input id="url" readonly aria-label="Your overlay link">
+          <button class="vm-btn vm-btn--small" type="button" id="copy">Copy link</button>
+        </div>
+        <ol class="ob-steps">
+          <li>In OBS, add a <b>Browser</b> source.</li>
+          <li>Paste the link as the URL. Set width <b>1920</b> and height <b>1080</b>.</li>
+          <li>Put it above your game capture. It updates by itself.</li>
+        </ol>
+        <p class="ob-note">Opening the link in a normal browser shows a blank page. That's normal: the overlay is see-through, made for OBS.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/js/vibesmas-overlay.js"></script>
 <script>
 (() => {
-  const params = new URLSearchParams(location.search);
-  const rows = Math.min(10, Math.max(3, parseInt(params.get('rows') || '5', 10) || 5));
-  if (params.get('side') === 'left') document.getElementById('panel').classList.add('left');
+  const OV = window.VibesmasOverlay;
+  const $ = (id) => document.getElementById(id);
 
-  function badge(s) {
-    const b = document.getElementById('badge');
-    b.className = `badge ${s.phase}`;
-    if (s.phase === 'live') b.textContent = s.currentGame ? `Game ${s.currentGame} of ${s.games}` : 'Live';
-    else if (s.phase === 'review') b.textContent = 'Under review';
-    else if (s.phase === 'final') b.textContent = 'Final';
-    else b.textContent = 'Dec 12';
+  async function getState() {
+    const res = await fetch('/api/vibesmas', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
   }
 
-  function render(s) {
-    badge(s);
-    const list = document.getElementById('list');
-    list.textContent = '';
-    const scored = s.published.length > 0;
-    document.getElementById('empty').hidden = scored;
-    if (!scored) return;
-    s.standings.slice(0, rows).forEach((d, i) => {
-      const li = document.createElement('li');
-      if (d.rank === 1) li.className = 'first';
-      const rank = document.createElement('span');
-      rank.className = `rank${d.rank <= 3 ? ` r${d.rank}` : ''}`;
-      rank.textContent = d.rank;
-      const who = document.createElement('div');
-      who.className = 'who';
-      const b = document.createElement('b');
-      b.textContent = d.name;
-      const sm = document.createElement('span');
-      sm.textContent = `${d.kills} kills`;
-      who.append(b, sm);
-      const pts = document.createElement('span');
-      pts.className = 'pts';
-      pts.textContent = d.total;
-      li.append(rank, who, pts);
-      list.append(li);
-    });
+  // ---------- the overlay itself (OBS) ----------
+  if (document.documentElement.className === 'is-overlay') {
+    const o = OV.parse(new URLSearchParams(location.search));
+    const load = async () => {
+      try {
+        OV.render($('overlay'), await getState(), o);
+      } catch {}
+    };
+    load();
+    setInterval(load, 15000);
+    return;
   }
+
+  // ---------- the builder ----------
+  const o = OV.parse(new URLSearchParams());
+  let state = null;
+  const EXAMPLE = ['Sleigh Bells', 'Frosty Snipers', 'Tinsel Twins', 'Jingle Squad', 'Peppermint Pros', 'Cocoa Clutch', 'North Pole Ops', 'Elf on the Shelf', 'Gingerbread Gang', 'Mistletoe Mob', 'Snow Day Duo', 'Yule Log Legends'];
+  const PTS = [41, 36, 33, 29, 27, 24, 22, 19, 17, 15, 12, 9];
+  const KILLS = [15, 12, 14, 9, 11, 8, 7, 6, 6, 5, 4, 3];
+
+  // Real standings once a game is published; until then example scores,
+  // with the picked duo's real name dropped in at 11th.
+  function previewState() {
+    if (state && state.published && state.published.length) return state;
+    const standings = EXAMPLE.map((name, i) => ({ id: -(i + 1), name, rank: i + 1, total: PTS[i], kills: KILLS[i] }));
+    const mine = state && o.duo && state.standings.find((d) => d.id === o.duo);
+    if (mine) standings[10] = { ...standings[10], id: mine.id, name: mine.name };
+    return { phase: 'live', currentGame: 3, games: 5, published: [1, 2], standings };
+  }
+
+  function draw() {
+    const ticker = o.style === 'ticker';
+    $('g-pos').hidden = ticker;
+    $('g-tpos').hidden = !ticker;
+    $('g-rows').hidden = ticker;
+    $('g-size').hidden = ticker;
+    const now = { ...o, tpos: o.pos[0] === 't' ? 'tr' : 'br', see: o.see ? '1' : '0', rows: String(o.rows) };
+    document.querySelectorAll('.ob-seg').forEach((seg) =>
+      seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(now[seg.dataset.k] === b.dataset.v))),
+    );
+    $('sample').hidden = !!(state && state.published && state.published.length);
+    OV.render($('stage'), previewState(), o);
+    $('url').value = `${location.origin}/vibesmas/overlay?${OV.query(o)}`;
+    fit();
+  }
+
+  function fit() {
+    const w = $('wrap').clientWidth;
+    $('stage').style.transform = `scale(${w / 1920})`;
+    $('wrap').style.height = `${Math.round((w / 1920) * 1080)}px`;
+  }
+
+  document.querySelectorAll('.ob-seg').forEach((seg) =>
+    seg.querySelectorAll('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = seg.dataset.k;
+        const v = b.dataset.v;
+        if (k === 'rows') o.rows = Number(v);
+        else if (k === 'see') o.see = v === '1';
+        else if (k === 'tpos') o.pos = v;
+        else o[k] = v;
+        draw();
+      }),
+    ),
+  );
+  $('duo').addEventListener('change', () => {
+    o.duo = Number($('duo').value) || null;
+    draw();
+  });
+  $('kills').addEventListener('change', () => {
+    o.kills = $('kills').checked;
+    draw();
+  });
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('url').value);
+    } catch {
+      $('url').select();
+      document.execCommand('copy');
+    }
+    $('copy').textContent = 'Copied!';
+    setTimeout(() => ($('copy').textContent = 'Copy link'), 1800);
+  });
+  $('url').addEventListener('focus', () => $('url').select());
+  addEventListener('resize', fit);
 
   async function load() {
     try {
-      const res = await fetch('/api/vibesmas', { cache: 'no-store' });
-      if (res.ok) render(await res.json());
+      state = await getState();
+      const sel = $('duo');
+      const picked = sel.value;
+      const duos = (state.standings || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+      sel.length = 1;
+      for (const d of duos) sel.add(new Option(d.name, String(d.id)));
+      sel.value = duos.some((d) => String(d.id) === picked) ? picked : '';
+      if (!sel.value) o.duo = null;
+      draw();
     } catch {}
   }
+  draw();
   load();
-  setInterval(load, 15000);
+  setInterval(load, 30000);
 })();
 </script>
 </body>

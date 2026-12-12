@@ -47,7 +47,12 @@ Fortnite Zero Build duos tournament on Saturday, December 12, 2026.
   itself after January 15, 2027.
 - "Let it snow" toggle on the public Vibesmas pages (`js/vibesmas-snow.js`),
   off by default and hidden for reduced motion.
-- `/vibesmas/overlay`: OBS browser source (1920×1080, transparent).
+- `/vibesmas/overlay`: in a normal browser, the overlay builder (streamers
+  pick full panel / compact / ticker bar, corner, top 3/5/10, size, their own
+  duo highlighted, see-through background, kills on/off, and copy a link).
+  In OBS, or with any options in the address, it's the overlay itself
+  (1920×1080, transparent). Old links (`?rows=5&side=left`) still work.
+  Code: `js/vibesmas-overlay.js`, `css/vibesmas-overlay.css`.
   `?rows=5` sets how many duos show (3–10), `&side=left` moves the panel.
 - `/vibesmas/admin`: add a team yourself (approved straight away, also after
   sign-ups close; shows the team's status link once to send them),
