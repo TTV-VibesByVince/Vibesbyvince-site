@@ -47,7 +47,7 @@
     <div class="hub-tabs__inner" role="tablist">
       <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay">Name Overlay</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
@@ -169,8 +169,55 @@
   <!-- Thumbnails -->
   <section class="panel tabpanel" id="tab-thumbnails" role="tabpanel" aria-labelledby="tabbtn-thumbnails" hidden>
     <h2 class="panel__heading">Thumbnails</h2>
-    <p class="tool-sub">Pick a template, add your title and a picture, and save a YouTube thumbnail or TikTok cover.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Pick a template, add your title and a picture, and save a YouTube thumbnail or TikTok cover. Everything happens in your browser: your picture is never uploaded.</p>
+    <div class="maker" id="tb-thumbs">
+      <div class="maker__controls">
+        <fieldset class="fld"><legend class="label">Size</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="th-format" value="youtube" checked><span>YouTube <small class="th-dim">1280 × 720</small></span></label>
+            <label><input class="sr" type="radio" name="th-format" value="tiktok"><span>TikTok <small class="th-dim">1080 × 1920</small></span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">Template</legend>
+          <div class="th-picks" id="th-templates"></div></fieldset>
+        <div class="fld">
+          <label class="label" for="th-title">Title</label>
+          <textarea class="field th-title" id="th-title" rows="2" maxlength="80" spellcheck="true" placeholder="I survived *100 days*"></textarea>
+          <p class="hint">Put *stars* around words to color them.</p>
+          <label class="tick"><input type="checkbox" id="th-caps" checked><span>All capitals</span></label>
+        </div>
+        <div class="fld">
+          <span class="label" id="th-pic-l">Picture</span>
+          <div class="logo-pick">
+            <label class="drop"><input class="sr" type="file" id="th-file" accept="image/*" aria-labelledby="th-pic-l"><span class="drop__text">Choose a picture, or drop one here</span></label>
+            <button class="small-btn" type="button" id="th-remove" hidden>Remove</button>
+          </div>
+          <p class="fld-msg" role="status" id="th-pic-msg"></p>
+          <div class="th-pic-tools" id="th-pic-tools" hidden>
+            <label class="th-zoom"><span class="label">Zoom <output id="th-zoom-out">100%</output></span>
+              <input class="range" type="range" id="th-zoom" min="50" max="300" step="1" value="100"></label>
+            <button class="small-btn" type="button" id="th-center">Reset</button>
+            <p class="hint">Drag the picture on the preview to move it. Burst works best with a PNG that has a see-through background.</p>
+          </div>
+        </div>
+        <div class="th-pair">
+          <label class="fld"><span class="label">Badge (optional)</span>
+            <input class="field" type="text" id="th-badge" maxlength="14" autocomplete="off" placeholder="NEW!"></label>
+          <label class="fld"><span class="label">Channel name (optional)</span>
+            <input class="field" type="text" id="th-name" maxlength="30" autocomplete="off" spellcheck="false" placeholder="@YourName"></label>
+        </div>
+        <fieldset class="fld"><legend class="label">Colors</legend>
+          <div class="themes" id="th-themes"></div>
+          <div class="colors"><label class="color"><input type="color" id="th-accent"><span>Highlight color</span></label></div>
+        </fieldset>
+      </div>
+      <div class="maker__side">
+        <div class="stage" id="th-stage"><canvas class="stage__canvas" id="th-canvas" width="1280" height="720" role="img" aria-label="Thumbnail preview"></canvas></div>
+        <p class="stage-info"><span id="th-size">YouTube · 1280 × 720</span>
+          <label class="tick" id="th-safe-wrap" hidden><input type="checkbox" id="th-safe" checked><span>Show what the profile grid hides</span></label></p>
+        <button class="btn-primary" type="button" id="th-save">Download PNG</button>
+        <p class="hint" role="status" id="th-saved"></p>
+      </div>
+    </div>
   </section>
 
   <!-- Schedule Graphic -->
@@ -237,6 +284,8 @@
 <script src="/js/streamers-namebuilder.js"></script>
 <script src="/js/streamers-screens.js"></script>
 <script src="/js/streamers-screenbuilder.js"></script>
+<script src="/js/streamers-canvas.js"></script>
+<script src="/js/streamers-thumbnails.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>

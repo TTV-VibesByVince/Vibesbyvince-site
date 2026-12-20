@@ -303,6 +303,23 @@
 .guide { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px dashed #fff; outline: 1px solid rgba(0, 0, 0, 0.35); pointer-events: none; }
 .guide--circle { border-radius: 50%; outline: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
 
+/* ---------- Thumbnails ---------- */
+
+.th-dim { font-size: 0.72rem; font-weight: 500; opacity: 0.7; }
+.th-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.th-pick { padding: 4px 4px 8px; }
+.th-pick .style-pick__name { font-size: 1rem; }
+.th-pick__mini { display: block; width: 100%; max-height: 190px; object-fit: contain; border-radius: 8px; background: #0d0816; }
+.th-title { min-height: 64px; resize: vertical; font: inherit; line-height: 1.4; }
+.th-pic-tools { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: end; margin-top: 10px; }
+.th-pic-tools .hint { grid-column: 1 / -1; }
+.th-zoom output { color: #fff; font-weight: 700; }
+.th-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#th-canvas.is-draggable { cursor: grab; touch-action: none; }
+#th-canvas.is-dragging { cursor: grabbing; }
+#th-canvas:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#th-saved:empty { display: none; }
+
 /* ---------- Name Overlay builder ---------- */
 
 .nob { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
