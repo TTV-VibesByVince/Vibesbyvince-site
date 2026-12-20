@@ -59,8 +59,53 @@
   <!-- Banner Maker -->
   <section class="panel tabpanel" id="tab-banner" role="tabpanel" aria-labelledby="tabbtn-banner">
     <h2 class="panel__heading">Banner Maker</h2>
-    <p class="tool-sub">Make a banner for your channel with your name, logo and colors, sized for Twitch, YouTube, TikTok or Kick.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-sub">Make a banner for your channel with your name, logo and colors. Everything stays in your browser, nothing is uploaded.</p>
+
+    <form class="maker" id="bn-form" autocomplete="off">
+      <div class="maker__controls">
+        <label class="fld"><span class="label">Size</span>
+          <select class="field" name="size">
+            <option value="twitch-banner">Twitch profile banner</option>
+            <option value="twitch-panel">Twitch panel</option>
+            <option value="twitch-offline">Twitch offline screen</option>
+            <option value="youtube-banner">YouTube channel banner</option>
+            <option value="tiktok-profile">TikTok profile picture</option>
+            <option value="kick-banner">Kick banner</option>
+          </select></label>
+        <div class="fld-group" id="bn-brand"></div>
+        <label class="fld"><span class="label">Tagline (optional)</span>
+          <input class="field" type="text" name="tagline" maxlength="90" placeholder="Live every Friday night"></label>
+        <fieldset class="fld"><legend class="label">Background</legend>
+          <div class="seg"><label><input class="sr" type="radio" name="bg" value="glow" checked><span>Glow</span></label><label><input class="sr" type="radio" name="bg" value="gradient"><span>Gradient</span></label><label><input class="sr" type="radio" name="bg" value="slashes"><span>Slashes</span></label><label><input class="sr" type="radio" name="bg" value="dots"><span>Dots</span></label></div></fieldset>
+        <div class="fld-group" id="bn-logo-opts" hidden>
+          <fieldset class="fld" id="bn-place"><legend class="label">Logo position</legend>
+          <div class="seg"><label><input class="sr" type="radio" name="place" value="left" checked><span>Left</span></label><label><input class="sr" type="radio" name="place" value="above"><span>Above</span></label><label><input class="sr" type="radio" name="place" value="right"><span>Right</span></label></div></fieldset>
+          <fieldset class="fld"><legend class="label">Logo shape</legend>
+          <div class="seg"><label><input class="sr" type="radio" name="shape" value="original" checked><span>Original</span></label><label><input class="sr" type="radio" name="shape" value="circle"><span>Circle</span></label></div></fieldset>
+          <label class="fld"><span class="label">Logo size</span>
+            <input class="range" type="range" name="logoSize" min="30" max="100" value="85"></label>
+        </div>
+        <fieldset class="fld" id="bn-align"><legend class="label">Line up</legend>
+          <div class="seg"><label><input class="sr" type="radio" name="align" value="center" checked><span>Center</span></label><label><input class="sr" type="radio" name="align" value="left"><span>Left</span></label><label><input class="sr" type="radio" name="align" value="right"><span>Right</span></label></div></fieldset>
+        <fieldset class="fld"><legend class="label">Name font</legend>
+          <div class="seg"><label><input class="sr" type="radio" name="font" value="rajdhani" checked><span>Rajdhani</span></label><label><input class="sr" type="radio" name="font" value="inter"><span>Inter</span></label></div></fieldset>
+        <label class="fld"><span class="label">Text size</span>
+          <input class="range" type="range" name="textSize" min="40" max="130" value="85"></label>
+        <label class="tick"><input type="checkbox" name="caps" checked> Name in capital letters</label>
+      </div>
+
+      <div class="maker__side">
+        <div class="stage" id="bn-stage">
+          <canvas class="stage__canvas" id="bn-canvas" width="1200" height="480" role="img" aria-label="Banner preview"></canvas>
+          <div class="guide" id="bn-guide" aria-hidden="true" hidden></div>
+        </div>
+        <p class="stage-info"><span id="bn-dims"></span>
+          <label class="tick" id="bn-guide-row" hidden><input type="checkbox" name="guide" checked> Show safe area (not in the download)</label></p>
+        <p class="hint" id="bn-hint" hidden></p>
+        <button class="btn-primary" type="button" id="bn-save">Download PNG</button>
+        <p class="fld-msg" id="bn-status" role="status"></p>
+      </div>
+    </form>
   </section>
 
   <!-- Screens -->
@@ -137,6 +182,8 @@
 </a>
 
 <script src="/js/streamers.js"></script>
+<script src="/js/streamers-canvas.js"></script>
+<script src="/js/streamers-banner.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>

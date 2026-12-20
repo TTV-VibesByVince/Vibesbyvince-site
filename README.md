@@ -225,6 +225,12 @@ tab pattern as the Fortnite Hub; `/streamers#wheel` opens a tool directly.
 To add a tool: a button and a panel in `streamers.html`, and its name in
 `TOOL_TABS` in `js/streamers.js`.
 
+- `js/streamers-canvas.js`: shared by the graphics tools. Holds the name,
+  logo and colors (shared between tools), the color themes, and the canvas
+  drawing and PNG saving code.
+- **Banner Maker** (`js/streamers-banner.js`): sizes are in `SIZES`. Runs in
+  the browser only, no uploads.
+
 ## Stream teams raid finder (`/streamteams`)
 
 `streamteams.html` + `css/streamteams.css` + `js/streamteams.js`, API in
