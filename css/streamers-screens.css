@@ -147,29 +147,94 @@
 
 .ss-head {
   margin: 0;
-  font: italic 700 210px/0.92 'Rajdhani', 'Inter', sans-serif;
+  font: italic 700 210px/1 'Rajdhani', 'Inter', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
-.ss-head__in { display: inline-block; padding: 0 0.12em; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 0 40px var(--bg2)); }
+.ss-head__in { display: inline-block; padding: 0.1em 0.12em; }
+
+/* Each letter is solid text with its own shadow, so nothing gets cut off,
+   and it moves on its own layer, so the motion stays smooth. The shine is
+   a copy of the letter laid on top (::after). */
 .ss-head .ch {
+  position: relative;
   display: inline-block;
   white-space: pre;
-  /* the shine sweeps across each letter in turn */
-  background: linear-gradient(100deg, var(--text) 40%, var(--accent) 50%, var(--text) 60%) 0 0 / 2000px 100%;
-  background-attachment: scroll;
+  color: var(--text);
+  text-shadow: 0 10px 0 rgba(0, 0, 0, 0.3), 0 0 46px var(--bg2);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.ss-head .ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: -0.2em;
+  top: -0.2em;
+  padding: 0.2em;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(100deg, transparent 42%, var(--accent) 50%, transparent 58%) 0 0 / 2400px 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  animation: ss-shine 6s calc(var(--i) * 55ms) linear infinite;
+}
+@keyframes ss-shine { from { background-position: 1400px 0; } to { background-position: -1000px 0; } }
+
+/* letter motion: the entrance, then a loop (fx= in the link) */
+.ss-head .ch { animation: ss-drop 0.8s calc(0.3s + var(--i) * 45ms) cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes ss-drop { from { transform: translate3d(0, -260px, 0) rotate(-14deg); opacity: 0; } }
+
+/* Float: a slow, gentle drift */
+.ss--fx-float .ss-head .ch {
   animation:
     ss-drop 0.8s calc(0.3s + var(--i) * 45ms) cubic-bezier(0.2, 1.5, 0.4, 1) both,
-    ss-bob 3.2s calc(1.4s + var(--i) * 110ms) ease-in-out infinite,
-    ss-shine 5s calc(var(--i) * 60ms) linear infinite;
+    ss-float 4.8s calc(1.4s + var(--i) * 160ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
-@keyframes ss-drop { from { transform: translateY(-260px) rotate(-14deg); opacity: 0; } }
-@keyframes ss-bob { 50% { transform: translateY(-16px); } }
-@keyframes ss-shine { from { background-position: 1200px 0; } to { background-position: -800px 0; } }
+@keyframes ss-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -22px, 0) rotate(-1.5deg); }
+}
+
+/* Wave: a ripple that rolls across the word */
+.ss--fx-wave .ss-head .ch {
+  animation:
+    ss-rise 0.9s calc(0.3s + var(--i) * 45ms) cubic-bezier(0.2, 1.3, 0.4, 1) both,
+    ss-wave 2.4s calc(1.4s + var(--i) * 110ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ss-rise { from { transform: translate3d(0, 180px, 0); opacity: 0; } }
+@keyframes ss-wave {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -46px, 0); }
+}
+
+/* Bounce: the letters hop one after another, then rest */
+.ss--fx-bounce .ss-head .ch {
+  animation:
+    ss-drop 0.8s calc(0.3s + var(--i) * 45ms) cubic-bezier(0.2, 1.5, 0.4, 1) both,
+    ss-hop 3.6s calc(1.6s + var(--i) * 90ms) linear infinite;
+}
+@keyframes ss-hop {
+  0% { transform: translate3d(0, 0, 0) scale(1, 1); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  4% { transform: translate3d(0, 6px, 0) scale(1.08, 0.9); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  14% { transform: translate3d(0, -70px, 0) scale(0.96, 1.06); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  24% { transform: translate3d(0, 0, 0) scale(1.06, 0.93); animation-timing-function: ease-out; }
+  30%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+
+/* Pulse: the whole word breathes in and out */
+.ss--fx-pulse .ss-head .ch {
+  animation:
+    ss-zoom 0.9s calc(0.3s + var(--i) * 35ms) cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    ss-breathe 2.8s calc(1.4s + var(--i) * 40ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ss-zoom { from { transform: scale3d(0.2, 0.2, 1); opacity: 0; } }
+@keyframes ss-breathe {
+  0%, 100% { transform: scale3d(1, 1, 1); }
+  50% { transform: scale3d(1.07, 1.07, 1); }
+}
+
+/* Still: comes in, then holds (the shine still runs) */
 
 .ss-sub {
   margin: 22px 0 0;

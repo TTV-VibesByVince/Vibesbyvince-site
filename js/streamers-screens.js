@@ -18,6 +18,7 @@
 //   <id>    the handle for one social, e.g. &twitch=vibesbyvince (defaults to name)
 //   theme   one of THEMES
 //   bg      aurora | synthwave | hype
+//   fx      how the headline letters move: float | wave | bounce | pulse | still
 
 const StreamScreens = (() => {
   const SERVICES = NameOverlay.SERVICES;
@@ -40,6 +41,7 @@ const StreamScreens = (() => {
     cotton: { label: 'Cotton', bg1: '#ffd9f0', bg2: '#a9d6ff', accent: '#8a1f86', text: '#2a0f3f', panel: 'rgba(255,255,255,0.55)' },
   };
   const BGS = { aurora: 'Aurora', synthwave: 'Synthwave', hype: 'Hype' };
+  const MOTIONS = { float: 'Float', wave: 'Wave', bounce: 'Bounce', pulse: 'Pulse', still: 'Still' };
   const W = 1920;
   const H = 1080;
 
@@ -64,6 +66,7 @@ const StreamScreens = (() => {
       handles,
       theme: THEMES[q.get('theme')] ? q.get('theme') : 'vibes',
       bg: BGS[q.get('bg')] ? q.get('bg') : 'aurora',
+      fx: MOTIONS[q.get('fx')] ? q.get('fx') : 'float',
       preview: q.has('preview'),
     };
   }
@@ -79,6 +82,7 @@ const StreamScreens = (() => {
     for (const id of cfg.socials) if (cut(cfg.handles[id], 40)) q.set(id, cut(cfg.handles[id], 40));
     q.set('theme', cfg.theme);
     q.set('bg', cfg.bg);
+    q.set('fx', cfg.fx);
     return q.toString().replace(/%2C/gi, ',');
   }
 
@@ -86,7 +90,7 @@ const StreamScreens = (() => {
 
   const esc = (s) => s.replace(/[&<>"']/g, (m) => `&#${m.charCodeAt(0)};`);
   const logo = (s) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${s.d}"/></svg>`;
-  const letters = (text) => [...text].map((ch, i) => `<span class="ch" style="--i:${i}">${esc(ch)}</span>`).join('');
+  const letters = (text) => [...text].map((ch, i) => `<span class="ch" style="--i:${i}" data-ch="${esc(ch)}">${esc(ch)}</span>`).join('');
   const two = (n) => String(n).padStart(2, '0');
 
   const BACKGROUNDS = {
@@ -135,7 +139,7 @@ const StreamScreens = (() => {
       const sub = c.sub === '-' ? '' : c.sub || screen.sub;
       const mins = screen === SCREENS.end ? 0 : c.mins;
 
-      box.className = `ss ss--${c.bg} ss--${c.screen}`;
+      box.className = `ss ss--${c.bg} ss--${c.screen} ss--fx-${c.fx || 'float'}`;
       for (const key of ['bg1', 'bg2', 'accent', 'text', 'panel']) box.style.setProperty(`--${key}`, t[key]);
       box.innerHTML = `
         <div class="ss-bg">${BACKGROUNDS[c.bg]}</div>
@@ -202,5 +206,5 @@ const StreamScreens = (() => {
     create(page, cfg);
   }
 
-  return { SCREENS, THEMES, BGS, parse, toQuery, create };
+  return { SCREENS, THEMES, BGS, MOTIONS, parse, toQuery, create };
 })();

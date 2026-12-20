@@ -5,7 +5,7 @@
 // the same code OBS runs. Nothing is saved: each link holds its settings.
 
 (() => {
-  const { SCREENS, THEMES, BGS, toQuery, create } = StreamScreens;
+  const { SCREENS, THEMES, BGS, MOTIONS, toQuery, create } = StreamScreens;
   const { SERVICES } = NameOverlay;
   const MAX_SOCIALS = 6;
 
@@ -18,6 +18,7 @@
     handles: {},
     theme: 'vibes',
     bg: 'aurora',
+    fx: 'float',
   };
 
   /* ---------- building the inputs ---------- */
@@ -43,6 +44,9 @@
   $('ss-bg').innerHTML = Object.entries(BGS).map(([id, label]) => `
     <label><input class="sr" type="radio" name="bg" value="${id}"${id === cfg.bg ? ' checked' : ''}><span>${label}</span></label>`).join('');
 
+  $('ss-fx').innerHTML = Object.entries(MOTIONS).map(([id, label]) => `
+    <label><input class="sr" type="radio" name="fx" value="${id}"${id === cfg.fx ? ' checked' : ''}><span>${label}</span></label>`).join('');
+
   $('ss-links').innerHTML = Object.entries(SCREENS).map(([id, s]) => `
     <div class="linkrow">
       <label class="label" for="ss-link-${id}">${s.label}</label>
@@ -64,6 +68,7 @@
     handles: cfg.handles,
     theme: cfg.theme,
     bg: cfg.bg,
+    fx: cfg.fx,
   });
   const linkFor = (screen) => `${location.origin}/streamers/screen?${toQuery(screenCfg(screen))}`;
 
@@ -113,6 +118,7 @@
     else if (t.name === 'mins') text.mins = Number(t.value);
     else if (t.name === 'theme') cfg.theme = t.value;
     else if (t.name === 'bg') cfg.bg = t.value;
+    else if (t.name === 'fx') cfg.fx = t.value;
     else if (t.name === 'screen') {
       cfg.screen = t.value;
       syncScreenFields();

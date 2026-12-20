@@ -368,6 +368,8 @@
 .screen-box__note { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
 .screen-box__note b { color: var(--pink); }
 .seg--stack { flex-direction: column; }
+.seg--wrap { flex-wrap: wrap; }
+.seg--wrap label { flex: 1 1 30%; }
 .seg--stack span { justify-items: start; padding: 0 12px; }
 .linkrows { display: grid; gap: 10px; }
 .linkrow .label { margin-bottom: 4px; }
