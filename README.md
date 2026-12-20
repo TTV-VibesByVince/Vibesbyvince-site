@@ -223,7 +223,8 @@ For local testing of the stats lookup, put `FORTNITE_API_KEY=...` in a
 `js/streamers.js`. Free tools for any streamer, one per tab, with the same
 tab pattern as the Fortnite Hub; `/streamers#wheel` opens a tool directly.
 To add a tool: a button and a panel in `streamers.html`, and its name in
-`TOOL_TABS` in `js/streamers.js`.
+`TOOL_TABS` in `js/streamers.js`. Tools not built yet have `is-soon` on their
+tab button (shows a "soon" tag) and a "Coming soon" panel.
 
 - **Name Overlay** (first tab): an animated browser source for OBS / Meld
   showing the streamer's name with each service's logo in turn. The page
@@ -233,6 +234,12 @@ To add a tool: a button and a panel in `streamers.html`, and its name in
   `js/streamers-overlay.js` + `css/streamers-overlay.css` draw it (both the
   real overlay and the previews); `js/streamers-namebuilder.js` is the tab.
   Services and their colors and logos are in `SERVICES`.
+- **Screens**: animated Starting Soon / Be Right Back / Thanks for Watching
+  browser sources (1920 × 1080) with an optional countdown and socials. The
+  page is `streamers/screen.html`; settings are in the link (options listed
+  at the top of `js/streamers-screens.js`, which draws them with
+  `css/streamers-screens.css`). `js/streamers-screenbuilder.js` is the tab.
+  Themes and backgrounds are `THEMES` and `BGS` in `js/streamers-screens.js`.
 - `js/streamers-canvas.js`: shared code for the picture tools still to come
   (Screens, Thumbnails, Schedule Graphic): the name, logo and colors they
   share, color themes, canvas drawing and PNG saving. Not loaded yet.

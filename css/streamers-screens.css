@@ -1,0 +1,230 @@
+/* ===== VibesByVince — Screens (js/streamers-screens.js) =====
+   Used by the screen page (/streamers/screen) and the preview on
+   /streamers. Everything is laid out on a 1920 × 1080 stage and scaled
+   to fit its box. Fonts come from css/streamers-overlay.css. */
+
+.ss-host { position: relative; overflow: hidden; }
+
+.ss {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg1);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  transform-origin: center;
+}
+
+.ss svg { display: block; width: 100%; height: 100%; }
+.ss-bg, .ss-bg i, .ss-bg b { position: absolute; display: block; }
+.ss-bg { inset: 0; overflow: hidden; }
+
+/* ---------- background: Aurora ---------- */
+
+.ss--aurora .ss-bg { background: radial-gradient(ellipse at 50% 120%, var(--bg2), transparent 60%), var(--bg1); }
+.ss--aurora .blob { width: 1500px; height: 1500px; border-radius: 50%; opacity: 0.75; }
+.ss--aurora .b1 { left: -500px; top: -700px; background: radial-gradient(circle, var(--bg2), transparent 62%); animation: ss-drift1 19s ease-in-out infinite alternate; }
+.ss--aurora .b2 { right: -600px; top: -300px; background: radial-gradient(circle, var(--accent), transparent 60%); opacity: 0.38; animation: ss-drift2 23s ease-in-out infinite alternate; }
+.ss--aurora .b3 { left: 200px; bottom: -1000px; background: radial-gradient(circle, var(--bg2), transparent 60%); animation: ss-drift3 17s ease-in-out infinite alternate; }
+.ss--aurora .stars {
+  inset: -60px;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 30% 70%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(3px 3px at 55% 30%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 75% 80%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 90% 15%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 45% 90%, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 640px 520px;
+  animation: ss-stars 60s linear infinite;
+}
+@keyframes ss-drift1 { to { transform: translate(380px, 260px) scale(1.15); } }
+@keyframes ss-drift2 { to { transform: translate(-420px, 200px) scale(0.85); } }
+@keyframes ss-drift3 { to { transform: translate(520px, -160px) scale(1.2); } }
+@keyframes ss-stars { to { transform: translateY(520px); } }
+
+/* ---------- background: Synthwave ---------- */
+
+.ss--synthwave .sky { inset: 0; background: linear-gradient(var(--bg1) 0%, var(--bg1) 25%, var(--bg2) 64%, var(--bg1) 64.2%); }
+.ss--synthwave .sun {
+  left: 50%;
+  top: 150px;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  border-radius: 50%;
+  background: linear-gradient(var(--accent), var(--bg2) 80%);
+  /* the sun's stripes */
+  -webkit-mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 83%, #000 83% 88%, transparent 88%);
+  mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 83%, #000 83% 88%, transparent 88%);
+  opacity: 0.55;
+  animation: ss-sun 6s ease-in-out infinite alternate;
+}
+.ss--synthwave .floor { left: -50%; right: -50%; top: 64%; bottom: 0; perspective: 420px; perspective-origin: 50% 0; overflow: hidden; }
+.ss--synthwave .floor b {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2000px;
+  transform-origin: top;
+  transform: rotateX(72deg);
+  background:
+    linear-gradient(90deg, var(--accent) 3px, transparent 3px) 0 0 / 120px 120px,
+    linear-gradient(var(--accent) 3px, transparent 3px) 0 0 / 120px 120px;
+  opacity: 0.7;
+  animation: ss-floor 1.6s linear infinite;
+}
+.ss--synthwave .haze { left: 0; right: 0; top: 52%; height: 240px; background: linear-gradient(transparent, var(--bg2) 50%, transparent); opacity: 0.45; }
+@keyframes ss-floor { to { background-position: 0 120px, 0 120px; } }
+@keyframes ss-sun { to { transform: translateY(26px); } }
+
+/* ---------- background: Hype ---------- */
+
+.ss--hype .ss-bg { background: linear-gradient(115deg, var(--bg1) 30%, var(--bg2) 140%); }
+.ss--hype .rays {
+  left: 50%;
+  top: 50%;
+  width: 3000px;
+  height: 3000px;
+  margin: -1500px 0 0 -1500px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.06) 0 6deg, transparent 6deg 18deg);
+  animation: ss-spin 60s linear infinite;
+}
+.ss--hype .band { left: -400px; right: -400px; height: 150px; transform: rotate(-12deg); }
+.ss--hype .k1 { top: 40px; background: var(--accent); opacity: 0.9; height: 26px; animation: ss-slide 7s linear infinite; }
+.ss--hype .k2 { top: 95px; background: var(--bg2); opacity: 0.8; animation: ss-slide 11s linear infinite reverse; }
+.ss--hype .k3 { bottom: 60px; background: var(--bg2); opacity: 0.6; height: 110px; animation: ss-slide 9s linear infinite; }
+.ss--hype .band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 60px, rgba(0, 0, 0, 0.18) 60px 120px);
+}
+.ss--hype .speed {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent) 0 22% / 340px 3px no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent) 0 71% / 520px 3px no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent) 0 86% / 260px 2px no-repeat;
+  animation: ss-speed 2.4s linear infinite;
+}
+@keyframes ss-spin { to { transform: rotate(360deg); } }
+@keyframes ss-slide { from { transform: rotate(-12deg) translateX(-240px); } to { transform: rotate(-12deg) translateX(0); } }
+@keyframes ss-speed { from { background-position: -600px 22%, -900px 71%, -300px 86%; } to { background-position: 2400px 22%, 2600px 71%, 2200px 86%; } }
+
+/* ---------- words ---------- */
+
+.ss-main {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.ss--end .ss-main { bottom: 250px; }
+
+.ss-name {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 18px;
+  font: 700 54px 'Rajdhani', 'Inter', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: ss-in 0.9s 0.1s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+.ss-name i { width: 120px; height: 4px; background: var(--accent); }
+.ss-name span { margin-right: -0.22em; }
+
+.ss-head {
+  margin: 0;
+  font: italic 700 210px/0.92 'Rajdhani', 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ss-head__in { display: inline-block; padding: 0 0.12em; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 0 40px var(--bg2)); }
+.ss-head .ch {
+  display: inline-block;
+  white-space: pre;
+  /* the shine sweeps across each letter in turn */
+  background: linear-gradient(100deg, var(--text) 40%, var(--accent) 50%, var(--text) 60%) 0 0 / 2000px 100%;
+  background-attachment: scroll;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    ss-drop 0.8s calc(0.3s + var(--i) * 45ms) cubic-bezier(0.2, 1.5, 0.4, 1) both,
+    ss-bob 3.2s calc(1.4s + var(--i) * 110ms) ease-in-out infinite,
+    ss-shine 5s calc(var(--i) * 60ms) linear infinite;
+}
+@keyframes ss-drop { from { transform: translateY(-260px) rotate(-14deg); opacity: 0; } }
+@keyframes ss-bob { 50% { transform: translateY(-16px); } }
+@keyframes ss-shine { from { background-position: 1200px 0; } to { background-position: -800px 0; } }
+
+.ss-sub {
+  margin: 22px 0 0;
+  font: 600 56px 'Inter', sans-serif;
+  white-space: nowrap;
+  opacity: 0.88;
+  animation: ss-in 0.9s 0.9s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+@keyframes ss-in { from { transform: translateY(40px); opacity: 0; } }
+
+.ss-count {
+  margin-top: 48px;
+  padding: 10px 56px 4px;
+  border-radius: 28px;
+  border: 4px solid var(--accent);
+  background: var(--panel);
+  box-shadow: 0 0 60px -10px var(--accent), inset 0 0 40px -16px var(--accent);
+  font: 700 150px/1 'Rajdhani', 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  animation: ss-in 0.9s 1.2s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+.ss-count__num { display: inline-block; min-width: 3.3ch; }
+.ss-count__num.pop { animation: ss-pop 0.35s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.ss-count.is-done { font-size: 96px; padding: 22px 56px 16px; }
+.ss-count.is-done .ss-count__num { animation: ss-pulse 1.2s ease-in-out infinite; }
+@keyframes ss-pop { from { transform: scale(1.12); } }
+@keyframes ss-pulse { 50% { transform: scale(1.06); } }
+
+/* ---------- socials ---------- */
+
+.ss-socials {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 70px;
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+.ss--end .ss-socials { bottom: 110px; gap: 34px; }
+
+.ss-soc {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 14px 30px 14px 14px;
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+  transition: transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.45s;
+  animation: ss-in 0.8s calc(1.4s + var(--i) * 120ms) cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+.ss-soc.is-on { transform: translateY(-14px) scale(1.07); box-shadow: inset 0 0 0 3px var(--glow), 0 16px 50px -12px var(--glow); }
+.ss-soc__logo { flex: none; width: 74px; height: 74px; padding: 15px; border-radius: 16px; background: var(--c); color: var(--on); }
+.ss-soc__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 46px 'Rajdhani', 'Inter', sans-serif; }
+.ss--end .ss-soc__logo { width: 90px; height: 90px; padding: 18px; }
+.ss--end .ss-soc__name { font-size: 54px; }
