@@ -217,6 +217,26 @@ profile.
 For local testing of the stats lookup, put `FORTNITE_API_KEY=...` in a
 `.dev.vars` file (git-ignored) and run `npx wrangler dev`.
 
+## Streamers Toolbox (`/streamers`)
+
+`streamers.html` + `css/streamers.css` (loaded after `style.css`) +
+`js/streamers.js`. Free tools for any streamer, one per tab, with the same
+tab pattern as the Fortnite Hub; `/streamers#wheel` opens a tool directly.
+To add a tool: a button and a panel in `streamers.html`, and its name in
+`TOOL_TABS` in `js/streamers.js`.
+
+- **Name Overlay** (first tab): an animated browser source for OBS / Meld
+  showing the streamer's name with each service's logo in turn. The page
+  is `streamers/overlay.html`; every setting is in its link
+  (`/streamers/overlay?name=…&s=twitch,kick&style=cube&secs=5&gap=0`, full
+  list at the top of `js/streamers-overlay.js`), so nothing is stored.
+  `js/streamers-overlay.js` + `css/streamers-overlay.css` draw it (both the
+  real overlay and the previews); `js/streamers-namebuilder.js` is the tab.
+  Services and their colors and logos are in `SERVICES`.
+- `js/streamers-canvas.js`: shared code for the picture tools still to come
+  (Screens, Thumbnails, Schedule Graphic): the name, logo and colors they
+  share, color themes, canvas drawing and PNG saving. Not loaded yet.
+
 ## Stream teams raid finder (`/streamteams`)
 
 `streamteams.html` + `css/streamteams.css` + `js/streamteams.js`, API in

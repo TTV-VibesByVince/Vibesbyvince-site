@@ -575,6 +575,22 @@ h1, h2, h3 {
   .fn-promo__btn { align-self: flex-end; }
 }
 
+/* Streamers Toolbox card: the same card in the site's own colors */
+.fn-promo--tools {
+  margin-top: -28px;
+  border-color: rgba(185, 140, 255, 0.4);
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 50%, rgba(255, 63, 200, 0.22), transparent 70%),
+    linear-gradient(120deg, #4a1496, #1a0d2e 60%);
+}
+.fn-promo--tools:hover,
+.fn-promo--tools:focus-visible { border-color: var(--pink); box-shadow: 0 10px 30px rgba(138, 43, 255, 0.35); }
+.fn-promo--tools .fn-promo__eyebrow { color: var(--tiktok); }
+.fn-promo--tools .fn-promo__title { text-shadow: none; }
+.fn-promo--tools .fn-promo__title span { color: #ff8be6; }
+.fn-promo--tools .fn-promo__sub { color: #d6cbe6; }
+.fn-promo--tools .fn-promo__btn { background: linear-gradient(120deg, #c9a6ff, #ff9ae8); color: #160a2b; }
+
 /* drop cards (latest clip / upload / post) */
 
 /* minmax(0, 1fr) keeps the three cards equal width no matter how long a
