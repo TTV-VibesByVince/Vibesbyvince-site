@@ -99,6 +99,23 @@
 
 .hub-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
+/* tools still being built: a small "soon" tag (remove is-soon when one is ready) */
+.hub-tab.is-soon { color: rgba(179, 166, 201, 0.7); }
+.hub-tab.is-soon::after {
+  content: 'soon';
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(55, 242, 224, 0.14);
+  color: var(--cyan);
+  font: 700 0.62rem 'Inter', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+.hub-tab.is-soon.is-on { color: #fff; }
+.hub-tab.is-soon.is-on::after { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
 /* ---------- panels ---------- */
 
 .tabpanel { min-height: 320px; scroll-margin-top: 130px; }
@@ -106,12 +123,26 @@
 
 .tool-soon {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
   min-height: 180px;
   margin: 0;
   border: 1px dashed var(--border);
   border-radius: var(--radius-md);
   color: var(--text-dim);
+}
+
+.tool-soon__chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #fff;
+  font: 700 0.95rem 'Rajdhani', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ---------- form pieces ---------- */
@@ -329,6 +360,22 @@
 .steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.88rem; line-height: 1.55; color: var(--text-dim); }
 .steps b { color: var(--text); }
 
+/* ---------- Screens builder ---------- */
+
+.nob__side--sticky { position: sticky; top: 130px; }
+.screen-preview { aspect-ratio: 16 / 9; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 40px rgba(0, 0, 0, 0.5); }
+.screen-box { display: grid; gap: 14px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: rgba(0, 0, 0, 0.22); }
+.screen-box__note { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+.screen-box__note b { color: var(--pink); }
+.seg--stack { flex-direction: column; }
+.seg--wrap { flex-wrap: wrap; }
+.seg--wrap label { flex: 1 1 30%; }
+.seg--stack span { justify-items: start; padding: 0 12px; }
+.linkrows { display: grid; gap: 10px; }
+.linkrow .label { margin-bottom: 4px; }
+.btn-primary--sm { min-height: 44px; padding: 0 20px; font-size: 1rem; }
+.svc__pick:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
+
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 820px) {
@@ -358,6 +405,10 @@
   .maker__side .btn-primary { justify-self: stretch; }
 
   .nob { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
+  /* Screens: the preview goes first and stays in view while you edit */
+  #ss-form .nob__side { display: contents; }
+  #ss-preview { order: -1; position: sticky; top: 76px; z-index: 4; }
 }
 
 @media (max-width: 480px) {

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/streamers.css">
 <link rel="stylesheet" href="/css/streamers-overlay.css">
+<link rel="stylesheet" href="/css/streamers-screens.css">
 
 <meta property="og:title" content="Streamers Toolbox · VibesByVince">
 <meta property="og:description" content="Free tools for streamers: an animated name overlay, screens, thumbnails, schedule graphics, a wheel, raffles and more.">
@@ -46,14 +47,14 @@
     <div class="hub-tabs__inner" role="tablist">
       <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay">Name Overlay</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
+      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
     </div>
   </nav>
 
@@ -111,64 +112,114 @@
   <!-- Screens -->
   <section class="panel tabpanel" id="tab-screens" role="tabpanel" aria-labelledby="tabbtn-screens" hidden>
     <h2 class="panel__heading">Screens</h2>
-    <p class="tool-sub">Starting Soon, Be Right Back and Thanks for Watching screens that match your branding.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-sub">Animated Starting Soon, Be Right Back and Thanks for Watching screens with a countdown and your socials. Set them up once and you get a link for each one to add to OBS or Meld. Nothing is saved here: your links hold all your settings.</p>
+
+    <form class="nob" id="ss-form" autocomplete="off">
+      <div class="nob__controls">
+        <label class="fld"><span class="label">Your name</span>
+          <input class="field" type="text" id="ss-name" maxlength="30" spellcheck="false" placeholder="YourName"></label>
+
+        <div class="screen-box">
+          <fieldset class="fld"><legend class="label">Screen</legend>
+            <div class="seg seg--stack" id="ss-screen"></div></fieldset>
+          <p class="screen-box__note">Editing the <b id="ss-editing">Starting Soon</b> screen:</p>
+          <label class="fld"><span class="label">Headline</span>
+            <input class="field" type="text" id="ss-head" maxlength="40" spellcheck="true"></label>
+          <label class="fld"><span class="label">Line under it (type - for none)</span>
+            <input class="field" type="text" id="ss-sub" maxlength="60" spellcheck="true"></label>
+          <fieldset class="fld" id="ss-count"><legend class="label">Countdown (minutes)</legend>
+            <div class="seg">
+              <label><input class="sr" type="radio" name="mins" value="0"><span>Off</span></label>
+              <label><input class="sr" type="radio" name="mins" value="2"><span>2</span></label>
+              <label><input class="sr" type="radio" name="mins" value="5"><span>5</span></label>
+              <label><input class="sr" type="radio" name="mins" value="10"><span>10</span></label>
+              <label><input class="sr" type="radio" name="mins" value="15"><span>15</span></label>
+            </div></fieldset>
+        </div>
+
+        <fieldset class="fld"><legend class="label">Socials to show (up to 6)</legend>
+          <div class="svc-list" id="ss-socials"></div>
+          <p class="hint">They show in the order you tick them.</p>
+        </fieldset>
+        <fieldset class="fld"><legend class="label">Colors</legend>
+          <div class="themes" id="ss-themes"></div></fieldset>
+        <fieldset class="fld"><legend class="label">Background</legend>
+          <div class="seg" id="ss-bg"></div></fieldset>
+        <fieldset class="fld"><legend class="label">Headline motion</legend>
+          <div class="seg seg--wrap" id="ss-fx"></div></fieldset>
+      </div>
+
+      <div class="nob__side nob__side--sticky">
+        <div class="screen-preview" id="ss-preview" role="img" aria-label="Preview of the screen"></div>
+        <div class="linkbox">
+          <span class="label">Your screen links</span>
+          <div class="linkrows" id="ss-links"></div>
+          <p class="fld-msg fld-msg--ok" id="ss-copied" role="status"></p>
+          <ol class="steps">
+            <li>In OBS, add a <b>Browser</b> source to the scene (in Meld, a <b>Browser</b> layer) and paste the link as the URL.</li>
+            <li>Set the width to <b>1920</b> and the height to <b>1080</b>.</li>
+            <li>Tick <b>Refresh browser when scene becomes active</b> so the countdown starts over each time you switch to it.</li>
+          </ol>
+          <a class="ghost-btn" id="ss-open" href="#" target="_blank" rel="noopener">Test this screen in a new tab &rarr;</a>
+        </div>
+      </div>
+    </form>
   </section>
 
   <!-- Thumbnails -->
   <section class="panel tabpanel" id="tab-thumbnails" role="tabpanel" aria-labelledby="tabbtn-thumbnails" hidden>
     <h2 class="panel__heading">Thumbnails</h2>
     <p class="tool-sub">Pick a template, add your title and a picture, and save a YouTube thumbnail or TikTok cover.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Schedule Graphic -->
   <section class="panel tabpanel" id="tab-schedule" role="tabpanel" aria-labelledby="tabbtn-schedule" hidden>
     <h2 class="panel__heading">Schedule Graphic</h2>
     <p class="tool-sub">Type in your week and turn it into a picture you can post.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Wheel -->
   <section class="panel tabpanel" id="tab-wheel" role="tabpanel" aria-labelledby="tabbtn-wheel" hidden>
     <h2 class="panel__heading">Wheel</h2>
     <p class="tool-sub">Add your own options, spin, and let the wheel decide.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Raffle -->
   <section class="panel tabpanel" id="tab-raffle" role="tabpanel" aria-labelledby="tabbtn-raffle" hidden>
     <h2 class="panel__heading">Raffle</h2>
     <p class="tool-sub">Paste in your entrants and draw a winner.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Mic Test -->
   <section class="panel tabpanel" id="tab-mic" role="tabpanel" aria-labelledby="tabbtn-mic" hidden>
     <h2 class="panel__heading">Mic Test</h2>
     <p class="tool-sub">See how loud your microphone is before you go live.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- QR Code -->
   <section class="panel tabpanel" id="tab-qr" role="tabpanel" aria-labelledby="tabbtn-qr" hidden>
     <h2 class="panel__heading">QR Code</h2>
     <p class="tool-sub">Turn any link into a QR code for your stream or panels.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Guest Cam -->
   <section class="panel tabpanel" id="tab-guest" role="tabpanel" aria-labelledby="tabbtn-guest" hidden>
     <h2 class="panel__heading">Guest Cam</h2>
     <p class="tool-sub">Bring a guest's camera into OBS or Meld with two links.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <!-- Username Check -->
   <section class="panel tabpanel" id="tab-username" role="tabpanel" aria-labelledby="tabbtn-username" hidden>
     <h2 class="panel__heading">Username Check</h2>
     <p class="tool-sub">See if a name looks free on Twitch, TikTok, YouTube, Kick, Instagram and Bluesky.</p>
-    <p class="tool-soon">This tool isn't ready yet.</p>
+    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
   </section>
 
   <footer class="site-footer">
@@ -184,6 +235,8 @@
 <script src="/js/streamers.js"></script>
 <script src="/js/streamers-overlay.js"></script>
 <script src="/js/streamers-namebuilder.js"></script>
+<script src="/js/streamers-screens.js"></script>
+<script src="/js/streamers-screenbuilder.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>
