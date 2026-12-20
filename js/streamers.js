@@ -11,7 +11,7 @@ $('year').textContent = new Date().getFullYear();
 // One tool at a time, same pattern as the Fortnite Hub. The URL hash
 // remembers the tab (/streamers#wheel), so a link can open a specific tool.
 
-const TOOL_TABS = ['banner', 'screens', 'thumbnails', 'schedule', 'wheel', 'raffle', 'mic', 'qr', 'guest', 'username'];
+const TOOL_TABS = ['overlay', 'screens', 'thumbnails', 'schedule', 'wheel', 'raffle', 'mic', 'qr', 'guest', 'username'];
 const tabBar = document.querySelector('.hub-tabs');
 const tabList = document.querySelector('.hub-tabs__inner');
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Streamers Toolbox · VibesByVince</title>
-<meta name="description" content="Free tools for streamers: make banners, stream screens, thumbnails and schedule graphics, spin a wheel, run a raffle, test your mic and more.">
+<meta name="description" content="Free tools for streamers: an animated name overlay for OBS, stream screens, thumbnails and schedule graphics, spin a wheel, run a raffle, test your mic and more.">
 <meta name="theme-color" content="#08050d">
 <link rel="canonical" href="https://vibesbyvince.com/streamers">
 
@@ -14,9 +14,10 @@
 <link rel="preload" href="/assets/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/streamers.css">
+<link rel="stylesheet" href="/css/streamers-overlay.css">
 
 <meta property="og:title" content="Streamers Toolbox · VibesByVince">
-<meta property="og:description" content="Free tools for streamers: banners, screens, thumbnails, schedule graphics, a wheel, raffles and more.">
+<meta property="og:description" content="Free tools for streamers: an animated name overlay, screens, thumbnails, schedule graphics, a wheel, raffles and more.">
 <meta property="og:image" content="https://vibesbyvince.com/assets/banner.jpg">
 <meta property="og:url" content="https://vibesbyvince.com/streamers">
 <meta property="og:type" content="website">
@@ -43,7 +44,7 @@
   <!-- Tabs: one tool at a time (js/streamers.js). Links like /streamers#wheel open a tab directly. -->
   <nav class="hub-tabs" aria-label="Streamers Toolbox tools">
     <div class="hub-tabs__inner" role="tablist">
-      <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-banner" aria-controls="tab-banner" aria-selected="true" data-tab="banner">Banner Maker</button>
+      <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay">Name Overlay</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
@@ -56,54 +57,53 @@
     </div>
   </nav>
 
-  <!-- Banner Maker -->
-  <section class="panel tabpanel" id="tab-banner" role="tabpanel" aria-labelledby="tabbtn-banner">
-    <h2 class="panel__heading">Banner Maker</h2>
-    <p class="tool-sub">Make a banner for your channel with your name, logo and colors. Everything stays in your browser, nothing is uploaded.</p>
+  <!-- Name Overlay -->
+  <section class="panel tabpanel" id="tab-overlay" role="tabpanel" aria-labelledby="tabbtn-overlay">
+    <h2 class="panel__heading">Name Overlay</h2>
+    <p class="tool-sub">An animated overlay for OBS or Meld that shows your name with the logo of each place you stream. Pick a style, copy your link and add it as a browser source. No sign-up, and nothing is saved here: your link holds all your settings.</p>
 
-    <form class="maker" id="bn-form" autocomplete="off">
-      <div class="maker__controls">
-        <label class="fld"><span class="label">Size</span>
-          <select class="field" name="size">
-            <option value="twitch-banner">Twitch profile banner</option>
-            <option value="twitch-panel">Twitch panel</option>
-            <option value="twitch-offline">Twitch offline screen</option>
-            <option value="youtube-banner">YouTube channel banner</option>
-            <option value="tiktok-profile">TikTok profile picture</option>
-            <option value="kick-banner">Kick banner</option>
-          </select></label>
-        <div class="fld-group" id="bn-brand"></div>
-        <label class="fld"><span class="label">Tagline (optional)</span>
-          <input class="field" type="text" name="tagline" maxlength="90" placeholder="Live every Friday night"></label>
-        <fieldset class="fld"><legend class="label">Background</legend>
-          <div class="seg"><label><input class="sr" type="radio" name="bg" value="glow" checked><span>Glow</span></label><label><input class="sr" type="radio" name="bg" value="gradient"><span>Gradient</span></label><label><input class="sr" type="radio" name="bg" value="slashes"><span>Slashes</span></label><label><input class="sr" type="radio" name="bg" value="dots"><span>Dots</span></label></div></fieldset>
-        <div class="fld-group" id="bn-logo-opts" hidden>
-          <fieldset class="fld" id="bn-place"><legend class="label">Logo position</legend>
-          <div class="seg"><label><input class="sr" type="radio" name="place" value="left" checked><span>Left</span></label><label><input class="sr" type="radio" name="place" value="above"><span>Above</span></label><label><input class="sr" type="radio" name="place" value="right"><span>Right</span></label></div></fieldset>
-          <fieldset class="fld"><legend class="label">Logo shape</legend>
-          <div class="seg"><label><input class="sr" type="radio" name="shape" value="original" checked><span>Original</span></label><label><input class="sr" type="radio" name="shape" value="circle"><span>Circle</span></label></div></fieldset>
-          <label class="fld"><span class="label">Logo size</span>
-            <input class="range" type="range" name="logoSize" min="30" max="100" value="85"></label>
-        </div>
-        <fieldset class="fld" id="bn-align"><legend class="label">Line up</legend>
-          <div class="seg"><label><input class="sr" type="radio" name="align" value="center" checked><span>Center</span></label><label><input class="sr" type="radio" name="align" value="left"><span>Left</span></label><label><input class="sr" type="radio" name="align" value="right"><span>Right</span></label></div></fieldset>
-        <fieldset class="fld"><legend class="label">Name font</legend>
-          <div class="seg"><label><input class="sr" type="radio" name="font" value="rajdhani" checked><span>Rajdhani</span></label><label><input class="sr" type="radio" name="font" value="inter"><span>Inter</span></label></div></fieldset>
-        <label class="fld"><span class="label">Text size</span>
-          <input class="range" type="range" name="textSize" min="40" max="130" value="85"></label>
-        <label class="tick"><input type="checkbox" name="caps" checked> Name in capital letters</label>
+    <form class="nob" id="no-form" autocomplete="off">
+      <div class="nob__controls">
+        <label class="fld"><span class="label">Your name</span>
+          <input class="field" type="text" id="no-name" maxlength="30" spellcheck="false" placeholder="YourName"></label>
+        <fieldset class="fld"><legend class="label">Where you stream</legend>
+          <div class="svc-list" id="no-services"></div>
+          <p class="hint">Logos play in the order you tick them.</p>
+        </fieldset>
+        <fieldset class="fld"><legend class="label">Each logo stays for</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="secs" value="3"><span>3 s</span></label>
+            <label><input class="sr" type="radio" name="secs" value="5" checked><span>5 s</span></label>
+            <label><input class="sr" type="radio" name="secs" value="8"><span>8 s</span></label>
+            <label><input class="sr" type="radio" name="secs" value="12"><span>12 s</span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">Hide after each round for</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="gap" value="0" checked><span>Never</span></label>
+            <label><input class="sr" type="radio" name="gap" value="30"><span>30 s</span></label>
+            <label><input class="sr" type="radio" name="gap" value="60"><span>1 min</span></label>
+            <label><input class="sr" type="radio" name="gap" value="300"><span>5 min</span></label>
+          </div></fieldset>
       </div>
 
-      <div class="maker__side">
-        <div class="stage" id="bn-stage">
-          <canvas class="stage__canvas" id="bn-canvas" width="1200" height="480" role="img" aria-label="Banner preview"></canvas>
-          <div class="guide" id="bn-guide" aria-hidden="true" hidden></div>
+      <div class="nob__side">
+        <fieldset class="fld"><legend class="label">Style</legend>
+          <div class="styles" id="no-styles"></div>
+        </fieldset>
+        <div class="linkbox">
+          <label class="label" for="no-link">Your overlay link</label>
+          <div class="linkbox__row">
+            <input class="field" type="text" id="no-link" readonly>
+            <button class="btn-primary" type="button" id="no-copy">Copy link</button>
+          </div>
+          <p class="fld-msg fld-msg--ok" id="no-copied" role="status"></p>
+          <ol class="steps">
+            <li>In OBS, add a <b>Browser</b> source (in Meld, a <b>Browser</b> layer) and paste your link as the URL.</li>
+            <li>Set the width to <b>940</b> and the height to <b>260</b>, then drag it where you want it.</li>
+            <li>Changed something here? Copy the new link and paste it over the old one.</li>
+          </ol>
+          <a class="ghost-btn" id="no-open" href="#" target="_blank" rel="noopener">Test the link in a new tab &rarr;</a>
         </div>
-        <p class="stage-info"><span id="bn-dims"></span>
-          <label class="tick" id="bn-guide-row" hidden><input type="checkbox" name="guide" checked> Show safe area (not in the download)</label></p>
-        <p class="hint" id="bn-hint" hidden></p>
-        <button class="btn-primary" type="button" id="bn-save">Download PNG</button>
-        <p class="fld-msg" id="bn-status" role="status"></p>
       </div>
     </form>
   </section>
@@ -182,8 +182,8 @@
 </a>
 
 <script src="/js/streamers.js"></script>
-<script src="/js/streamers-canvas.js"></script>
-<script src="/js/streamers-banner.js"></script>
+<script src="/js/streamers-overlay.js"></script>
+<script src="/js/streamers-namebuilder.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>

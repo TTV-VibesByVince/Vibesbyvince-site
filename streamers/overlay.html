@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Name Overlay · Streamers Toolbox</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/assets/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/streamers-overlay.css">
+<style>
+  /* see-through for OBS and Meld; a dark background when checking the link in a browser */
+  html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  html.nov-preview { background: #08050d; }
+  #name-overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; color: #b3a6c9; font: 500 16px system-ui, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<div id="name-overlay"></div>
+<script src="/js/streamers-overlay.js"></script>
+</body>
+</html>
