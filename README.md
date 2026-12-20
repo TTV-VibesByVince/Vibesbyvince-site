@@ -217,6 +217,14 @@ profile.
 For local testing of the stats lookup, put `FORTNITE_API_KEY=...` in a
 `.dev.vars` file (git-ignored) and run `npx wrangler dev`.
 
+## Streamers Toolbox (`/streamers`)
+
+`streamers.html` + `css/streamers.css` (loaded after `style.css`) +
+`js/streamers.js`. Free tools for any streamer, one per tab, with the same
+tab pattern as the Fortnite Hub; `/streamers#wheel` opens a tool directly.
+To add a tool: a button and a panel in `streamers.html`, and its name in
+`TOOL_TABS` in `js/streamers.js`.
+
 ## Stream teams raid finder (`/streamteams`)
 
 `streamteams.html` + `css/streamteams.css` + `js/streamteams.js`, API in
