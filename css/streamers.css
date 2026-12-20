@@ -303,6 +303,32 @@
 .guide { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px dashed #fff; outline: 1px solid rgba(0, 0, 0, 0.35); pointer-events: none; }
 .guide--circle { border-radius: 50%; outline: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
 
+/* ---------- Thumbnails ---------- */
+
+.th-dim { font-size: 0.72rem; font-weight: 500; opacity: 0.7; }
+.th-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.th-pick { padding: 4px 4px 8px; }
+.th-pick .style-pick__name { font-size: 1rem; }
+.th-pick__mini { display: block; width: 100%; max-height: 190px; object-fit: contain; border-radius: 8px; background: #0d0816; }
+.th-title { min-height: 64px; resize: vertical; font: inherit; line-height: 1.4; }
+.th-pic-tools { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: end; margin-top: 10px; }
+.th-pic-tools .hint { grid-column: 1 / -1; }
+.th-zoom output { color: #fff; font-weight: 700; }
+.th-tips { margin-bottom: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(55, 242, 224, 0.28); background: rgba(55, 242, 224, 0.06); font-size: 0.82rem; line-height: 1.5; color: var(--text-dim); }
+.th-tips__title { margin: 0 0 6px; font: 700 0.95rem 'Rajdhani', sans-serif; letter-spacing: 0.02em; color: var(--cyan); }
+.th-tips ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.th-tips b { color: #fff; font-weight: 600; }
+.th-tips__small { margin: 8px 0 0; font-size: 0.74rem; opacity: 0.8; }
+.th-cut { display: grid; gap: 4px; margin-top: 10px; }
+.th-cut .fld-msg { margin: 0; }
+.th-outline { display: grid; gap: 10px; margin: 6px 0 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+.th-outline .fld, .th-outline .label { margin: 0; }
+.th-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#th-canvas.is-draggable { cursor: grab; touch-action: none; }
+#th-canvas.is-dragging { cursor: grabbing; }
+#th-canvas:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#th-saved:empty { display: none; }
+
 /* ---------- Name Overlay builder ---------- */
 
 .nob { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }

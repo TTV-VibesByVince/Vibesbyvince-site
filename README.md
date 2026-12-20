@@ -240,9 +240,18 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   at the top of `js/streamers-screens.js`, which draws them with
   `css/streamers-screens.css`). `js/streamers-screenbuilder.js` is the tab.
   Themes and backgrounds are `THEMES` and `BGS` in `js/streamers-screens.js`.
-- `js/streamers-canvas.js`: shared code for the picture tools still to come
-  (Screens, Thumbnails, Schedule Graphic): the name, logo and colors they
-  share, color themes, canvas drawing and PNG saving. Not loaded yet.
+- **Thumbnails**: YouTube thumbnails (1280 × 720) and TikTok covers
+  (1080 × 1920) drawn on a canvas in the browser; the picture is never
+  uploaded. `js/streamers-thumbnails.js` holds the four templates (`DRAW`),
+  the title layout (`*stars*` pick highlighted words) and picture dragging.
+  "Cut out the person" is `js/streamers-cutout.js`, using Google's
+  MediaPipe Selfie Segmenter stored in `assets/vendor/mediapipe/` (Apache
+  2.0, see the README there). It runs in the browser and loads only when
+  ticked. `streamers.html` sets `connect-src 'self'` so MediaPipe can't send
+  its usage statistics to Google; keep that if you add anything to the page
+  that calls another site.
+- `js/streamers-canvas.js` (`TB`): shared code for the picture tools: color
+  themes, reading pictures, canvas text and backgrounds, PNG saving.
 
 ## Stream teams raid finder (`/streamteams`)
 

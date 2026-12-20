@@ -331,7 +331,7 @@ const TB = (() => {
   }
 
   return {
-    brand, onBrand, brandFields, readImage, fontsReady,
+    THEMES, brand, onBrand, brandFields, readImage, fontsReady,
     drawBackground, fitLines, drawLines, drawLogo, download, perFrame, contrast, alpha,
   };
 })();
