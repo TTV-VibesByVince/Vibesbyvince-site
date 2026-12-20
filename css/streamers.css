@@ -378,7 +378,9 @@
 
 /* ---------- smaller screens ---------- */
 
-@media (max-width: 820px) {
+/* Below this width two rows of five no longer fit (the "soon" tags make
+   names wider), so the tabs become one row that scrolls sideways. */
+@media (max-width: 1060px) {
   .hub-tabs__inner {
     display: flex;
     overflow-x: auto;
@@ -387,6 +389,9 @@
   }
   .hub-tabs__inner::-webkit-scrollbar { display: none; }
   .hub-tab { flex: none; }
+}
+
+@media (max-width: 820px) {
   .tabpanel { scroll-margin-top: 80px; }
 
   /* the preview goes on top and stays in view while you edit */
