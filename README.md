@@ -250,6 +250,12 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   ticked. `streamers.html` sets `connect-src 'self'` so MediaPipe can't send
   its usage statistics to Google; keep that if you add anything to the page
   that calls another site.
+- **Schedule Graphic**: a weekly schedule picture from what the visitor
+  types (day, time, game rows). Fully generic: it never reads this site's
+  calendar and makes no server calls. `js/streamers-schedule.js` is the data
+  model (`week()`) and the three templates (`DRAW`: weekly grid 1920 × 1080,
+  vertical list 1080 × 1920, today 1080 × 1080); `js/streamers-schedulebuilder.js`
+  is the tab. Name, logo and colors come from `TB.brandFields`.
 - `js/streamers-canvas.js` (`TB`): shared code for the picture tools: color
   themes, reading pictures, canvas text and backgrounds, PNG saving.
 
