@@ -334,9 +334,11 @@
 .sg-picks { grid-template-columns: repeat(3, 1fr); }
 .sg-picks .th-pick__mini { aspect-ratio: 1; object-fit: contain; }
 .sg-picks .style-pick__name { flex-wrap: wrap; gap: 0 6px; font-size: 0.95rem; line-height: 1.15; }
-.sg-head, .sg-row { display: grid; grid-template-columns: 0.85fr 0.95fr 1.9fr auto; gap: 6px; align-items: center; }
-.sg-head { padding: 0 2px 4px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
-.sg-head::after { content: ''; width: 34px; }
+.sg-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-areas: 'day time x' 'game game game'; gap: 6px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.sg-row__day { grid-area: day; }
+.sg-row__time { grid-area: time; }
+.sg-row__game { grid-area: game; }
+.sg-row__x { grid-area: x; }
 .sg-rows { display: grid; gap: 6px; }
 .sg-row .field { min-width: 0; padding-left: 10px; padding-right: 8px; }
 .sg-row__x { width: 34px; padding: 0; justify-content: center; }
@@ -346,14 +348,6 @@
 #sg-count:empty, #sg-saved:empty { display: none; }
 .sg-brand { display: grid; gap: 18px; }
 .small-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-@media (max-width: 560px) {
-  .sg-head { display: none; }
-  .sg-row { grid-template-columns: 96px 1fr auto; grid-template-areas: 'day time x' 'game game game'; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .sg-row__day { grid-area: day; }
-  .sg-row__time { grid-area: time; }
-  .sg-row__game { grid-area: game; }
-  .sg-row__x { grid-area: x; }
-}
 
 /* ---------- Name Overlay builder ---------- */
 
