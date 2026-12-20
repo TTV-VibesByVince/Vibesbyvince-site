@@ -50,7 +50,7 @@
       <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay">Name Overlay</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
@@ -249,8 +249,58 @@
   <!-- Schedule Graphic -->
   <section class="panel tabpanel" id="tab-schedule" role="tabpanel" aria-labelledby="tabbtn-schedule" hidden>
     <h2 class="panel__heading">Schedule Graphic</h2>
-    <p class="tool-sub">Type in your week and turn it into a picture you can post.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Type in your week and get a schedule picture for Discord, X, Instagram or your stories. Nothing is saved or sent anywhere: it's all made in your browser.</p>
+    <div class="maker" id="sg-tool">
+      <div class="maker__controls">
+        <fieldset class="fld"><legend class="label">Template</legend>
+          <div class="th-picks sg-picks" id="sg-templates"></div></fieldset>
+
+        <fieldset class="fld sg-streams"><legend class="label">Your streams</legend>
+          <div class="sg-head" aria-hidden="true"><span>Day</span><span>Time</span><span>Game</span></div>
+          <div class="sg-rows" id="sg-rows"></div>
+          <p class="hint" id="sg-empty" hidden>No streams yet. Add one below.</p>
+          <div class="sg-actions">
+            <button class="small-btn" type="button" id="sg-add">+ Add a stream</button>
+            <button class="small-btn" type="button" id="sg-clear">Clear all</button>
+          </div>
+          <p class="hint" id="sg-count" role="status"></p>
+          <p class="hint">Days with nothing on them show as days off. Two streams on one day? Add two rows.</p>
+        </fieldset>
+
+        <div class="th-pair">
+          <label class="fld"><span class="label">Heading</span>
+            <input class="field" type="text" id="sg-title" maxlength="30" value="Stream Schedule" autocomplete="off"></label>
+          <label class="fld"><span class="label">Time zone (optional)</span>
+            <input class="field" type="text" id="sg-tz" maxlength="12" placeholder="EST" autocomplete="off"></label>
+        </div>
+        <label class="fld"><span class="label">Dates or note (optional)</span>
+          <input class="field" type="text" id="sg-sub" maxlength="30" placeholder="Dec 22 – 28" autocomplete="off"></label>
+
+        <fieldset class="fld"><legend class="label">Week starts on</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="sg-start" value="mon" checked><span>Monday</span></label>
+            <label><input class="sr" type="radio" name="sg-start" value="sun"><span>Sunday</span></label>
+          </div></fieldset>
+
+        <div class="th-pair sg-today" id="sg-today-opts" hidden>
+          <label class="fld"><span class="label">Day to show up front</span>
+            <select class="field" id="sg-highlight"></select></label>
+          <label class="fld"><span class="label">Its label</span>
+            <input class="field" type="text" id="sg-label" maxlength="14" value="Today" autocomplete="off"></label>
+        </div>
+
+        <div class="sg-brand" id="sg-brand"></div>
+
+        <fieldset class="fld"><legend class="label">Background</legend>
+          <div class="seg" id="sg-bg"></div></fieldset>
+      </div>
+      <div class="maker__side">
+        <div class="stage" id="sg-stage"><canvas class="stage__canvas" id="sg-canvas" width="1920" height="1080" role="img" aria-label="Schedule preview"></canvas></div>
+        <p class="stage-info"><span id="sg-size">Weekly grid · 1920 × 1080</span></p>
+        <button class="btn-primary" type="button" id="sg-save">Download PNG</button>
+        <p class="hint" role="status" id="sg-saved"></p>
+      </div>
+    </div>
   </section>
 
   <!-- Wheel -->
@@ -313,6 +363,8 @@
 <script src="/js/streamers-canvas.js"></script>
 <script src="/js/streamers-cutout.js"></script>
 <script src="/js/streamers-thumbnails.js"></script>
+<script src="/js/streamers-schedule.js"></script>
+<script src="/js/streamers-schedulebuilder.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>
