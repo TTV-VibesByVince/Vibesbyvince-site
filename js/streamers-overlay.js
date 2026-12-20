@@ -64,7 +64,8 @@ const NameOverlay = (() => {
     q.set('style', cfg.style);
     q.set('secs', cfg.secs);
     if (cfg.gap) q.set('gap', cfg.gap);
-    return q.toString();
+    // commas don't need escaping in a link, and %2C is harder to read
+    return q.toString().replace(/%2C/gi, ',');
   }
 
   /* ---------- drawing helpers ---------- */
