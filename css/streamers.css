@@ -314,6 +314,15 @@
 .th-pic-tools { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: end; margin-top: 10px; }
 .th-pic-tools .hint { grid-column: 1 / -1; }
 .th-zoom output { color: #fff; font-weight: 700; }
+.th-tips { margin-bottom: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(55, 242, 224, 0.28); background: rgba(55, 242, 224, 0.06); font-size: 0.82rem; line-height: 1.5; color: var(--text-dim); }
+.th-tips__title { margin: 0 0 6px; font: 700 0.95rem 'Rajdhani', sans-serif; letter-spacing: 0.02em; color: var(--cyan); }
+.th-tips ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.th-tips b { color: #fff; font-weight: 600; }
+.th-tips__small { margin: 8px 0 0; font-size: 0.74rem; opacity: 0.8; }
+.th-cut { display: grid; gap: 4px; margin-top: 10px; }
+.th-cut .fld-msg { margin: 0; }
+.th-outline { display: grid; gap: 10px; margin: 6px 0 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+.th-outline .fld, .th-outline .label { margin: 0; }
 .th-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #th-canvas.is-draggable { cursor: grab; touch-action: none; }
 #th-canvas.is-dragging { cursor: grabbing; }

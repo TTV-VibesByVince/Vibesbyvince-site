@@ -7,6 +7,8 @@
 <meta name="description" content="Free tools for streamers: an animated name overlay for OBS, stream screens, thumbnails and schedule graphics, spin a wheel, run a raffle, test your mic and more.">
 <meta name="theme-color" content="#08050d">
 <link rel="canonical" href="https://vibesbyvince.com/streamers">
+<!-- only talk to this site: also stops MediaPipe (Thumbnails cut-out) sending usage statistics to Google -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -187,16 +189,40 @@
         </div>
         <div class="fld">
           <span class="label" id="th-pic-l">Picture</span>
+          <div class="th-tips">
+            <p class="th-tips__title">Tips for a great picture</p>
+            <ul>
+              <li><b>A game scene or screenshot:</b> add it, then drag it on the preview to show the best part.</li>
+              <li><b>A photo of you:</b> tick <b>Cut out the person</b> and the background disappears. It works best facing the camera from the chest up, in good light, against a plain background, with only you in the photo.</li>
+              <li><b>Already cut out?</b> A PNG with a see-through background is used as it is. You can still add an outline.</li>
+              <li><b>Go big:</b> use a sharp picture at least 1280 pixels wide so it doesn't look blurry.</li>
+            </ul>
+            <p class="th-tips__small">Your picture never leaves your device. The cut-out runs in your browser, using Google's MediaPipe (Apache 2.0).</p>
+          </div>
           <div class="logo-pick">
             <label class="drop"><input class="sr" type="file" id="th-file" accept="image/*" aria-labelledby="th-pic-l"><span class="drop__text">Choose a picture, or drop one here</span></label>
             <button class="small-btn" type="button" id="th-remove" hidden>Remove</button>
           </div>
           <p class="fld-msg" role="status" id="th-pic-msg"></p>
-          <div class="th-pic-tools" id="th-pic-tools" hidden>
+          <div class="th-cut" id="th-pic-tools" hidden>
+            <label class="tick"><input type="checkbox" id="th-cut"><span>Cut out the person</span></label>
+            <p class="fld-msg" role="status" id="th-cut-msg"></p>
+            <div class="th-outline" id="th-outline-tools" hidden>
+              <fieldset class="fld"><legend class="label">Outline</legend>
+                <div class="seg">
+                  <label><input class="sr" type="radio" name="th-outline" value="none"><span>None</span></label>
+                  <label><input class="sr" type="radio" name="th-outline" value="white" checked><span>White</span></label>
+                  <label><input class="sr" type="radio" name="th-outline" value="accent"><span>Highlight</span></label>
+                </div></fieldset>
+              <label class="fld" id="th-thick-wrap"><span class="label">Thickness</span>
+                <input class="range" type="range" id="th-thick" min="1" max="10" step="1" value="5"></label>
+            </div>
+          <div class="th-pic-tools">
             <label class="th-zoom"><span class="label">Zoom <output id="th-zoom-out">100%</output></span>
               <input class="range" type="range" id="th-zoom" min="50" max="300" step="1" value="100"></label>
             <button class="small-btn" type="button" id="th-center">Reset</button>
-            <p class="hint">Drag the picture on the preview to move it. Burst works best with a PNG that has a see-through background.</p>
+            <p class="hint">Drag the picture on the preview to move it.</p>
+          </div>
           </div>
         </div>
         <div class="th-pair">
@@ -285,6 +311,7 @@
 <script src="/js/streamers-screens.js"></script>
 <script src="/js/streamers-screenbuilder.js"></script>
 <script src="/js/streamers-canvas.js"></script>
+<script src="/js/streamers-cutout.js"></script>
 <script src="/js/streamers-thumbnails.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>

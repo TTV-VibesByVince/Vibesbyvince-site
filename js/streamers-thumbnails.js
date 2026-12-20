@@ -7,7 +7,9 @@
 // saving.
 //
 //   Title       *stars* around words draw them in the highlight color
-//   Picture     drag it on the preview to move it, slider to zoom
+//   Picture     drag it on the preview to move it, slider to zoom.
+//               "Cut out the person" uses Cutout (js/streamers-cutout.js),
+//               which runs on the visitor's device
 //   Templates   Spotlight, Impact, Burst, Card (each lays itself out for
 //               both sizes)
 
@@ -39,12 +41,19 @@
     pic: null,      // the picture, as a canvas
     sticker: null,  // the same picture with a white outline (Burst)
     picName: '',
+    cut: false,     // cut out the person
+    cutPic: null,   // the cut-out, once it's ready
+    picAlpha: false, // the picture came with a see-through background
+    outline: 'white', // none | white | accent
+    thick: 5,       // outline thickness, 1 to 10
     zoom: 1,
     ox: 0,          // picture offset, as a share of its area
     oy: 0,
     safe: true,
   };
   let dragArea = null; // where the picture sits in the big preview
+  let outlined = { key: '', canvas: null }; // the cut-out with its outline
+  let cutJob = 0; // so a slow cut-out of an old picture is ignored
 
   /* ---------- text ---------- */
 
@@ -219,33 +228,24 @@
 
   // A white cut-out outline around the picture. Shows best on a PNG with a
   // see-through background; a normal photo just gets a white border.
-  function makeSticker(pic) {
-    const r = Math.max(4, Math.round(Math.max(pic.width, pic.height) * 0.018));
-    const shape = document.createElement('canvas');
-    shape.width = pic.width;
-    shape.height = pic.height;
-    const s = shape.getContext('2d');
-    s.drawImage(pic, 0, 0);
-    s.globalCompositeOperation = 'source-in';
-    s.fillStyle = '#ffffff';
-    s.fillRect(0, 0, shape.width, shape.height);
+  const makeSticker = (pic) => Cutout.outline(pic, '#ffffff', Math.max(4, Math.max(pic.width, pic.height) * 0.018));
 
-    const out = document.createElement('canvas');
-    out.width = pic.width + r * 2;
-    out.height = pic.height + r * 2;
-    const o = out.getContext('2d');
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2;
-      o.drawImage(shape, r + Math.cos(a) * r, r + Math.sin(a) * r);
-    }
-    o.drawImage(pic, r, r);
-    return out;
+  const isCut = () => !!(state.pic && state.cut && state.cutPic);
+
+  // the cut-out person with the chosen outline (kept until something changes)
+  function cutImage(colors) {
+    if (state.outline === 'none') return state.cutPic;
+    const color = state.outline === 'accent' ? colors.accent : '#ffffff';
+    const key = `${color}|${state.thick}`;
+    if (outlined.canvas && outlined.key === key && outlined.from === state.cutPic) return outlined.canvas;
+    const px = Math.max(state.cutPic.width, state.cutPic.height) * 0.004 * state.thick;
+    outlined = { key, from: state.cutPic, canvas: Cutout.outline(state.cutPic, color, px) };
+    return outlined.canvas;
   }
 
   // cover: fills the area (cropping); contain: all of it shows, standing
   // on the bottom of the area
-  function placePicture(area, fit) {
-    const img = fit === 'contain' ? state.sticker : state.pic;
+  function placePicture(area, fit, img = fit === 'contain' ? state.sticker : state.pic) {
     const base = fit === 'contain'
       ? Math.min(area.w / img.width, area.h / img.height)
       : Math.max(area.w / img.width, area.h / img.height);
@@ -257,15 +257,18 @@
     return { img, x: cx - w / 2, y: cy - h / 2, w, h };
   }
 
-  // clip: builds the path the picture is cut to (or null)
-  function picture(ctx, mode, colors, u, area, fit, clip) {
+  // clip: builds the path the picture is cut to (or null). A cut-out
+  // person isn't clipped: they stand on the bottom of the area and may
+  // pop out of it. between() draws anything that goes behind them.
+  function picture(ctx, mode, colors, u, area, fit, clip, between) {
+    const cut = isCut();
     ctx.save();
     if (clip) {
       ctx.beginPath();
       clip(ctx);
       ctx.clip();
     }
-    if (state.pic) {
+    if (state.pic && !cut) {
       const p = placePicture(area, fit);
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(p.img, p.x, p.y, p.w, p.h);
@@ -277,7 +280,7 @@
         ctx.fillStyle = g;
         ctx.fillRect(area.x, area.y, area.w, area.h);
       }
-      if (mode === 'preview') {
+      if (!state.pic && mode === 'preview') {
         ctx.font = smallFont(30 * u);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
         ctx.textAlign = 'center';
@@ -286,6 +289,17 @@
       }
     }
     ctx.restore();
+    if (between) between();
+    if (cut) {
+      const p = placePicture(area, 'contain', cutImage(colors));
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+      ctx.shadowBlur = 40 * u;
+      ctx.shadowOffsetY = 12 * u;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(p.img, p.x, p.y, p.w, p.h);
+      ctx.restore();
+    }
     if (mode === 'preview') dragArea = { ...area, matrix: ctx.getTransform() };
   }
 
@@ -304,17 +318,18 @@
       TB.drawBackground(ctx, W, H, c, 'glow');
       const edge = P ? [[W, H * 0.54], [0, H * 0.6]] : [[W * 0.5, 0], [W * 0.4, H]];
       const area = P ? { x: 0, y: 0, w: W, h: H * 0.6 } : { x: W * 0.4, y: 0, w: W * 0.6, h: H };
-      picture(ctx, mode, c, u, area, 'cover', poly(P ? [[0, 0], [W, 0], ...edge] : [edge[0], [W, 0], [W, H], edge[1]]));
-      ctx.save();
-      ctx.strokeStyle = c.accent;
-      ctx.lineWidth = 12 * u;
-      ctx.shadowColor = c.accent;
-      ctx.shadowBlur = 36 * u;
-      ctx.beginPath();
-      ctx.moveTo(...edge[0]);
-      ctx.lineTo(...edge[1]);
-      ctx.stroke();
-      ctx.restore();
+      picture(ctx, mode, c, u, area, 'cover', poly(P ? [[0, 0], [W, 0], ...edge] : [edge[0], [W, 0], [W, H], edge[1]]), () => {
+        ctx.save();
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 12 * u;
+        ctx.shadowColor = c.accent;
+        ctx.shadowBlur = 36 * u;
+        ctx.beginPath();
+        ctx.moveTo(...edge[0]);
+        ctx.lineTo(...edge[1]);
+        ctx.stroke();
+        ctx.restore();
+      });
       if (P) {
         title(ctx, mode, c, { x: 60 * u, y: H * 0.6 + 50 * u, w: W - 120 * u, h: H * 0.81 - H * 0.6 - 50 * u }, { align: 'center', maxLines: 4, start: 150 * u });
         badge(ctx, c, u, 50 * u, GRID_CROP + 30 * u);
@@ -533,6 +548,11 @@
     root.querySelector('.drop__text').textContent = state.pic ? state.picName : 'Choose a picture, or drop one here';
     $('th-remove').hidden = !state.pic;
     $('th-pic-tools').hidden = !state.pic;
+    $('th-cut').checked = state.cut;
+    $('th-outline-tools').hidden = !isCut();
+    root.querySelectorAll('[name="th-outline"]').forEach((r) => { r.checked = r.value === state.outline; });
+    $('th-thick').value = state.thick;
+    $('th-thick-wrap').hidden = state.outline === 'none';
     zoomEl.value = Math.round(state.zoom * 100);
     $('th-zoom-out').textContent = `${Math.round(state.zoom * 100)}%`;
     canvas.classList.toggle('is-draggable', !!state.pic);
@@ -550,7 +570,15 @@
       state.colors = { bg1: theme.bg1, bg2: theme.bg2, accent: theme.accent, text: theme.text };
     } else if (t.id === 'th-caps') state.caps = t.checked;
     else if (t.id === 'th-safe') state.safe = t.checked;
-    else return;
+    else if (t.name === 'th-outline') state.outline = t.value;
+    else if (t.id === 'th-cut') {
+      state.cut = t.checked;
+      state.zoom = 1;
+      state.ox = 0;
+      state.oy = 0;
+      if (state.cut) startCut();
+      else cutMsg('');
+    } else return;
     update();
   });
 
@@ -563,6 +591,7 @@
       state.colors = { ...state.colors, accent: t.value };
       state.theme = null;
     } else if (t.id === 'th-zoom') state.zoom = t.value / 100;
+    else if (t.id === 'th-thick') state.thick = Number(t.value);
     else return;
     update();
   });
@@ -573,11 +602,17 @@
       state.pic = await TB.readImage(file, MAX_PICTURE_PX);
       state.sticker = makeSticker(state.pic);
       state.picName = file.name;
+      // a PNG that's already cut out is used as it is
+      state.cutPic = Cutout.fromAlpha(state.pic);
+      state.picAlpha = !!state.cutPic;
+      if (state.picAlpha) state.cut = true;
       state.zoom = 1;
       state.ox = 0;
       state.oy = 0;
       msg.textContent = '';
+      cutMsg(state.picAlpha ? 'Your picture already has a see-through background, so it is used as it is.' : '', true);
       update();
+      if (state.cut && !state.picAlpha) startCut();
     } catch {
       msg.textContent = "That file couldn't be opened as a picture. Try a PNG or JPG.";
     }
@@ -597,6 +632,10 @@
   $('th-remove').addEventListener('click', () => {
     state.pic = null;
     state.sticker = null;
+    state.cutPic = null;
+    state.picAlpha = false;
+    cutJob++;
+    cutMsg('');
     state.picName = '';
     update();
     fileEl.focus();
@@ -607,6 +646,49 @@
     state.oy = 0;
     update();
   });
+
+  /* ---------- cutting out the person ---------- */
+
+  const cutMsgEl = $('th-cut-msg');
+  function cutMsg(text, ok = false) {
+    cutMsgEl.textContent = text;
+    cutMsgEl.classList.toggle('fld-msg--ok', ok);
+  }
+
+  async function startCut() {
+    if (!state.pic) return;
+    if (state.picAlpha) {
+      state.cutPic = Cutout.fromAlpha(state.pic);
+      update();
+      return;
+    }
+    const job = ++cutJob;
+    const pic = state.pic;
+    state.cutPic = null;
+    const cutBox = $('th-cut');
+    cutBox.disabled = true;
+    cutMsg(Cutout.ready() ? 'Finding the person…' : 'Loading the cut-out tool. The first time takes a few seconds (about 14 MB)…');
+    try {
+      const done = await Cutout.cut(pic);
+      if (job !== cutJob || pic !== state.pic) return;
+      if (!done) {
+        state.cut = false;
+        cutMsg("Couldn't find a person in this picture. Try a clear photo of you facing the camera.");
+      } else {
+        state.cutPic = done;
+        cutMsg('Done! Drag to move it, or change the outline below.', true);
+      }
+    } catch {
+      if (job !== cutJob) return;
+      state.cut = false;
+      cutMsg("The cut-out tool couldn't load. Check your connection and try again.");
+    } finally {
+      if (job === cutJob) {
+        cutBox.disabled = false;
+        update();
+      }
+    }
+  }
 
   /* ---------- moving the picture on the preview ---------- */
 
