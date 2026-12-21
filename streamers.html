@@ -55,7 +55,7 @@
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
     </div>
   </nav>
@@ -334,7 +334,81 @@
   <section class="panel tabpanel" id="tab-guest" role="tabpanel" aria-labelledby="tabbtn-guest" hidden>
     <h2 class="panel__heading">Guest Cam</h2>
     <p class="tool-sub">Bring a guest's camera into OBS or Meld with two links.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+
+    <div class="gc">
+      <div class="gc__main">
+        <div class="linkbox">
+          <label class="label" for="gc-name">Guest's name <span class="label__opt">(optional)</span></label>
+          <input class="field" type="text" id="gc-name" maxlength="40" placeholder="e.g. Jess" autocomplete="off">
+          <p class="hint">Shown under their video while they set up. Leave it empty if you like.</p>
+
+          <span class="label">Guest's video quality</span>
+          <div class="seg" role="radiogroup" aria-label="Video quality">
+            <label><input class="sr" type="radio" name="gc-quality" value="1080" checked><span>1080p</span></label>
+            <label><input class="sr" type="radio" name="gc-quality" value="720"><span>720p</span></label>
+          </div>
+          <p class="hint">Pick 720p if your guest's internet is slow or the video stutters.</p>
+        </div>
+
+        <div class="linkbox">
+          <div class="gc-link">
+            <span class="gc-link__num">1</span>
+            <div class="gc-link__body">
+              <label class="label" for="gc-guest">Send this link to your guest</label>
+              <div class="linkbox__row">
+                <input class="field" type="text" id="gc-guest" readonly>
+                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-guest">Copy</button>
+              </div>
+              <p class="hint">They open it, allow their camera and mic, and press <b>Start</b>. Nothing to install.</p>
+            </div>
+          </div>
+          <div class="gc-link">
+            <span class="gc-link__num">2</span>
+            <div class="gc-link__body">
+              <label class="label" for="gc-view">Paste this one into OBS or Meld</label>
+              <div class="linkbox__row">
+                <input class="field" type="text" id="gc-view" readonly>
+                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-view">Copy</button>
+              </div>
+              <p class="hint gc-warn">Keep this link to yourself. Anyone with it can watch your guest.</p>
+            </div>
+          </div>
+          <p class="fld-msg fld-msg--ok" id="gc-copied" role="status"></p>
+          <ol class="steps">
+            <li>In OBS, add a <b>Browser</b> source (in Meld, a <b>Browser</b> layer) and paste link 2 as the URL.</li>
+            <li>Set the width to <b>1920</b> and the height to <b>1080</b>.</li>
+            <li>In OBS, tick <b>Control audio via OBS</b> so your guest's voice shows up in your mixer.</li>
+            <li>Your guest appears as soon as they press Start. You can add the source before they join.</li>
+          </ol>
+          <div class="gc-actions">
+            <button class="ghost-btn" type="button" id="gc-new">Make new links</button>
+            <a class="ghost-btn" id="gc-test" href="#" target="_blank" rel="noopener">Try the guest side yourself &rarr;</a>
+          </div>
+          <p class="hint">Make new links for each show, so an old guest can't join again by accident.</p>
+        </div>
+      </div>
+
+      <aside class="gc__side">
+        <div class="th-tips">
+          <p class="th-tips__title">How it works</p>
+          <ul>
+            <li>Your guest's video goes <b>straight from their device to your OBS</b>. It never passes through vibesbyvince.com.</li>
+            <li>The pages load from Cloudflare, so your guest's video doesn't touch anyone's home server.</li>
+            <li>To find each other, both sides briefly use VDO.Ninja's free connection service. A few guests on strict networks (some phones on mobile data, school or work Wi-Fi) get their video relayed through VDO.Ninja's servers instead.</li>
+            <li>Works best in <b>Chrome</b> or <b>Edge</b> on a computer, or <b>Safari</b> on an iPhone.</li>
+          </ul>
+        </div>
+        <div class="th-tips">
+          <p class="th-tips__title">If something goes wrong</p>
+          <ul>
+            <li><b>No video in OBS?</b> Right-click the source and choose <b>Refresh</b>, then ask your guest to reload their page.</li>
+            <li><b>Guest sees a camera error?</b> They need to allow the camera in their browser, and close other apps using it (Zoom, Discord, Teams).</li>
+            <li><b>Choppy video?</b> Switch to 720p above and send your guest the new link 1.</li>
+          </ul>
+        </div>
+        <p class="gc-credit">Guest Cam is <a href="https://vdo.ninja" target="_blank" rel="noopener">VDO.Ninja</a> v30.2 by Steve Seguin, free and open source under the <a href="https://github.com/steveseguin/vdo.ninja/blob/v30.2/LICENCE.md" target="_blank" rel="noopener">AGPL-3.0 licence</a>. Our copy is unchanged. Its source is in <a href="https://github.com/TTV-VibesByVince/Vibesbyvince-site/tree/main/guestcam" target="_blank" rel="noopener">our GitHub</a> and <a href="https://github.com/steveseguin/vdo.ninja" target="_blank" rel="noopener">VDO.Ninja's GitHub</a>. Want rooms, screen sharing or more options? Open the <a href="/guestcam/" target="_blank" rel="noopener">full VDO.Ninja app</a>.</p>
+      </aside>
+    </div>
   </section>
 
   <!-- Username Check -->
@@ -364,6 +438,7 @@
 <script src="/js/streamers-thumbnails.js"></script>
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
+<script src="/js/streamers-guestcam.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>

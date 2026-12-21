@@ -422,6 +422,21 @@
 .btn-primary--sm { min-height: 44px; padding: 0 20px; font-size: 1rem; }
 .svc__pick:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
 
+/* ---------- Guest Cam ---------- */
+
+.gc { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.gc__main, .gc__side { display: grid; gap: 16px; }
+.gc .linkbox .hint { margin: 0; }
+.gc-link { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+.gc-link__num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(120deg, var(--purple, #b48cff), var(--pink)); color: #1a0716; font: 700 1.1rem 'Rajdhani', sans-serif; }
+.gc-link__body { display: grid; gap: 6px; min-width: 0; }
+.gc-warn { color: #ffc9ef; }
+.gc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gc-credit { margin: 0; font-size: 0.76rem; line-height: 1.55; color: var(--text-dim); opacity: 0.85; }
+.gc-credit a { color: var(--cyan); }
+.label__opt { font-weight: 400; color: var(--text-dim); }
+@media (max-width: 860px) { .gc { grid-template-columns: 1fr; } }
+
 /* ---------- smaller screens ---------- */
 
 /* Below this width two rows of five no longer fit (the "soon" tags make

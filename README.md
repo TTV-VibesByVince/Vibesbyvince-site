@@ -256,6 +256,16 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   model (`week()`) and the three templates (`DRAW`: weekly grid 1920 × 1080,
   vertical list 1080 × 1920, today 1080 × 1080); `js/streamers-schedulebuilder.js`
   is the tab. Name, logo and colors come from `TB.brandFields`.
+- **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
+  `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
+  with a random ID and password made in the browser. They open our own copy
+  of [VDO.Ninja](https://github.com/steveseguin/vdo.ninja) v30.2 in
+  `guestcam/`, unchanged from the release (AGPL-3.0, see
+  `guestcam/LICENCE.md`; any change to it must stay public). Only the front
+  end is hosted: the handshake and TURN servers are VDO.Ninja's own, and
+  video goes peer to peer, never through this site. Server-side setup files
+  are kept for the source but not served (`.assetsignore`). To update, swap
+  in a newer release folder and change the version in the tab's credit line.
 - `js/streamers-canvas.js` (`TB`): shared code for the picture tools: color
   themes, reading pictures, canvas text and backgrounds, PNG saving.
 
