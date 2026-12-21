@@ -7,3 +7,10 @@ README.md
 .assetsignore
 .dev.vars
 node_modules
+
+# Guest Cam (VDO.Ninja): server-side setup files, kept in the repo for the source but not served
+guestcam/.github
+guestcam/.prettierrc
+guestcam/turnsetup.sh
+guestcam/turnserver_basic.conf
+guestcam/*.sample
