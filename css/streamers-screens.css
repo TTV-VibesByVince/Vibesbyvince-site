@@ -3,6 +3,15 @@
    /streamers. Everything is laid out on a 1920 × 1080 stage and scaled
    to fit its box. Fonts come from css/streamers-overlay.css. */
 
+/* Departure Mono (OFL, assets/fonts) for the countdown numbers */
+@font-face {
+  font-family: 'Departure Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/departure-mono.woff2') format('woff2');
+}
+
 .ss-host { position: relative; overflow: hidden; }
 
 .ss {
@@ -252,13 +261,13 @@
   border: 4px solid var(--accent);
   background: var(--panel);
   box-shadow: 0 0 60px -10px var(--accent), inset 0 0 40px -16px var(--accent);
-  font: 700 150px/1 'Rajdhani', 'Inter', sans-serif;
+  font: 400 128px/1.05 'Departure Mono', 'Rajdhani', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   animation: ss-in 0.9s 1.2s cubic-bezier(0.2, 1, 0.3, 1) both;
 }
 .ss-count__num { display: inline-block; min-width: 3.3ch; }
 .ss-count__num.pop { animation: ss-pop 0.35s cubic-bezier(0.2, 1.8, 0.4, 1); }
-.ss-count.is-done { font-size: 96px; padding: 22px 56px 16px; }
+.ss-count.is-done { font-size: 84px; padding: 22px 56px 16px; }
 .ss-count.is-done .ss-count__num { animation: ss-pulse 1.2s ease-in-out infinite; }
 @keyframes ss-pop { from { transform: scale(1.12); } }
 @keyframes ss-pulse { 50% { transform: scale(1.06); } }

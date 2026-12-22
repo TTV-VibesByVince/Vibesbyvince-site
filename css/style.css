@@ -27,6 +27,16 @@
   src: url('../assets/fonts/rajdhani-700-latin.woff2') format('woff2');
 }
 
+/* Departure Mono by Helena Zhang (OFL, see assets/fonts): a pixel font for
+   small labels and numbers */
+@font-face {
+  font-family: 'Departure Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/departure-mono.woff2') format('woff2');
+}
+
 :root {
   --bg: #08050d;
   --bg-panel: #120b1c;
@@ -36,6 +46,7 @@
 
   --purple: #9b5cff;
   --pink: #ff4fd8;
+  --font-pixel: 'Departure Mono', ui-monospace, monospace;
 
   /* brand gradient: dark neon purple -> hot pink -> deep electric blue */
   --grad-purple: #8a2bff;
@@ -91,6 +102,21 @@ h1, h2, h3 {
     radial-gradient(ellipse 60% 40% at 50% -5%, rgba(155, 92, 255, 0.35), transparent 60%),
     radial-gradient(ellipse 50% 35% at 85% 15%, rgba(47, 91, 255, 0.16), transparent 60%),
     radial-gradient(ellipse 55% 40% at 10% 70%, rgba(255, 79, 216, 0.12), transparent 60%);
+}
+
+/* faint grid that fades out from the top of the page
+   (pattern: "Top Fade Grid" from Pattern Craft, MIT, recoloured) */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(180, 140, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 140, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 50%, transparent 100%);
 }
 
 .bg-noise {
@@ -1098,3 +1124,17 @@ h1, h2, h3 {
     width: 100%;
   }
 }
+
+/* Vibes Lab: grid with a purple glow on the left and pink on the right
+   (pattern: "Grid Dual Purple Glow" from Pattern Craft, MIT, recoloured) */
+.panel.projects {
+  background:
+    linear-gradient(to right, rgba(180, 140, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(180, 140, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(circle 420px at 0% 120px, rgba(155, 92, 255, 0.16), transparent),
+    radial-gradient(circle 420px at 100% 120px, rgba(255, 79, 216, 0.12), transparent),
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+
+/* morphing copy icon (js/copy-icon.js) */
+.copy-icon { display: inline-flex; flex: none; margin-right: 8px; }
