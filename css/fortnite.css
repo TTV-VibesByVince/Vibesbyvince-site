@@ -3,6 +3,14 @@
    instead of the homepage's purple → pink → blue gradient. */
 
 @font-face {
+  font-family: 'Departure Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/departure-mono.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400 700;
@@ -524,7 +532,7 @@ h1, h2, h3 { font-family: 'Rajdhani', 'Inter', sans-serif; letter-spacing: 0.03e
   background: rgba(0, 0, 0, 0.2);
 }
 
-.stat b { font-family: 'Rajdhani', sans-serif; font-size: 26px; line-height: 1.1; }
+.stat b { font-family: 'Departure Mono', ui-monospace, monospace; font-weight: 400; font-size: 22px; line-height: 1.2; }
 .stat span { font-size: 12px; color: var(--dim); }
 
 /* ---------- shop ---------- */
@@ -806,3 +814,6 @@ h1, h2, h3 { font-family: 'Rajdhani', 'Inter', sans-serif; letter-spacing: 0.03e
     white-space: nowrap;
   }
 }
+
+/* morphing copy icon (js/copy-icon.js) */
+.copy-icon { display: inline-flex; flex: none; }

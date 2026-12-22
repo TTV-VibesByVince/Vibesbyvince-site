@@ -108,8 +108,8 @@
   border-radius: 999px;
   background: rgba(55, 242, 224, 0.14);
   color: var(--cyan);
-  font: 700 0.62rem 'Inter', sans-serif;
-  letter-spacing: 0.06em;
+  font: 400 0.62rem var(--font-pixel);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   vertical-align: 2px;
 }
@@ -140,8 +140,8 @@
   border-radius: 999px;
   background: var(--gradient);
   color: #fff;
-  font: 700 0.95rem 'Rajdhani', sans-serif;
-  letter-spacing: 0.08em;
+  font: 400 0.85rem var(--font-pixel);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 

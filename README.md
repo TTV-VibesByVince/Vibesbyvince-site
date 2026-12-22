@@ -189,6 +189,15 @@ profile.
 - **Fonts** — Inter and Rajdhani are self-hosted in `assets/fonts`
   (SIL Open Font License, licence files alongside), so the page never
   contacts Google Fonts.
+- **Departure Mono** — a pixel font (OFL, `assets/fonts/OFL-DepartureMono.txt`)
+  for small labels and numbers: the "soon" chips on `/streamers`, Fortnite
+  stat numbers and the Screens countdown. Use it through `var(--font-pixel)`.
+- **Copy icons** — any button with `data-copy-icon` gets a copy icon that
+  morphs into a checkmark when clicked (`js/copy-icon.js`, loaded as a
+  module, using morphicons from `assets/vendor/morphicons`, MIT).
+- **Background patterns** — the homepage's fading grid (`.bg-grid`) and the
+  Vibes Lab panel's glow grid are recoloured CSS patterns from
+  [Pattern Craft](https://github.com/megh-bari/pattern-craft) (MIT).
 - **Privacy** — `privacy.html` describes exactly what the page loads.
   Update it if you ever add analytics, embeds, forms or cookies.
 - **404 page** — unknown URLs get `404.html` (`not_found_handling` in

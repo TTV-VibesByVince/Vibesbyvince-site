@@ -97,7 +97,7 @@
           <label class="label" for="no-link">Your overlay link</label>
           <div class="linkbox__row">
             <input class="field" type="text" id="no-link" readonly>
-            <button class="btn-primary" type="button" id="no-copy">Copy link</button>
+            <button class="btn-primary" type="button" id="no-copy" data-copy-icon>Copy link</button>
           </div>
           <p class="fld-msg fld-msg--ok" id="no-copied" role="status"></p>
           <ol class="steps">
@@ -357,7 +357,7 @@
               <label class="label" for="gc-guest">Send this link to your guest</label>
               <div class="linkbox__row">
                 <input class="field" type="text" id="gc-guest" readonly>
-                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-guest">Copy</button>
+                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-guest" data-copy-icon>Copy</button>
               </div>
               <p class="hint">They open it, allow their camera and mic, and press <b>Start</b>. Nothing to install.</p>
             </div>
@@ -368,7 +368,7 @@
               <label class="label" for="gc-view">Paste this one into OBS or Meld</label>
               <div class="linkbox__row">
                 <input class="field" type="text" id="gc-view" readonly>
-                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-view">Copy</button>
+                <button class="btn-primary btn-primary--sm" type="button" data-copy="gc-view" data-copy-icon>Copy</button>
               </div>
               <p class="hint gc-warn">Keep this link to yourself. Anyone with it can watch your guest.</p>
             </div>
@@ -439,6 +439,7 @@
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
+<script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>

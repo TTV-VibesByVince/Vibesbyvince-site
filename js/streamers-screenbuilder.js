@@ -52,7 +52,7 @@
       <label class="label" for="ss-link-${id}">${s.label}</label>
       <div class="linkbox__row">
         <input class="field" type="text" id="ss-link-${id}" readonly>
-        <button class="btn-primary btn-primary--sm" type="button" data-copy="${id}">Copy</button>
+        <button class="btn-primary btn-primary--sm" type="button" data-copy="${id}" data-copy-icon>Copy</button>
       </div>
     </div>`).join('');
 
