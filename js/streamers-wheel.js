@@ -13,6 +13,7 @@
   const MAX_OPTIONS = 60;
   const MAX_LEN = 40;
   const SPIN_MS = 5200;
+  const MAX_FILE_BYTES = 512 * 1024;
   const COLORS = [
     { bg: '#9b5cff', ink: '#ffffff' }, // purple
     { bg: '#ff4fd8', ink: '#1a0716' }, // pink
@@ -24,6 +25,7 @@
   let options = ['Fortnite', 'Horror game', "Chat's pick", 'Just Chatting', 'Something new', 'Minecraft'];
   let rotation = 0; // radians, clockwise
   let spinning = false;
+  let starter = true; // still the example list: an upload replaces it
 
   const ctx = canvas.getContext('2d');
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,26 +166,111 @@
   }
 
   function changed() {
+    starter = false;
     renderList();
     draw();
   }
 
-  function addText(raw) {
-    const parts = raw
-      .split(/[\n,]/)
-      .map((s) => s.replace(/\s+/g, ' ').trim().slice(0, MAX_LEN))
-      .filter(Boolean);
+  function say(text, ok = false) {
+    const msg = $('wh-msg');
+    msg.textContent = text;
+    msg.classList.toggle('fld-msg--ok', ok);
+  }
+
+  const clean = (s) => s.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
+
+  // adds names to the list; returns how many fitted
+  function addItems(items) {
+    const parts = items.map(clean).filter(Boolean);
     let added = 0;
     for (const p of parts) {
       if (options.length >= MAX_OPTIONS) break;
       options.push(p);
       added++;
     }
-    const msg = $('wh-msg');
-    msg.textContent = added < parts.length ? `The wheel holds up to ${MAX_OPTIONS} options.` : '';
+    say(added < parts.length ? `The wheel holds up to ${MAX_OPTIONS} options, so ${parts.length - added} didn't fit.` : '');
     if (added) changed();
     return added;
   }
+
+  const addText = (raw) => addItems(raw.split(/[\n,]/));
+
+  /* ---------- uploading a list ---------- */
+
+  // CSV (from Excel or Google Sheets): the options are the first column.
+  // A file that is one long line (a,b,c) uses every cell instead.
+  // Handles quotes, and ; or tab separators as well as commas.
+  function parseCsv(text) {
+    const firstLine = text.split('\n', 1)[0];
+    const sep = [',', ';', '\t'].reduce((a, b) => (firstLine.split(b).length > firstLine.split(a).length ? b : a));
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let quoted = false;
+    const endRow = () => {
+      if (row.some((c) => c.trim())) rows.push(row);
+      row = [];
+    };
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"' && !cell.trim()) quoted = true;
+      else if (ch === sep) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { row.push(cell); cell = ''; endRow(); }
+      else cell += ch;
+    }
+    row.push(cell);
+    endRow();
+    return rows.length === 1 ? rows[0] : rows.map((r) => r[0] || '');
+  }
+
+  // a heading like "Name" or "Viewers" at the top of a sheet isn't an option
+  const HEADINGS = /^(names?|options?|entries|entrants?|users?(names?)?|viewers?|items?|choices?|list)$/i;
+
+  async function loadFile(file) {
+    if (spinning || !file) return;
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['txt', 'csv', 'tsv'].includes(ext)) return say('Use a .txt or .csv file. From Excel or Google Sheets, save or download as CSV.');
+    if (file.size > MAX_FILE_BYTES) return say('That file is too big. Lists up to 512 KB work.');
+    let text = await file.text();
+    text = text.replace(/^\uFEFF/, '');
+    if (text.includes('\u0000')) return say("That doesn't look like a text file. Use a .txt or .csv file.");
+    let items = ext === 'txt' ? text.split(/\r?\n/) : parseCsv(text);
+    items = items.map(clean).filter(Boolean);
+    if (items.length && HEADINGS.test(items[0])) items.shift();
+    if (!items.length) return say('No names found in that file.');
+    if (starter) options = [];
+    const before = options.length;
+    const added = addItems(items);
+    if (!added) return;
+    $('wh-result').hidden = true;
+    if (added === items.length) say(`Added ${added} option${added === 1 ? '' : 's'} from ${file.name}.`, true);
+    else if (!before) say(`Added the first ${added} of ${items.length} from ${file.name}. The wheel holds up to ${MAX_OPTIONS}.`);
+  }
+
+  $('wh-file').addEventListener('change', (e) => {
+    loadFile(e.target.files[0]);
+    e.target.value = ''; // so the same file can be picked again
+  });
+
+  // drag a file onto the options box
+  const drop = $('wh-drop');
+  ['dragenter', 'dragover'].forEach((t) =>
+    drop.addEventListener(t, (e) => {
+      if (![...e.dataTransfer.types].includes('Files')) return;
+      e.preventDefault();
+      drop.classList.add('is-drag');
+    })
+  );
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-drag')));
+  drop.addEventListener('drop', (e) => {
+    if (!e.dataTransfer.files.length) return;
+    e.preventDefault();
+    loadFile(e.dataTransfer.files[0]);
+  });
 
   $('wh-add').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -276,5 +363,6 @@
   // redraw when the wheel changes size or the fonts arrive
   new ResizeObserver(draw).observe(canvas);
   document.fonts.load('700 20px Rajdhani').then(draw, () => {});
-  changed();
+  renderList();
+  draw();
 })();

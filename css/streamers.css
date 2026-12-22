@@ -456,6 +456,12 @@
 .wh__result-name { font: 700 clamp(1.8rem, 4.6vw, 2.8rem)/1.05 'Rajdhani', sans-serif; color: #fff; overflow-wrap: anywhere; }
 @keyframes wh-pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
 .wh__side { display: grid; gap: 16px; }
+.wh__upload { display: flex; align-items: center; gap: 12px; }
+.wh__filebtn { flex: none; cursor: pointer; }
+.wh__filebtn:focus-within { color: var(--text); border-color: var(--purple); outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wh__upload .hint b { color: var(--text); }
+#wh-drop { transition: border-color 0.2s ease, background 0.2s ease; }
+#wh-drop.is-drag { border-color: var(--cyan); border-style: dashed; background: rgba(55, 242, 224, 0.06); }
 .wh__listhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
 .wh__listhead .label { margin: 0; }
 .wh__listbtns { display: flex; gap: 8px; }

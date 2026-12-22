@@ -322,13 +322,20 @@
       </div>
 
       <div class="wh__side">
-        <div class="linkbox">
+        <div class="linkbox" id="wh-drop">
           <label class="label" for="wh-input">Add an option</label>
           <form class="linkbox__row" id="wh-add" autocomplete="off">
             <input class="field" type="text" id="wh-input" maxlength="40" placeholder="e.g. Play a horror game">
             <button class="btn-primary btn-primary--sm" type="submit">Add</button>
           </form>
           <p class="hint">Press Enter to add. Pasting a list adds one option per line or per comma.</p>
+          <div class="wh__upload">
+            <label class="ghost-btn ghost-btn--sm wh__filebtn">
+              <input class="sr" type="file" id="wh-file" accept=".txt,.csv,.tsv,text/plain,text/csv">
+              Upload a list
+            </label>
+            <span class="hint">A <b>.txt</b> file with one option per line, or a <b>.csv</b> from Excel or Google Sheets (options in the first column). You can also drop the file here.</span>
+          </div>
           <p class="fld-msg" id="wh-msg" role="status"></p>
 
           <div class="wh__listhead">

@@ -268,7 +268,9 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
 - **Wheel**: `js/streamers-wheel.js` draws a spin-the-wheel on a canvas.
   The winner is picked first with `crypto.getRandomValues` and the wheel is
   spun to land on it, so every option has the same chance. The list lives
-  only in the page; nothing is sent or saved.
+  only in the page; nothing is sent or saved. A list can also be uploaded
+  (or dropped) as a `.txt` (one per line) or `.csv` (first column); the file
+  is read in the browser and never uploaded anywhere.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy
