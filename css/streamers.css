@@ -451,6 +451,7 @@
 .wh__hub:disabled { cursor: default; color: var(--text-dim); }
 .wh__hub:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .wh__spin { min-width: 220px; }
+.wh__thin { max-width: 380px; text-align: center; }
 .wh__result { display: grid; justify-items: center; gap: 2px; text-align: center; animation: wh-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .wh__result-label { font: 400 0.8rem var(--font-pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
 .wh__result-name { font: 700 clamp(1.8rem, 4.6vw, 2.8rem)/1.05 'Rajdhani', sans-serif; color: #fff; overflow-wrap: anywhere; }

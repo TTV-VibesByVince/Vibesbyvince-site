@@ -10,7 +10,8 @@
   const canvas = $('wh-canvas');
   if (!canvas) return;
 
-  const MAX_OPTIONS = 60;
+  const MAX_OPTIONS = 200;
+  const MIN_LABEL_PX = 8; // slices thinner than this get no name
   const MAX_LEN = 40;
   const SPIN_MS = 5200;
   const MAX_FILE_BYTES = 512 * 1024;
@@ -92,7 +93,12 @@
     }
 
     const seg = TAU / n;
-    const fontSize = Math.max(11, Math.min(size / 17, (size / n) * 1.1));
+    // the name has to fit the slice's width partway out from the middle;
+    // with lots of options the slices are too thin, so names are left off
+    const sliceWidth = (TAU * r * 0.7) / n;
+    const fontSize = Math.min(size / 17, sliceWidth * 0.85);
+    const labels = fontSize >= MIN_LABEL_PX;
+    $('wh-thin').hidden = labels;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
 
@@ -105,12 +111,13 @@
       ctx.closePath();
       ctx.fillStyle = col.bg;
       ctx.fill();
-      if (n > 1) {
+      if (n > 1 && sliceWidth > 4) {
         ctx.strokeStyle = 'rgba(8, 5, 13, 0.55)';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = sliceWidth > 12 ? 2 : 1;
         ctx.stroke();
       }
 
+      if (!labels) continue;
       ctx.save();
       ctx.translate(c, c);
       ctx.rotate(a0 + seg / 2);
