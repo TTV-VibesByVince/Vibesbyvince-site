@@ -11,6 +11,15 @@
     // unknown URLs get the styled 404.html (with a real 404 status)
     "not_found_handling": "404-page"
   },
+  // Limits Fortnite stats lookups to 10 a minute per visitor, so nobody can
+  // use up the fortnite-api.com key's quota (worker/fortnite.js).
+  "ratelimits": [
+    {
+      "name": "FORTNITE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
   // Stream calendar database (/calendar). Created in the Cloudflare
   // dashboard: Storage & Databases → D1 → "vibesbyvince-calendar".
   "d1_databases": [

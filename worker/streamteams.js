@@ -28,7 +28,8 @@ export async function handleStreamTeams(request, env, url) {
     if (url.pathname === '/api/streamteams/img') return await image(url);
     return reply({ error: 'not_found' }, 404, 'no-store');
   } catch (err) {
-    return reply({ error: 'unavailable', message: String(err && err.message ? err.message : err) }, 200, 'public, max-age=30');
+    console.error('streamteams:', err);
+    return reply({ error: 'unavailable' }, 200, 'public, max-age=30');
   }
 }
 

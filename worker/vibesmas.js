@@ -46,6 +46,7 @@ const PTS = { 1: 10, 2: 8, 3: 6, 4: 4, 5: 2 };
 const PHASES = ['signups', 'live', 'review', 'final'];
 const SIGNUPS_PER_DAY_PER_IP = 3;
 const PUBLIC_CACHE_SECONDS = 15;
+const EDIT_NOTIFY_MINUTES = 10; // see statusRoute
 
 // ---------- database ----------
 
@@ -151,7 +152,10 @@ export async function handleVibesmas(request, env, url, ctx) {
     }
     return json({ error: 'not_found' }, 404);
   } catch (err) {
-    return json({ error: 'server_error', message: String(err && err.message ? err.message : err) }, 500);
+    console.error('vibesmas:', err);
+    // details only for the admin page; the public gets a plain error
+    const detail = path.startsWith('/api/vibesmas/admin/') ? { message: String(err && err.message ? err.message : err) } : {};
+    return json({ error: 'server_error', ...detail }, 500);
   }
 }
 
@@ -669,7 +673,13 @@ async function statusRoute(request, env, url, d, ctx) {
       .bind(x.name, x.streams, x.p1_epic, x.p1_twitch, x.p1_discord, x.p2_epic, x.p2_twitch, x.p2_discord, nowIso(), row.id)
       .run();
     await log(d, 'sign-up', `${x.name} edited their sign-up`);
-    notify(env, ctx, url.origin, row.status === 'declined' ? 'Vibesmas sign-up sent again' : 'Vibesmas sign-up edited', x);
+    // At most one Discord post per team every EDIT_NOTIFY_MINUTES, so a
+    // status link can't be used to flood the channel. A declined team
+    // sending its sign-up again is always announced.
+    const recent = Date.now() - Date.parse(row.updated_at) < EDIT_NOTIFY_MINUTES * 60000;
+    if (row.status === 'declined' || !recent) {
+      notify(env, ctx, url.origin, row.status === 'declined' ? 'Vibesmas sign-up sent again' : 'Vibesmas sign-up edited', x);
+    }
     const updated = await d.prepare('SELECT * FROM vibesmas_duos WHERE id = ?').bind(row.id).first();
     return json({ duo: ownView(updated) });
   }

@@ -22,11 +22,12 @@ export async function handleFortnite(request, env, url) {
     // cache, so the big upstream JSON is only processed once per cache period
     if (route === 'shop') return await edgeCached(request, shop);
     if (route === 'map') return await edgeCached(request, map);
-    if (route === 'stats') return await stats(env, url);
+    if (route === 'stats') return await stats(env, url, request);
     if (route === 'img') return await image(url);
     return reply({ error: 'not_found' }, 404, 'no-store');
   } catch (err) {
-    return reply({ error: 'unavailable', message: String(err) }, 200, 'public, max-age=60');
+    console.error('fortnite:', err);
+    return reply({ error: 'unavailable' }, 200, 'public, max-age=60');
   }
 }
 
@@ -146,7 +147,16 @@ async function map() {
 const ACCOUNT_TYPES = ['epic', 'psn', 'xbl'];
 const TIME_WINDOWS = ['lifetime', 'season'];
 
-async function stats(env, url) {
+async function stats(env, url, request) {
+  // Each lookup uses the fortnite-api.com key's quota, so one visitor can do
+  // at most STATS_LIMIT lookups a minute (Cloudflare rate-limit binding
+  // FORTNITE_LIMITER in wrangler.jsonc; skipped if it isn't there).
+  if (env.FORTNITE_LIMITER) {
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    const { success } = await env.FORTNITE_LIMITER.limit({ key: `stats:${ip}` });
+    if (!success) return reply({ error: 'too_many' }, 429, 'no-store');
+  }
+
   const name = (url.searchParams.get('name') || '').trim();
   const accountType = ACCOUNT_TYPES.includes(url.searchParams.get('platform')) ? url.searchParams.get('platform') : 'epic';
   const timeWindow = TIME_WINDOWS.includes(url.searchParams.get('window')) ? url.searchParams.get('window') : 'lifetime';

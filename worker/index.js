@@ -15,8 +15,32 @@ import { handleVibesmas } from './vibesmas.js';
 
 const CHANNEL_ID = 'UCyqkH9sniDc1bEQwDcpky9w';
 
+// Security headers for everything this Worker answers (the static pages get
+// the same ones from the _headers file). No includeSubDomains on HSTS: it
+// must only cover this site, not the other services on the same domain.
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'SAMEORIGIN',
+};
+
+function secured(res) {
+  // redirects and passed-through responses have read-only headers: copy first
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!out.headers.has(k)) out.headers.set(k, v);
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    return secured(await route(request, env, ctx));
+  },
+};
+
+async function route(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/youtube') {
@@ -71,8 +95,7 @@ export default {
     // Fallback safety net — shouldn't normally be reached given
     // run_worker_first is scoped to /api/* and /assets/video/*.
     return env.ASSETS.fetch(request);
-  },
-};
+}
 
 async function handleYoutube() {
   try {
@@ -105,7 +128,8 @@ async function handleYoutube() {
 
     return json(data, 200, 'public, max-age=600, s-maxage=1800');
   } catch (err) {
-    return json({ error: true, message: String(err) }, 200, 'public, max-age=60');
+    console.error('youtube:', err);
+    return json({ error: true }, 200, 'public, max-age=60');
   }
 }
 
@@ -241,7 +265,8 @@ async function handleTiktok(request, env) {
       'public, max-age=600, s-maxage=3600'
     );
   } catch (err) {
-    return json({ error: true, message: String(err) }, 200, 'public, max-age=60');
+    console.error('tiktok:', err);
+    return json({ error: true }, 200, 'public, max-age=60');
   }
 }
 
@@ -307,7 +332,8 @@ async function handleSchedule(env) {
       'public, max-age=300, s-maxage=600'
     );
   } catch (err) {
-    return json({ error: true, message: String(err) }, 200, 'public, max-age=60');
+    console.error('schedule:', err);
+    return json({ error: true }, 200, 'public, max-age=60');
   }
 }
 

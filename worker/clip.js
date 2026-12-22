@@ -27,7 +27,8 @@ export async function handleClip(request, env) {
   try {
     res = await latestClip(env);
   } catch (err) {
-    return reply({ error: 'unavailable', message: String(err && err.message ? err.message : err) }, 'public, max-age=60');
+    console.error('clip:', err);
+    return reply({ error: 'unavailable' }, 'public, max-age=60');
   }
   if (res.status === 200 && !res.headers.get('x-no-cache')) {
     const copy = new Response(res.clone().body, res);

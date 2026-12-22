@@ -187,6 +187,7 @@ async function lookupStats() {
         not_found: `Couldn't find "${statsState.name}" on ${PLATFORM_NAMES[statsState.platform]}. Check the spelling, or try another platform.`,
         bad_name: 'Usernames are 3 to 32 characters.',
         not_configured: 'Stats lookup is being set up. Check back soon!',
+        too_many: 'That was a lot of lookups. Wait a minute, then try again.',
       };
       msg.textContent = errors[data.error] || 'Stats are unavailable right now. Try again in a minute.';
       msg.classList.add('is-error');
