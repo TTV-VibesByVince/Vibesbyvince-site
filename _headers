@@ -1,0 +1,18 @@
+# Security headers for every page and file on vibesbyvince.com (Cloudflare
+# reads this file; it is not served). API replies get the same headers from
+# worker/index.js. HSTS has no includeSubDomains on purpose: it must only
+# cover this site, not the other services on the same domain.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Stream overlays and screens may be added to web-based streaming tools that
+# show them inside a frame, so these can be framed by any site.
+/streamers/overlay*
+  ! X-Frame-Options
+/streamers/screen*
+  ! X-Frame-Options
+/vibesmas/overlay*
+  ! X-Frame-Options

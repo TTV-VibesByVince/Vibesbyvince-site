@@ -74,7 +74,10 @@ export async function handleCalendar(request, env, url) {
 
     return json({ error: 'not_found' }, 404);
   } catch (err) {
-    return json({ error: 'server_error', message: String(err && err.message ? err.message : err) }, 500);
+    console.error('calendar:', err);
+    // details only for the admin page; the public gets a plain error
+    const detail = path.startsWith('/api/calendar/admin/') ? { message: String(err && err.message ? err.message : err) } : {};
+    return json({ error: 'server_error', ...detail }, 500);
   }
 }
 
