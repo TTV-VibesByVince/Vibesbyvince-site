@@ -51,7 +51,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
@@ -305,8 +305,54 @@
   <!-- Wheel -->
   <section class="panel tabpanel" id="tab-wheel" role="tabpanel" aria-labelledby="tabbtn-wheel" hidden>
     <h2 class="panel__heading">Wheel</h2>
-    <p class="tool-sub">Add your own options, spin, and let the wheel decide.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Add your own options, spin, and let the wheel decide. Your list stays in this browser tab: nothing is sent or saved.</p>
+
+    <div class="wh">
+      <div class="wh__stage">
+        <div class="wh__wheel">
+          <canvas id="wh-canvas" width="520" height="520" role="img" aria-label="Spinning wheel"></canvas>
+          <span class="wh__pointer" aria-hidden="true"></span>
+          <button class="wh__hub" type="button" id="wh-hub" aria-label="Spin the wheel">Spin</button>
+        </div>
+        <div class="wh__result" id="wh-result" role="status" aria-live="polite" hidden>
+          <span class="wh__result-label">The wheel says</span>
+          <span class="wh__result-name" id="wh-winner"></span>
+        </div>
+        <button class="btn-primary wh__spin" type="button" id="wh-spin">Spin the wheel</button>
+      </div>
+
+      <div class="wh__side">
+        <div class="linkbox">
+          <label class="label" for="wh-input">Add an option</label>
+          <form class="linkbox__row" id="wh-add" autocomplete="off">
+            <input class="field" type="text" id="wh-input" maxlength="40" placeholder="e.g. Play a horror game">
+            <button class="btn-primary btn-primary--sm" type="submit">Add</button>
+          </form>
+          <p class="hint">Press Enter to add. Pasting a list adds one option per line or per comma.</p>
+          <p class="fld-msg" id="wh-msg" role="status"></p>
+
+          <div class="wh__listhead">
+            <span class="label" id="wh-count"></span>
+            <div class="wh__listbtns">
+              <button class="ghost-btn ghost-btn--sm" type="button" id="wh-shuffle">Shuffle</button>
+              <button class="ghost-btn ghost-btn--sm" type="button" id="wh-clear">Clear all</button>
+            </div>
+          </div>
+          <ul class="wh__list" id="wh-list" aria-labelledby="wh-count"></ul>
+
+          <label class="wh__check"><input type="checkbox" id="wh-remove"> <span>Remove the winner after each spin</span></label>
+        </div>
+
+        <div class="th-tips">
+          <p class="th-tips__title">Ideas</p>
+          <ul>
+            <li>Let chat pick the <b>next game</b>, a <b>challenge</b> or a <b>punishment</b>.</li>
+            <li>Turn on <b>Remove the winner</b> to pick a running order, one name at a time.</li>
+            <li>Show it on stream: capture this window in OBS or Meld, or share your screen.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Raffle -->
@@ -439,6 +485,7 @@
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
+<script src="/js/streamers-wheel.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
