@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/css/streamers.css">
 <link rel="stylesheet" href="/css/streamers-overlay.css">
 <link rel="stylesheet" href="/css/streamers-screens.css">
+<link rel="stylesheet" href="/css/streamers-chat.css">
 
 <meta property="og:title" content="Streamers Toolbox · VibesByVince">
 <meta property="og:description" content="Free tools for streamers: an animated name overlay, screens, thumbnails, schedule graphics, a wheel, raffles and more.">
@@ -54,6 +55,7 @@
     <div class="hub-tabs__inner" role="tablist" aria-label="Tools">
       <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay" data-group="stream">Name Overlay</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens" data-group="stream">Screens</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-chat" aria-controls="tab-chat" aria-selected="false" tabindex="-1" data-tab="chat" data-group="stream">On-Stream Chat</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel" data-group="stream">Wheel</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle" data-group="stream">Raffle</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest" data-group="stream">Guest Cam</button>
@@ -306,6 +308,83 @@
         <p class="hint" role="status" id="sg-saved"></p>
       </div>
     </div>
+  </section>
+
+  <!-- On-Stream Chat (js/streamers-chatbuilder.js) -->
+  <section class="panel tabpanel" id="tab-chat" role="tabpanel" aria-labelledby="tabbtn-chat" hidden>
+    <h2 class="panel__heading">On-Stream Chat</h2>
+    <p class="tool-sub">Show your Twitch chat on stream, in a style that matches your overlay. There's no login: Twitch chat is public, so your link only needs your channel name.</p>
+
+    <form class="nob" id="oc-form" autocomplete="off">
+      <div class="nob__controls">
+        <div class="fld">
+          <label class="label" for="oc-channel">Your Twitch channel</label>
+          <input class="field" type="text" id="oc-channel" maxlength="60" autocapitalize="off" spellcheck="false" placeholder="yourname">
+          <p class="fld-msg" id="oc-msg" role="status"></p>
+        </div>
+        <fieldset class="fld"><legend class="label">Style</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="oc-style" value="clean"><span>Clean</span></label>
+            <label><input class="sr" type="radio" name="oc-style" value="cube" checked><span>Cube</span></label>
+            <label><input class="sr" type="radio" name="oc-style" value="neon"><span>Neon</span></label>
+            <label><input class="sr" type="radio" name="oc-style" value="glitch"><span>Glitch</span></label>
+            <label><input class="sr" type="radio" name="oc-style" value="slam"><span>Slam</span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">Text size</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="oc-size" value="20"><span>Small</span></label>
+            <label><input class="sr" type="radio" name="oc-size" value="26" checked><span>Medium</span></label>
+            <label><input class="sr" type="radio" name="oc-size" value="34"><span>Large</span></label>
+            <label><input class="sr" type="radio" name="oc-size" value="44"><span>Huge</span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">Messages stay for</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="oc-stay" value="15"><span>15 s</span></label>
+            <label><input class="sr" type="radio" name="oc-stay" value="30" checked><span>30 s</span></label>
+            <label><input class="sr" type="radio" name="oc-stay" value="60"><span>1 min</span></label>
+            <label><input class="sr" type="radio" name="oc-stay" value="0"><span>Always</span></label>
+          </div>
+          <p class="hint oc-note">"Always" keeps a message until newer ones push it out.</p></fieldset>
+        <fieldset class="fld"><legend class="label">Side</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="oc-side" value="left" checked><span>Left</span></label>
+            <label><input class="sr" type="radio" name="oc-side" value="right"><span>Right</span></label>
+          </div></fieldset>
+        <fieldset class="fld oc-ticks"><legend class="label">Show or hide</legend>
+          <label class="tick"><input type="checkbox" id="oc-badges" checked> Show badges</label>
+          <label class="tick"><input type="checkbox" id="oc-alerts" checked> Show subs, gifts and raids</label>
+          <label class="tick"><input type="checkbox" id="oc-bots" checked> Hide bots like Nightbot</label>
+          <label class="tick"><input type="checkbox" id="oc-cmds"> Hide commands like !uptime</label>
+        </fieldset>
+        <div class="fld">
+          <label class="label" for="oc-hide">Hide these people too (optional)</label>
+          <input class="field" type="text" id="oc-hide" maxlength="600" autocapitalize="off" spellcheck="false" placeholder="name1, name2">
+        </div>
+      </div>
+
+      <div class="nob__side">
+        <div class="fld">
+          <span class="label">Preview</span>
+          <div class="oc-preview" id="oc-preview" aria-hidden="true"></div>
+          <p class="hint oc-note">These are made-up messages. The text is the same size it will be on stream.</p>
+        </div>
+        <div class="linkbox">
+          <label class="label" for="oc-link">Your chat link</label>
+          <div class="linkbox__row">
+            <input class="field" type="text" id="oc-link" readonly>
+            <button class="btn-primary" type="button" id="oc-copy" data-copy-icon>Copy link</button>
+          </div>
+          <p class="fld-msg fld-msg--ok" id="oc-copied" role="status"></p>
+          <ol class="steps">
+            <li>In OBS, add a <b>Browser</b> source (in Meld, a <b>Browser</b> layer) and paste your link as the URL.</li>
+            <li>Set the width to <b>500</b> and the height to <b>700</b>, then drag it where you want it. Any size works.</li>
+            <li>Changed something here? Copy the new link and paste it over the old one.</li>
+          </ol>
+          <a class="ghost-btn" id="oc-open" href="#" target="_blank" rel="noopener" hidden>Test it with your real chat &rarr;</a>
+          <p class="hint">Messages your mods delete disappear from the overlay too. Twitch, not this site, sends the messages, so nothing said in your chat passes through here.</p>
+        </div>
+      </div>
+    </form>
   </section>
 
   <!-- Wheel -->
@@ -729,6 +808,8 @@
 <script src="/js/streamers-namebuilder.js"></script>
 <script src="/js/streamers-screens.js"></script>
 <script src="/js/streamers-screenbuilder.js"></script>
+<script src="/js/streamers-chat.js"></script>
+<script src="/js/streamers-chatbuilder.js"></script>
 <script src="/js/streamers-canvas.js"></script>
 <script src="/js/streamers-cutout.js"></script>
 <script src="/js/streamers-thumbnails.js"></script>

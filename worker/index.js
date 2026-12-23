@@ -14,6 +14,7 @@ import { handleClip } from './clip.js';
 import { handleVibesmas } from './vibesmas.js';
 import { handleStage } from './stage.js';
 import { handleUsername } from './username.js';
+import { handleChatBadges } from './chat-badges.js';
 
 // the live connection behind "Show on stream" (a Durable Object)
 export { StageRoom } from './stage.js';
@@ -96,6 +97,11 @@ async function route(request, env, ctx) {
     // Streamers Toolbox "Username Check" — see worker/username.js
     if (url.pathname === '/api/streamers/username-check') {
       return handleUsername(request, env, url);
+    }
+
+    // Streamers Toolbox "On-Stream Chat" badge pictures — see worker/chat-badges.js
+    if (url.pathname === '/api/streamers/chat-badges') {
+      return handleChatBadges(request, env, url);
     }
 
     // Streamers Toolbox "Show on stream" — see worker/stage.js

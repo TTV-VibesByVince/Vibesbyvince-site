@@ -1,0 +1,102 @@
+/* ===== VibesByVince — On-Stream Chat (js/streamers-chat.js) =====
+   Used by the overlay page (/streamers/chat) and the preview on /streamers.
+   Everything is sized in em from --size, the text size in the link.
+   --u is the chatter's color, --on is readable on top of it. */
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../assets/fonts/rajdhani-700-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+/* newest at the bottom; old ones are pushed out of the top */
+.tc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.4em;
+  padding: 0.5em;
+  overflow: hidden;
+  color: #fff;
+  font: 600 var(--size, 26px)/1.35 'Inter', system-ui, sans-serif;
+}
+.tc--right { align-items: flex-end; }
+
+.tc-msg { flex: none; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; animation: tc-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tc--right .tc-msg { --from: 1.5em; }
+.tc-msg.is-leaving { animation: tc-out 0.45s ease-in both; }
+@keyframes tc-in { from { opacity: 0; transform: translateX(var(--from, -1.5em)); } }
+@keyframes tc-out { to { opacity: 0; transform: translateX(var(--from, -1.5em)); } }
+
+.tc-name { font: 700 1.12em/1.1 'Rajdhani', 'Inter', system-ui, sans-serif; color: var(--u); }
+.tc-badge { display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.22em; border-radius: 0.16em; vertical-align: -0.14em; object-fit: contain; }
+.tc-badge svg { display: block; width: 76%; margin: 12%; }
+.tc-emote { height: 1.55em; width: auto; vertical-align: middle; margin: -0.2em 0.08em; }
+.tc-text--big .tc-emote { height: 2.8em; margin: 0.1em; }
+.tc-msg--action .tc-text { font-style: italic; }
+.tc-notice { display: block; font: 700 1.05em/1.2 'Rajdhani', 'Inter', system-ui, sans-serif; }
+
+/* ---------- Clean: no boxes, only text with a dark edge ---------- */
+
+.tc--clean .tc-msg { text-shadow: 0 0 0.12em #000, 0 0.05em 0.1em #000, 0 0.08em 0.3em rgba(0, 0, 0, 0.9); }
+.tc--clean .tc-name::after { content: ':'; }
+.tc--clean .tc-notice { color: var(--u); }
+
+/* ---------- Cube: a dark strip with a bar in the chatter's color ---------- */
+
+.tc--cube .tc-msg { position: relative; padding: 0.32em 0.7em 0.45em; border-radius: 0.45em; overflow: hidden; background: rgba(10, 6, 18, 0.9); }
+.tc--cube .tc-msg::after { content: ''; position: absolute; inset: auto 0 0; height: 0.14em; background: var(--u); transform-origin: left; animation: tc-bar 0.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tc--cube .tc-name { margin-right: 0.2em; }
+.tc--cube .tc-msg--notice { background: var(--u); color: var(--on); }
+.tc--cube .tc-msg--notice .tc-name { color: inherit; }
+@keyframes tc-bar { from { transform: scaleX(0); } }
+
+/* ---------- Neon: a glowing outline and name ---------- */
+
+.tc--neon .tc-msg { margin: 0.12em 0.25em; padding: 0.35em 0.75em; border: 0.08em solid var(--u); border-radius: 0.6em; background: rgba(8, 4, 16, 0.78); box-shadow: 0 0 0.35em var(--u), inset 0 0 0.35em color-mix(in srgb, var(--u) 45%, transparent); animation-name: tc-buzz; animation-duration: 0.6s; animation-timing-function: steps(1); }
+.tc--neon .tc-msg.is-leaving { animation: tc-out 0.45s ease-in both; }
+.tc--neon .tc-name, .tc--neon .tc-notice { color: #fff; margin-right: 0.2em; text-shadow: 0 0 0.12em var(--u), 0 0 0.4em var(--u), 0 0 0.8em var(--u); }
+@keyframes tc-buzz { 0% { opacity: 0.1; } 20% { opacity: 1; } 32% { opacity: 0.25; } 55% { opacity: 0.95; } 66% { opacity: 0.4; } 80%, 100% { opacity: 1; } }
+
+/* ---------- Glitch: tears in, with split-color names ---------- */
+
+.tc--glitch .tc-msg { padding: 0.3em 0.7em; background: rgba(6, 6, 14, 0.86); animation: tc-tear 0.45s steps(1) both; }
+.tc--glitch .tc-msg.is-leaving { animation: tc-tear 0.45s steps(1) reverse both; }
+.tc--glitch .tc-name { position: relative; display: inline-block; margin-right: 0.2em; text-transform: uppercase; color: #fff; text-shadow: 0.07em 0 #ff2fd0, -0.07em 0 #19f0ff; }
+.tc--glitch .tc-notice { text-transform: uppercase; text-shadow: 0.07em 0 #ff2fd0, -0.07em 0 #19f0ff; }
+@keyframes tc-tear {
+  0% { clip-path: inset(60% 0 22% 0); transform: translateX(-1.6em); }
+  20% { clip-path: inset(12% 0 62% 0); transform: translateX(1.2em); }
+  42% { clip-path: inset(38% 0 8% 0); transform: translateX(-0.6em) skewX(14deg); }
+  66% { clip-path: inset(0 0 40% 0); transform: translateX(0.4em); }
+  84%, 100% { clip-path: inset(0); transform: none; }
+}
+
+/* ---------- Slam: a slanted name plate drops in ---------- */
+
+.tc--slam .tc-msg { padding: 0 0.3em; animation-name: tc-slam; animation-duration: 0.4s; }
+.tc--slam .tc-msg.is-leaving { animation-name: tc-out; }
+.tc--slam .tc-head { position: relative; z-index: 1; display: block; width: fit-content; max-width: 100%; margin-bottom: -0.22em; padding: 0.06em 0.6em; background: var(--u); transform: skewX(-12deg); }
+.tc--slam .tc-head > * { transform: skewX(12deg); }
+.tc--slam .tc-name { display: inline-block; color: var(--on); font-style: italic; }
+.tc--slam .tc-text, .tc--slam .tc-notice { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin-left: 0.35em; padding: 0.38em 0.7em 0.3em; background: rgba(10, 6, 18, 0.9); }
+.tc--slam .tc-notice { margin-bottom: 0.3em; background: #fff; color: #120a1e; font-style: italic; transform: skewX(-12deg); }
+.tc--slam.tc--right .tc-head, .tc--slam.tc--right .tc-text, .tc--slam.tc--right .tc-notice { margin-left: auto; }
+@keyframes tc-slam { from { opacity: 0; transform: translateY(-0.6em) scale(1.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc .tc-msg, .tc .tc-msg::after { animation: none; }
+}

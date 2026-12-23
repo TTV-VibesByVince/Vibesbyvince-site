@@ -257,6 +257,14 @@ between tabs; it doesn't run for visitors who ask for reduced motion.
   at the top of `js/streamers-screens.js`, which draws them with
   `css/streamers-screens.css`). `js/streamers-screenbuilder.js` is the tab.
   Themes and backgrounds are `THEMES` and `BGS` in `js/streamers-screens.js`.
+- **On-Stream Chat**: Twitch chat as a browser source, `/streamers/chat?c=…`
+  (options at the top of `js/streamers-chat.js`, which reads the chat and
+  draws it with `css/streamers-chat.css`). It joins Twitch chat as an
+  anonymous guest, so there's no login and no messages pass through this
+  site. `js/streamers-chatbuilder.js` is the tab; its preview uses made-up
+  messages. Badge pictures come from `worker/chat-badges.js` (Twitch app
+  token, cached an hour). `streamers/chat.html` has a strict
+  Content-Security-Policy because chat is written by strangers.
 - **Thumbnails**: YouTube thumbnails (1280 × 720) and TikTok covers
   (1080 × 1920) drawn on a canvas in the browser; the picture is never
   uploaded. `js/streamers-thumbnails.js` holds the four templates (`DRAW`),

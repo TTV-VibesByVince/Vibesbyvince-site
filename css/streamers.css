@@ -11,6 +11,7 @@
    on <body>), and glides from one color to the next. */
 [data-tab="overlay"], [data-tool="overlay"] { --tool: #ff4d5e; }
 [data-tab="screens"], [data-tool="screens"] { --tool: #ff7d45; }
+[data-tab="chat"], [data-tool="chat"] { --tool: #ffa63a; }
 [data-tab="wheel"], [data-tool="wheel"] { --tool: #ffd23c; }
 [data-tab="raffle"], [data-tool="raffle"] { --tool: #b9ec3c; }
 [data-tab="guest"], [data-tool="guest"] { --tool: #4fe070; }
@@ -76,7 +77,7 @@
 }
 
 .tb-hero__title span {
-  background: linear-gradient(90deg, #ff4d5e, #ff7d45, #ffd23c, #b9ec3c, #4fe070, #2ee6b4, #30d9ee, #3dabff, #7190ff, #a97cff, #ff62d0);
+  background: linear-gradient(90deg, #ff4d5e, #ff7d45, #ffa63a, #ffd23c, #b9ec3c, #4fe070, #2ee6b4, #30d9ee, #3dabff, #7190ff, #a97cff, #ff62d0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -640,6 +641,21 @@
 #qr-stage.is-sample canvas { opacity: 0.28; }
 #qr-tool [hidden] { display: none; }
 .qr-note { margin-top: 10px; }
+
+/* ---------- On-Stream Chat ---------- */
+
+.oc-note { margin-top: 10px; }
+.oc-ticks { display: grid; gap: 8px; }
+.oc-preview {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(120, 170, 220, 0.5), transparent 45%),
+    linear-gradient(#1b2a40 56%, #182a1f 56%, #0e1a13);
+}
+@media (max-width: 480px) { #oc-form .seg span { padding: 0 5px; } }
 
 /* ---------- Emote Resizer ---------- */
 

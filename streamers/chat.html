@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On-Stream Chat · Streamers Toolbox</title>
+<meta name="robots" content="noindex">
+<!-- chat is written by strangers: only this site's code may run, and it may only talk to this site and Twitch chat -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://irc-ws.chat.twitch.tv; img-src 'self' data: https://static-cdn.jtvnw.net; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" href="/assets/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/streamers-chat.css">
+<style>
+  /* see-through for OBS and Meld; a dark background when checking the link in a browser */
+  html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  html.tc-preview { background: #08050d; }
+  #chat-overlay { position: fixed; inset: 0; }
+  #chat-status { position: fixed; inset: 12px 12px auto; margin: 0; color: #b3a6c9; font: 500 15px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p id="chat-status"></p>
+<div id="chat-overlay"></div>
+<script src="/js/streamers-chat.js"></script>
+</body>
+</html>
