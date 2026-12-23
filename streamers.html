@@ -59,6 +59,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest" data-group="stream">Guest Cam</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails" data-group="graphics" hidden>Thumbnails</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule" data-group="graphics" hidden>Schedule Graphic</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-emotes" aria-controls="tab-emotes" aria-selected="false" tabindex="-1" data-tab="emotes" data-group="graphics" hidden>Emote Resizer</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr" data-group="graphics" hidden>QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic" data-group="setup" hidden>Mic Test</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username" data-group="setup" hidden>Username Check</button>
@@ -483,6 +484,79 @@
     </div>
   </section>
 
+  <!-- Emote Resizer (js/streamers-emotes.js) -->
+  <section class="panel tabpanel" id="tab-emotes" role="tabpanel" aria-labelledby="tabbtn-emotes" hidden>
+    <h2 class="panel__heading">Emote Resizer</h2>
+    <p class="tool-sub">Add one picture and get every size Twitch asks for, ready to upload. It's all made in your browser: your picture is never uploaded.</p>
+    <div class="maker" id="em-tool">
+      <div class="maker__controls">
+        <div class="fld">
+          <span class="label" id="em-file-l">Picture</span>
+          <div class="logo-pick">
+            <label class="drop" id="em-drop"><input class="sr" type="file" id="em-file" accept="image/*" aria-labelledby="em-file-l"><span class="drop__text" id="em-filename">Choose a picture, or drop one here</span></label>
+            <button class="small-btn" type="button" id="em-remove" hidden>Remove</button>
+          </div>
+          <p class="fld-msg" id="em-msg" role="status"></p>
+        </div>
+
+        <fieldset class="fld"><legend class="label">What is it for?</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="em-kind" value="emote" checked><span>Twitch emote</span></label>
+            <label><input class="sr" type="radio" name="em-kind" value="badge"><span>Sub badge</span></label>
+            <label><input class="sr" type="radio" name="em-kind" value="discord"><span>Discord</span></label>
+          </div></fieldset>
+
+        <fieldset class="fld"><legend class="label">Background</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="em-back" value="keep" checked><span>Keep</span></label>
+            <label><input class="sr" type="radio" name="em-back" value="color"><span>Plain color</span></label>
+            <label><input class="sr" type="radio" name="em-back" value="person"><span>Person</span></label>
+          </div>
+          <p class="hint em-note"><b>Plain color</b> removes a flat background, like a drawing on white. <b>Person</b> cuts you out of a photo.</p>
+          <label class="fld em-gap" id="em-color-tools" hidden><span class="label">How much to remove</span>
+            <input class="range" type="range" id="em-reach" min="8" max="140" value="45"></label>
+          <p class="fld-msg" id="em-backmsg" role="status"></p>
+        </fieldset>
+
+        <fieldset class="fld"><legend class="label">Outline</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="em-outline" value="none" checked><span>None</span></label>
+            <label><input class="sr" type="radio" name="em-outline" value="#ffffff"><span>White</span></label>
+            <label><input class="sr" type="radio" name="em-outline" value="#000000"><span>Black</span></label>
+          </div>
+          <p class="hint em-note">Goes around a picture with a see-through background, and helps it stand out in chat.</p></fieldset>
+
+        <fieldset class="fld"><legend class="label">Shape</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="em-shape" value="full" checked><span>Full</span></label>
+            <label><input class="sr" type="radio" name="em-shape" value="round"><span>Rounded</span></label>
+            <label><input class="sr" type="radio" name="em-shape" value="circle"><span>Circle</span></label>
+          </div></fieldset>
+
+        <div class="fld" id="em-move" hidden>
+          <label class="label" for="em-zoom">Zoom <output id="em-zoomval" for="em-zoom"></output></label>
+          <input class="range" type="range" id="em-zoom" min="0.5" max="4" step="0.01" value="1">
+          <button class="small-btn" type="button" id="em-center">Center it</button>
+          <p class="hint em-note">Drag the big picture to move it, or click it and use the arrow keys.</p>
+        </div>
+      </div>
+      <div class="maker__side">
+        <div class="stage em-stage" id="em-stage" style="--ratio:1"><canvas class="stage__canvas" id="em-canvas" width="448" height="448" role="img" aria-label="Emote preview"></canvas></div>
+        <div class="em-out">
+          <ul class="em-sizes" id="em-sizes"></ul>
+          <p class="fld-msg" id="em-warn" role="status"></p>
+          <div class="em-chats" aria-hidden="true">
+            <div class="em-chat"></div>
+            <div class="em-chat em-chat--light"></div>
+          </div>
+        </div>
+        <button class="btn-primary" type="button" id="em-save">Download all 3 sizes</button>
+        <p class="hint" role="status" id="em-saved"></p>
+        <p class="hint" id="em-tip"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- QR Code -->
   <section class="panel tabpanel" id="tab-qr" role="tabpanel" aria-labelledby="tabbtn-qr" hidden>
     <h2 class="panel__heading">QR Code</h2>
@@ -660,6 +734,7 @@
 <script src="/js/streamers-thumbnails.js"></script>
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
+<script src="/js/streamers-emotes.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
 <script src="/js/streamers-list.js"></script>
 <script src="/js/streamers-show.js"></script>
