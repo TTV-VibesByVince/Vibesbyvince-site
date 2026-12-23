@@ -12,6 +12,10 @@ import { handleCalendar, nextStream } from './calendar.js';
 import { handleStreamTeams } from './streamteams.js';
 import { handleClip } from './clip.js';
 import { handleVibesmas } from './vibesmas.js';
+import { handleStage } from './stage.js';
+
+// the live connection behind "Show on stream" (a Durable Object)
+export { StageRoom } from './stage.js';
 
 const CHANNEL_ID = 'UCyqkH9sniDc1bEQwDcpky9w';
 
@@ -26,6 +30,7 @@ const SECURITY_HEADERS = {
 };
 
 function secured(res) {
+  if (res.webSocket) return res; // a live connection, not a page
   // redirects and passed-through responses have read-only headers: copy first
   const out = new Response(res.body, res);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
@@ -85,6 +90,11 @@ async function route(request, env, ctx) {
     // Vibesmas Tournament (/vibesmas) — see worker/vibesmas.js
     if (url.pathname === '/api/vibesmas' || url.pathname.startsWith('/api/vibesmas/')) {
       return handleVibesmas(request, env, url, ctx);
+    }
+
+    // Streamers Toolbox "Show on stream" — see worker/stage.js
+    if (url.pathname.startsWith('/api/streamers/stage/')) {
+      return handleStage(request, env, url);
     }
 
     // Videos (the easter egg, the Vibesmas logo): serve with Range support for iPhone Safari

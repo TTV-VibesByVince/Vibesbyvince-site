@@ -276,6 +276,16 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   10,000 names (typed, pasted or uploaded). Same rule as the Wheel: the
   winner is picked first, then the names roll to it. `js/streamers-list.js`
   holds what both tools share: the random picker and the file reader.
+- **Show on stream** (Wheel and Raffle): one browser source link,
+  `/streamers/live?id=...`, that plays the same spin or draw in OBS or Meld.
+  `js/streamers-stage.js` (the Toolbox tab) sends to `js/streamers-live.js`
+  (the browser source) through `worker/stage.js`, a Durable Object that only
+  passes WebSocket messages along and stores nothing. The link's ID is made
+  from a hash of a secret key kept in the streamer's browser, so the link can
+  watch but not control. `js/streamers-show.js` is the drawing both sides
+  share. Limits: 30 connections a minute per visitor, 6 viewers per link.
+  `StageRoom` is declared in `wrangler.jsonc` (`migrations`), so that change
+  has to go out with a normal deploy.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy

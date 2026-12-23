@@ -14,5 +14,7 @@
   ! X-Frame-Options
 /streamers/screen*
   ! X-Frame-Options
+/streamers/live*
+  ! X-Frame-Options
 /vibesmas/overlay*
   ! X-Frame-Options

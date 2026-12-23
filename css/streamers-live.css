@@ -1,0 +1,51 @@
+/* ===== VibesByVince — Wheel and Raffle browser source (/streamers/live) =====
+   See-through for OBS and Meld. Everything scales with the source's size.
+   The .rf__ rules match the Raffle tab in css/streamers.css. */
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../assets/fonts/rajdhani-700-latin.woff2') format('woff2');
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+[hidden] { display: none !important; }
+
+/* only when the link is opened in a normal browser tab */
+.lv-help { display: none; position: fixed; inset: 0; margin: 0; padding: 24px; place-items: center; color: #b3a6c9; font: 500 16px/1.5 system-ui, sans-serif; text-align: center; }
+.is-preview { background: #08050d; }
+.is-preview .lv-help { display: grid; }
+.is-preview body:has(.lv.is-on) .lv-help { display: none; }
+
+.lv { position: fixed; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(0.92); transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.lv.is-on { opacity: 1; transform: none; }
+
+/* ---------- wheel ---------- */
+
+.lv-wheel { position: relative; width: 88vmin; aspect-ratio: 1; }
+.lv-wheel canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.lv-pointer { position: absolute; top: 50%; right: -3.4vmin; width: 7vmin; height: 6vmin; transform: translateY(-50%); background: #fff; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.lv-hub { position: absolute; top: 50%; left: 50%; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 0.7vmin solid #1b1128; background: radial-gradient(circle at 35% 30%, #2a1a40, #120b1c); }
+.lv-result { position: absolute; inset: 0; display: grid; place-items: center; }
+.lv-result span { max-width: 100%; padding: 2.6vmin 5vmin; border-radius: 3vmin; border: 0.4vmin solid #ff4fd8; background: rgba(13, 8, 22, 0.94); color: #fff; font: 700 9vmin/1.05 'Rajdhani', system-ui, sans-serif; text-align: center; overflow-wrap: anywhere; animation: lv-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes lv-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+
+/* ---------- raffle ---------- */
+
+.rf__reel { --row: min(24vh, 17vw); position: relative; width: 94vw; height: calc(var(--row) * 3); overflow: hidden; border-radius: 3vmin; border: 1px solid rgba(155, 92, 255, 0.45); background: #0d0816; }
+.rf__reel::before { content: ''; position: absolute; inset: var(--row) 0; border-block: 0.4vmin solid #9b5cff; background: rgba(155, 92, 255, 0.16); transition: background 0.3s ease, border-color 0.3s ease; }
+.rf__reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0d0816, transparent 33%, transparent 67%, #0d0816); }
+.rf__reel.is-won::before { border-color: #ff4fd8; background: rgba(255, 79, 216, 0.22); }
+.rf__strip { position: relative; will-change: transform; }
+.rf__row { display: grid; place-items: center; height: var(--row); padding: 0 3vw; overflow: hidden; font: 700 calc(var(--row) * 0.62)/1.1 'Rajdhani', system-ui, sans-serif; color: #fff; text-align: center; }
+.rf__row span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.rf__reel.is-won .rf__row { opacity: 0.25; transition: opacity 0.3s ease; }
+.rf__reel.is-won .rf__row:nth-last-child(2) { opacity: 1; }
+.rf__reel.is-idle .rf__row { color: #b3a6c9; font-size: calc(var(--row) * 0.42); }
+
+.lv[data-tool='wheel'] .rf__reel, .lv[data-tool='raffle'] .lv-wheel, .lv:not([data-tool]) > * { display: none; }
+
+.lv-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }

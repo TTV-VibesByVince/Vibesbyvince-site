@@ -3,22 +3,27 @@
 // Draws giveaway winners from a list of up to 10,000 names. The winner is
 // picked first with crypto.getRandomValues, then the names roll past and
 // stop on it, so the animation never affects the odds. Nothing is sent or
-// saved.
+// saved, unless "Show on stream" is on: then the names that roll past are
+// sent to the browser source (streamers-stage.js).
 
 (() => {
   const $ = (id) => document.getElementById(id);
   const box = $('rf-names');
   if (!box) return;
   const { randomBelow, cleanName, readList, bindUpload } = window.ToolboxList; // streamers-list.js
+  const { makeReel, makeConfetti } = window.ToolboxShow; // streamers-show.js
+  const stage = window.ToolboxStage; // streamers-stage.js
 
   const MAX_ENTRIES = 10000;
   const MAX_LEN = 60;
-  const ROLL_MS = 5500;
   const ROLL_NAMES = 48; // names that roll past before the winner
-  const COLORS = ['#9b5cff', '#ff4fd8', '#37f2e0', '#2f5bff', '#ffffff'];
 
   let winners = [];
   let drawing = false;
+  let idleText = '';
+
+  const reel = makeReel($('rf-reel'));
+  const confetti = makeConfetti($('rf-confetti'));
 
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const plural = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`;
@@ -82,8 +87,10 @@
     $('rf-reset').disabled = drawing;
     $('rf-draw').disabled = drawing || !pool.length;
     $('rf-draw').textContent = drawing ? 'Drawing…' : winners.length ? 'Draw another' : 'Draw a winner';
-    if (!drawing && !winners.length) idle(list.length ? 'Ready to draw' : 'Add some names');
+    idleText = list.length ? 'Ready to draw' : 'Add some names';
+    if (!drawing && !winners.length) reel.idle(idleText);
     if (!drawing && winners.length && list.length && !pool.length) say('Everyone on the list has won. Add more names or start over.');
+    if (!drawing) stage.changed('raffle');
   }
 
   box.addEventListener('input', () => {
@@ -122,41 +129,13 @@
 
   /* ---------- the draw ---------- */
 
-  const strip = $('rf-strip');
-
-  function row(text) {
-    const div = document.createElement('div');
-    div.className = 'rf__row';
-    const span = document.createElement('span');
-    span.textContent = text;
-    // long names get smaller letters; the longest wrap onto two lines
-    if (text.length > 14) span.style.fontSize = `${Math.max(0.5, 14 / text.length)}em`;
-    div.appendChild(span);
-    return div;
-  }
-
-  // puts row i in the middle of the three-row window
-  const showRow = (i) => {
-    strip.style.transform = `translateY(${(-(i - 1) * 100) / strip.children.length}%)`;
-  };
-
-  function idle(text) {
-    $('rf-reel').classList.remove('is-won');
-    $('rf-reel').classList.add('is-idle');
-    strip.replaceChildren(row(''), row(text), row(''));
-    showRow(1);
-  }
-
-  // starts fast, slows down smoothly to a stop
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3.5);
-
   function draw() {
     if (drawing) return;
     const { pool } = entrants();
     if (!pool.length) return;
     drawing = true;
     say('');
-    stopConfetti();
+    confetti.stop();
     $('rf-live').textContent = '';
 
     const winner = pool[randomBelow(pool.length)];
@@ -169,34 +148,19 @@
       for (let tries = 0; tries < 5 && name === rows[i - 1]; tries++) name = pool[randomBelow(pool.length)];
       rows.push(name);
     }
-    const stop = ROLL_NAMES + 1;
-    rows[stop] = winner;
-    strip.replaceChildren(...rows.map(row));
-    $('rf-reel').classList.remove('is-won', 'is-idle');
+    rows[ROLL_NAMES + 1] = winner;
+    stage.play('raffle', { rows });
     refresh();
-
-    if (reduced()) {
-      showRow(stop);
-      return finish(winner);
-    }
-    const start = performance.now();
-    const frame = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / ROLL_MS));
-      showRow(1 + (stop - 1) * easeOut(t));
-      if (t < 1) return requestAnimationFrame(frame);
-      finish(winner);
-    };
-    requestAnimationFrame(frame);
+    reel.roll(rows, reduced(), () => finish(winner));
   }
 
   function finish(winner) {
     drawing = false;
     winners.push(winner);
-    $('rf-reel').classList.add('is-won');
     $('rf-live').textContent = `Winner ${winners.length}: ${winner}`;
     renderWinners();
     refresh();
-    confetti();
+    if (!reduced()) confetti.start();
   }
 
   $('rf-draw').addEventListener('click', draw);
@@ -230,75 +194,13 @@
     if (drawing) return;
     winners = [];
     say('');
-    stopConfetti();
+    confetti.stop();
     $('rf-live').textContent = '';
     renderWinners();
     refresh();
     $('rf-draw').focus();
   });
 
-  /* ---------- confetti ---------- */
-
-  const canvas = $('rf-confetti');
-  let confettiFrame = 0;
-
-  function stopConfetti() {
-    cancelAnimationFrame(confettiFrame);
-    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-  }
-
-  function confetti() {
-    stopConfetti();
-    if (reduced() || !canvas.clientWidth) return;
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.scale(dpr, dpr);
-
-    // two bursts, from the bottom corners in towards the middle
-    const bits = Array.from({ length: 150 }, (_, i) => {
-      const left = i % 2 === 0;
-      return {
-        x: left ? 0 : w,
-        y: h * 0.75,
-        vx: (left ? 1 : -1) * (0.15 + Math.random() * 0.75) * w,
-        vy: -(0.7 + Math.random() * 1.1) * h,
-        size: 5 + Math.random() * 6,
-        color: COLORS[i % COLORS.length],
-        angle: Math.random() * 6.3,
-        spin: (Math.random() - 0.5) * 14,
-      };
-    });
-    const LIFE = 2.8; // seconds
-    let last = performance.now();
-    let age = 0;
-    const frame = (now) => {
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
-      last = now;
-      age += dt;
-      ctx.clearRect(0, 0, w, h);
-      if (age >= LIFE) return;
-      ctx.globalAlpha = Math.min(1, (LIFE - age) / 0.8);
-      for (const b of bits) {
-        b.vx *= 1 - 0.9 * dt;
-        b.vy += 1.9 * h * dt;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.angle += b.spin * dt;
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(b.angle);
-        ctx.fillStyle = b.color;
-        ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
-        ctx.restore();
-      }
-      confettiFrame = requestAnimationFrame(frame);
-    };
-    confettiFrame = requestAnimationFrame(frame);
-  }
-
   refresh();
+  stage.register('raffle', () => ({ text: idleText, winner: winners[winners.length - 1] || '' }));
 })();
