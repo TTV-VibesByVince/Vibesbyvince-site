@@ -16,6 +16,7 @@
 [data-tab="guest"], [data-tool="guest"] { --tool: #4fe070; }
 [data-tab="thumbnails"], [data-tool="thumbnails"] { --tool: #2ee6b4; }
 [data-tab="schedule"], [data-tool="schedule"] { --tool: #30d9ee; }
+[data-tab="emotes"], [data-tool="emotes"] { --tool: #3dabff; }
 [data-tab="qr"], [data-tool="qr"] { --tool: #7190ff; }
 [data-tab="mic"], [data-tool="mic"] { --tool: #a97cff; }
 [data-tab="username"], [data-tool="username"] { --tool: #ff62d0; }
@@ -75,7 +76,7 @@
 }
 
 .tb-hero__title span {
-  background: linear-gradient(90deg, #ff4d5e, #ff7d45, #ffd23c, #b9ec3c, #4fe070, #2ee6b4, #30d9ee, #7190ff, #a97cff, #ff62d0);
+  background: linear-gradient(90deg, #ff4d5e, #ff7d45, #ffd23c, #b9ec3c, #4fe070, #2ee6b4, #30d9ee, #3dabff, #7190ff, #a97cff, #ff62d0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -639,6 +640,45 @@
 #qr-stage.is-sample canvas { opacity: 0.28; }
 #qr-tool [hidden] { display: none; }
 .qr-note { margin-top: 10px; }
+
+/* ---------- Emote Resizer ---------- */
+
+.em-note { margin-top: 10px; }
+.em-note b { color: var(--text); font-weight: 600; }
+.em-gap { margin-top: 12px; }
+#em-move { display: grid; gap: 6px; justify-items: start; }
+#em-zoomval { color: #fff; }
+/* the usual checkerboard for "see-through" */
+.em-stage .stage__canvas { background: repeating-conic-gradient(#2a2433 0 25%, #1b1623 0 50%) 0 0 / 28px 28px; }
+.em-stage.is-sample .stage__canvas { opacity: 0.45; }
+#em-canvas.is-draggable { cursor: grab; touch-action: none; }
+#em-canvas.is-dragging { cursor: grabbing; }
+#em-canvas:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.em-out { display: grid; gap: 14px; width: 100%; max-width: 520px; }
+.em-sizes { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 14px 30px; margin: 4px 0 0; padding: 0; list-style: none; }
+.em-sizes li { display: grid; justify-items: center; gap: 4px; min-width: 76px; font-size: 0.85rem; }
+.em-sizes img { margin-bottom: 4px; }
+.em-sizes small { min-height: 1.3em; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+#em-warn { margin: 0; text-align: center; }
+.em-chats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.em-chat { padding: 10px 14px; border-radius: 10px; background: #18181b; color: #efeff1; font-size: 0.82rem; line-height: 1.7; }
+.em-chat p { margin: 0; }
+.em-chat img { vertical-align: middle; }
+.em-chat--light { background: #fff; color: #0e0e10; }
+.em-chat__a { color: #5cc8ff; }
+.em-chat__b { color: #ff8fc7; }
+.em-chat--light .em-chat__a { color: #0b62a0; }
+.em-chat--light .em-chat__b { color: #a81865; }
+#em-saved:empty { display: none; }
+.em-stage { --w: 300px; }
+@media (max-width: 820px) {
+  .em-stage { --w: 190px; } /* stays in view, so keep it small */
+  .maker__side #em-saved, .maker__side #em-tip { order: 1; }
+  /* the results slide over the preview instead of under it */
+  .em-out, #em-save, .maker__side #em-saved, .maker__side #em-tip { position: relative; z-index: 4; }
+  .em-out { max-width: none; padding-top: 12px; background: #100b16; }
+}
+@media (max-width: 480px) { .em-chats { grid-template-columns: 1fr; } .em-sizes { gap: 14px 10px; } }
 
 /* ---------- Username Check ---------- */
 

@@ -13,7 +13,7 @@ $('year').textContent = new Date().getFullYear();
 
 const TOOL_TABS = [
   'overlay', 'screens', 'wheel', 'raffle', 'guest', // On Stream
-  'thumbnails', 'schedule', 'qr', // Graphics
+  'thumbnails', 'schedule', 'emotes', 'qr', // Graphics
   'mic', 'username', // Setup
 ];
 const tabBar = document.querySelector('.hub-tabs');

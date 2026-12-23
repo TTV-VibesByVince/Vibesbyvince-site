@@ -298,6 +298,11 @@ between tabs; it doesn't run for visitors who ask for reduced motion.
   Audio API. It only asks for the microphone when Start is pressed, and stops
   it on Stop, on opening another tab or on leaving the page. Nothing is
   recorded or sent.
+- **Emote Resizer**: `js/streamers-emotes.js` turns one picture into Twitch
+  emote sizes (112, 56, 28 px, under 100 KB each), sub badge sizes (72, 36,
+  18 px, 25 KB) or a 128 px Discord emoji. It can take away a plain
+  background (`removeColor`) or cut out a person (`Cutout`), and packs the
+  sizes in a small `.zip` it writes itself. Sizes and limits are in `KINDS`.
 - **QR Code**: `js/streamers-qr.js` draws a link as a 1200 × 1200 QR code in
   the visitor's colors, with an optional logo. The encoder is a kept copy of
   Project Nayuki's (`assets/vendor/qrcodegen`, MIT), so the link never goes to
