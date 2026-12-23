@@ -290,6 +290,10 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   Audio API. It only asks for the microphone when Start is pressed, and stops
   it on Stop, on opening another tab or on leaving the page. Nothing is
   recorded or sent.
+- **QR Code**: `js/streamers-qr.js` draws a link as a 1200 × 1200 QR code in
+  the visitor's colors, with an optional logo. The encoder is a kept copy of
+  Project Nayuki's (`assets/vendor/qrcodegen`, MIT), so the link never goes to
+  an outside service. With a logo it uses the highest error correction.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy

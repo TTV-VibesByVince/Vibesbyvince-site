@@ -545,6 +545,13 @@
 .mt__live { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #ffb3c0; }
 .mt__live::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #ff5f7a; }
 
+/* ---------- QR Code ---------- */
+
+#qr-stage canvas { transition: opacity 0.2s ease; }
+#qr-stage.is-sample canvas { opacity: 0.28; }
+#qr-tool [hidden] { display: none; }
+.qr-note { margin-top: 10px; }
+
 /* ---------- smaller screens ---------- */
 
 /* Below this width two rows of five no longer fit (the "soon" tags make
