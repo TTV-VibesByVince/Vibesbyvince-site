@@ -294,6 +294,13 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   the visitor's colors, with an optional logo. The encoder is a kept copy of
   Project Nayuki's (`assets/vendor/qrcodegen`, MIT), so the link never goes to
   an outside service. With a logo it uses the highest error correction.
+- **Username Check**: `js/streamers-username.js` asks
+  `/api/streamers/username-check?name=` (`worker/username.js`), which checks
+  Twitch and Bluesky through their APIs and YouTube, TikTok and Kick by their
+  public profile pages. A best guess: anything unclear is "Can't tell", never
+  "Looks free". Instagram's robots.txt doesn't allow automated visits, so
+  that row is only a link. Answers are cached 5 minutes; 10 checks a minute
+  per visitor.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy
