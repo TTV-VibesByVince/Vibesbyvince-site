@@ -53,7 +53,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
@@ -430,7 +430,52 @@
   <section class="panel tabpanel" id="tab-mic" role="tabpanel" aria-labelledby="tabbtn-mic" hidden>
     <h2 class="panel__heading">Mic Test</h2>
     <p class="tool-sub">See how loud your microphone is before you go live.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+
+    <div class="wh">
+      <div class="mt" id="mt-box" data-level="">
+        <div class="mt__say" role="status">
+          <p class="mt__title" id="mt-title"></p>
+          <p class="mt__tip" id="mt-tip"></p>
+        </div>
+
+        <div class="mt__meter" aria-hidden="true">
+          <div class="mt__bar">
+            <div class="mt__fill" id="mt-fill"></div>
+            <span class="mt__peak" id="mt-peak" hidden></span>
+          </div>
+          <div class="mt__zones"><span>Quiet</span><span>Good</span><span>Loud</span></div>
+        </div>
+
+        <dl class="mt__nums">
+          <div><dt>Level now</dt><dd id="mt-db"></dd></div>
+          <div><dt>Loudest so far</dt><dd id="mt-max"></dd></div>
+        </dl>
+
+        <div class="mt__btns">
+          <button class="btn-primary" type="button" id="mt-start">Start Mic Test</button>
+          <button class="btn-primary mt__stop" type="button" id="mt-stop" hidden>Stop</button>
+          <span class="mt__live" id="mt-live" hidden>Mic is on</span>
+        </div>
+        <p class="fld-msg" id="mt-msg" role="status"></p>
+        <div id="mt-pick" hidden>
+          <label class="label" for="mt-mic">Microphone</label>
+          <select class="field" id="mt-mic"></select>
+        </div>
+        <p class="hint">Your sound is only measured here in your browser. It's never recorded, saved or sent anywhere. Pressing Stop, opening another tool or leaving the page turns the mic off.</p>
+      </div>
+
+      <div class="wh__side">
+        <div class="th-tips">
+          <p class="th-tips__title">Getting a good level</p>
+          <ul>
+            <li>Talk like you do <b>on stream</b>, not quieter. Then try your loudest laugh or shout.</li>
+            <li>Normal talking should land in <b>Good</b>. A shout can reach <b>Loud</b>, but shouldn't say <b>Too loud</b>.</li>
+            <li>Change the <b>gain</b> on your mic, audio interface or in your computer's sound settings.</li>
+            <li>This measures the mic itself. Filters and volume you set in <b>OBS or Meld</b> are added after this, so check your meter there too.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- QR Code -->
@@ -554,6 +599,7 @@
 <script src="/js/streamers-stage.js"></script>
 <script src="/js/streamers-wheel.js"></script>
 <script src="/js/streamers-raffle.js"></script>
+<script src="/js/streamers-mic.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>

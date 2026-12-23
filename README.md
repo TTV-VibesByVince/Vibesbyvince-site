@@ -286,6 +286,10 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   share. Limits: 30 connections a minute per visitor, 6 viewers per link.
   `StageRoom` is declared in `wrangler.jsonc` (`migrations`), so that change
   has to go out with a normal deploy.
+- **Mic Test**: `js/streamers-mic.js` shows a live level meter with the Web
+  Audio API. It only asks for the microphone when Start is pressed, and stops
+  it on Stop, on opening another tab or on leaving the page. Nothing is
+  recorded or sent.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy

@@ -516,6 +516,35 @@
 .stg__btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .stg [hidden] { display: none; }
 
+/* ---------- Mic Test ---------- */
+
+.mt { --tone: var(--text-dim); display: grid; gap: 20px; }
+.mt[data-level='quiet'], .mt[data-level='silent'] { --tone: #8fb0ff; }
+.mt[data-level='good'] { --tone: var(--cyan); }
+.mt[data-level='loud'] { --tone: #ffc861; }
+.mt[data-level='clip'] { --tone: #ff5f7a; }
+.mt__say { min-height: 96px; }
+.mt__title { margin: 0; font: 700 clamp(2rem, 5vw, 3rem)/1.1 'Rajdhani', sans-serif; color: var(--tone); transition: color 0.2s ease; }
+.mt[data-level=''] .mt__title { color: #fff; }
+.mt__tip { margin: 6px 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
+/* -60 dB on the left to 0 on the right: Good starts at -30, Loud at -9 */
+.mt__bar { position: relative; height: 44px; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: #0d0816; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.mt[data-level='clip'] .mt__bar { border-color: #ff5f7a; box-shadow: 0 0 0 3px rgba(255, 95, 122, 0.28); }
+.mt__fill, .mt__bar::before { position: absolute; inset: 0; background: linear-gradient(90deg, #2f5bff 0 50%, #37f2e0 50% 85%, #ffb52e 85% 95%, #ff3b5c 95%); }
+.mt__bar::before { content: ''; opacity: 0.16; }
+.mt__fill { clip-path: inset(0 100% 0 0); }
+.mt__peak { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -3px; background: #fff; }
+.mt__zones { display: grid; grid-template-columns: 50fr 35fr 15fr; margin-top: 6px; font-size: 0.82rem; color: var(--text-dim); }
+.mt__nums { display: flex; gap: 36px; margin: 0; }
+.mt__nums dt { font-size: 0.82rem; color: var(--text-dim); }
+.mt__nums dd { margin: 2px 0 0; font: 400 1.3rem var(--font-pixel); color: #fff; font-variant-numeric: tabular-nums; }
+.mt__btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.mt__btns .btn-primary { min-width: 200px; }
+.mt [hidden] { display: none; }
+.btn-primary.mt__stop, .btn-primary.mt__stop:hover { background: #ff5f7a; color: #21060c; }
+.mt__live { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #ffb3c0; }
+.mt__live::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #ff5f7a; }
+
 /* ---------- smaller screens ---------- */
 
 /* Below this width two rows of five no longer fit (the "soon" tags make
