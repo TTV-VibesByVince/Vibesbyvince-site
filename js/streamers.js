@@ -13,8 +13,8 @@ $('year').textContent = new Date().getFullYear();
 
 const TOOL_TABS = [
   'overlay', 'screens', 'chat', 'wheel', 'raffle', 'guest', // On Stream
-  'thumbnails', 'schedule', 'emotes', 'qr', // Graphics
-  'mic', 'username', // Setup
+  'thumbnails', 'schedule', 'panels', 'emotes', 'qr', // Graphics
+  'mic', 'settings', 'username', // Setup
 ];
 const tabBar = document.querySelector('.hub-tabs');
 const tabList = document.querySelector('.hub-tabs__inner');

@@ -306,6 +306,9 @@ between tabs; it doesn't run for visitors who ask for reduced motion.
   Audio API. It only asks for the microphone when Start is pressed, and stops
   it on Stop, on opening another tab or on leaving the page. Nothing is
   recorded or sent.
+- **Channel Panels**: matching title pictures for the panels under a Twitch
+  stream (320 px wide), saved one by one or in a `.zip`
+  (`js/streamers-panels.js`). Uses the shared branding.
 - **Emote Resizer**: `js/streamers-emotes.js` turns one picture into Twitch
   emote sizes (112, 56, 28 px, under 100 KB each), sub badge sizes (72, 36,
   18 px, 25 KB) or a 128 px Discord emoji. It can take away a plain
@@ -315,6 +318,9 @@ between tabs; it doesn't run for visitors who ask for reduced motion.
   the visitor's colors, with an optional logo. The encoder is a kept copy of
   Project Nayuki's (`assets/vendor/qrcodegen`, MIT), so the link never goes to
   an outside service. With a logo it uses the highest error correction.
+- **Stream Settings**: a few questions in, OBS settings out
+  (`js/streamers-settings.js`). The platforms' limits and where they came
+  from are at the top of that file; check them now and then.
 - **Username Check**: `js/streamers-username.js` asks
   `/api/streamers/username-check?name=` (`worker/username.js`), which checks
   Twitch and Bluesky through their APIs and YouTube, TikTok and Kick by their

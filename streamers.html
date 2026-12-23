@@ -61,9 +61,11 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest" data-group="stream">Guest Cam</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails" data-group="graphics" hidden>Thumbnails</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule" data-group="graphics" hidden>Schedule Graphic</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-panels" aria-controls="tab-panels" aria-selected="false" tabindex="-1" data-tab="panels" data-group="graphics" hidden>Channel Panels</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-emotes" aria-controls="tab-emotes" aria-selected="false" tabindex="-1" data-tab="emotes" data-group="graphics" hidden>Emote Resizer</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr" data-group="graphics" hidden>QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic" data-group="setup" hidden>Mic Test</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-settings" aria-controls="tab-settings" aria-selected="false" tabindex="-1" data-tab="settings" data-group="setup" hidden>Stream Settings</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username" data-group="setup" hidden>Username Check</button>
     </div>
   </nav>
@@ -563,6 +565,47 @@
     </div>
   </section>
 
+  <!-- Channel Panels (js/streamers-panels.js) -->
+  <section class="panel tabpanel" id="tab-panels" role="tabpanel" aria-labelledby="tabbtn-panels" hidden>
+    <h2 class="panel__heading">Channel Panels</h2>
+    <p class="tool-sub">Make a matching set of title pictures for the panels under your Twitch stream. It's all made in your browser, and nothing is uploaded.</p>
+    <div class="maker" id="cp-tool">
+      <div class="maker__controls">
+        <fieldset class="fld"><legend class="label">Your panels</legend>
+          <div class="cp-rows" id="cp-rows"></div>
+          <div class="cp-more" id="cp-more"></div>
+          <button class="small-btn" type="button" id="cp-add">+ Add your own</button>
+          <p class="fld-msg" id="cp-logohint" hidden>Add your logo below to use it as an icon.</p>
+        </fieldset>
+        <fieldset class="fld"><legend class="label">Style</legend>
+          <div class="th-picks" id="cp-styles"></div></fieldset>
+        <fieldset class="fld"><legend class="label">Height</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="cp-h" value="60"><span>Slim</span></label>
+            <label><input class="sr" type="radio" name="cp-h" value="80" checked><span>Medium</span></label>
+            <label><input class="sr" type="radio" name="cp-h" value="110"><span>Tall</span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">Text</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="cp-align" value="left" checked><span>Left</span></label>
+            <label><input class="sr" type="radio" name="cp-align" value="center"><span>Center</span></label>
+          </div>
+          <label class="tick cp-caps"><input type="checkbox" id="cp-caps"> ALL CAPITALS</label></fieldset>
+        <div class="sg-brand cp-brand" id="cp-brand"></div>
+      </div>
+      <div class="maker__side">
+        <div class="cp-page">
+          <ul class="cp-out" id="cp-out"></ul>
+          <p class="hint" id="cp-empty" hidden>No panels yet. Add one from the list.</p>
+        </div>
+        <p class="stage-info"><span id="cp-size"></span></p>
+        <button class="btn-primary" type="button" id="cp-save">Download all panels</button>
+        <p class="hint" role="status" id="cp-saved"></p>
+        <p class="hint">On Twitch, open your channel's About section and turn on Edit Panels. Add a panel, then add the picture. Leave Twitch's own title box empty so it doesn't show twice.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Emote Resizer (js/streamers-emotes.js) -->
   <section class="panel tabpanel" id="tab-emotes" role="tabpanel" aria-labelledby="tabbtn-emotes" hidden>
     <h2 class="panel__heading">Emote Resizer</h2>
@@ -771,6 +814,60 @@
     </div>
   </section>
 
+  <!-- Stream Settings (js/streamers-settings.js) -->
+  <section class="panel tabpanel" id="tab-settings" role="tabpanel" aria-labelledby="tabbtn-settings" hidden>
+    <h2 class="panel__heading">Stream Settings</h2>
+    <p class="tool-sub">Answer a few questions and get OBS settings that fit your internet and computer. They're a safe starting point, based on what Twitch, YouTube and Kick recommend.</p>
+    <form class="nob" id="obs-form" autocomplete="off">
+      <div class="nob__controls">
+        <div class="fld">
+          <label class="label" for="obs-upload">Your upload speed (Mbps)</label>
+          <input class="field" type="text" id="obs-upload" inputmode="decimal" maxlength="8" placeholder="20">
+          <p class="fld-msg" id="obs-msg" role="status"></p>
+          <p class="hint oc-note">Upload, not download. Not sure? Run a <a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">speed test</a> on the computer you stream from.</p>
+        </div>
+        <fieldset class="fld oc-ticks"><legend class="label">Where you stream</legend>
+          <label class="tick"><input type="checkbox" name="obs-where" value="twitch" checked> Twitch</label>
+          <label class="tick"><input type="checkbox" name="obs-where" value="youtube"> YouTube</label>
+          <label class="tick"><input type="checkbox" name="obs-where" value="kick"> Kick</label>
+        </fieldset>
+        <fieldset class="fld" id="obs-splitbox" hidden><legend class="label">How you reach them all</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="obs-split" value="one" checked><span>One stream for all</span></label>
+            <label><input class="sr" type="radio" name="obs-split" value="each"><span>One to each</span></label>
+          </div>
+          <p class="hint oc-note"><b>One stream for all</b> is a service like Restream that copies it for you. <b>One to each</b> is your own computer sending to every place.</p></fieldset>
+        <fieldset class="fld"><legend class="label">Your graphics card</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="obs-encoder" value="nvidia" checked><span>NVIDIA</span></label>
+            <label><input class="sr" type="radio" name="obs-encoder" value="amd"><span>AMD</span></label>
+            <label><input class="sr" type="radio" name="obs-encoder" value="intel"><span>Intel</span></label>
+            <label><input class="sr" type="radio" name="obs-encoder" value="mac"><span>Mac</span></label>
+            <label><input class="sr" type="radio" name="obs-encoder" value="cpu"><span>None</span></label>
+          </div></fieldset>
+        <fieldset class="fld"><legend class="label">What you stream</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="obs-motion" value="fast" checked><span>Fast games</span></label>
+            <label><input class="sr" type="radio" name="obs-motion" value="calm"><span>Chatting, slower games</span></label>
+          </div></fieldset>
+      </div>
+      <div class="nob__side">
+        <p class="obs-wait" id="obs-wait" role="status"></p>
+        <div class="linkbox obs-result" id="obs-result" hidden>
+          <p class="obs-big" id="obs-big" role="status"></p>
+          <div class="obs-bar" id="obs-bar" aria-hidden="true"></div>
+          <p class="hint" id="obs-use"></p>
+          <div class="obs-groups" id="obs-groups"></div>
+          <ul class="obs-notes" id="obs-notes"></ul>
+          <button class="btn-primary" type="button" id="obs-copy" data-copy-icon>Copy settings</button>
+          <p class="fld-msg fld-msg--ok" id="obs-copied" role="status"></p>
+          <p class="hint">After changing them, do a short test stream. If OBS shows dropped frames, lower the bitrate by 1,000. If your game stutters, lower the resolution or fps.</p>
+        </div>
+        <p class="hint obs-src">Names are from OBS; Meld and Streamlabs have similar ones. Checked December 2026 with <a href="https://help.twitch.tv/s/article/broadcasting-guidelines" target="_blank" rel="noopener">Twitch</a>, <a href="https://support.google.com/youtube/answer/2853702" target="_blank" rel="noopener">YouTube</a> and <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com" target="_blank" rel="noopener">Kick</a>. TikTok isn't here because we couldn't find official numbers for it.</p>
+      </div>
+    </form>
+  </section>
+
   <!-- Username Check -->
   <section class="panel tabpanel" id="tab-username" role="tabpanel" aria-labelledby="tabbtn-username" hidden>
     <h2 class="panel__heading">Username Check</h2>
@@ -815,6 +912,7 @@
 <script src="/js/streamers-thumbnails.js"></script>
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
+<script src="/js/streamers-panels.js"></script>
 <script src="/js/streamers-emotes.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
 <script src="/js/streamers-list.js"></script>
@@ -825,6 +923,7 @@
 <script src="/js/streamers-mic.js"></script>
 <script src="/assets/vendor/qrcodegen/qrcodegen.js"></script>
 <script src="/js/streamers-qr.js"></script>
+<script src="/js/streamers-settings.js"></script>
 <script src="/js/streamers-username.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
