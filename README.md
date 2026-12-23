@@ -235,6 +235,12 @@ To add a tool: a button and a panel in `streamers.html`, and its name in
 `TOOL_TABS` in `js/streamers.js`. Tools not built yet have `is-soon` on their
 tab button (shows a "soon" tag) and a "Coming soon" panel.
 
+Every tool has its own rainbow color: `--tool` near the top of
+`css/streamers.css`, one line per tab (a new tool needs one). `data-tool` on
+`<body>` picks the open tool's color, and `var(--c)` uses it.
+`js/streamers-electric.js` draws the spark around the open tab and the bolt
+between tabs; it doesn't run for visitors who ask for reduced motion.
+
 - **Name Overlay** (first tab): an animated browser source for OBS / Meld
   showing the streamer's name with each service's logo in turn. The page
   is `streamers/overlay.html`; every setting is in its link
