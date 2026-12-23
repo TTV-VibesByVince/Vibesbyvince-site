@@ -12,7 +12,7 @@ $('year').textContent = new Date().getFullYear();
 // remembers the tab (/streamers#wheel), so a link can open a specific tool.
 
 const TOOL_TABS = [
-  'overlay', 'screens', 'wheel', 'raffle', 'guest', // On Stream
+  'overlay', 'screens', 'chat', 'wheel', 'raffle', 'guest', // On Stream
   'thumbnails', 'schedule', 'emotes', 'qr', // Graphics
   'mic', 'username', // Setup
 ];

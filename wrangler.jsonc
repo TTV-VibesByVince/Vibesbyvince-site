@@ -30,6 +30,12 @@
       "name": "USERNAME_LIMITER",
       "namespace_id": "1003",
       "simple": { "limit": 10, "period": 60 }
+    },
+    // On-Stream Chat badge lookups a minute per visitor (worker/chat-badges.js)
+    {
+      "name": "CHAT_LIMITER",
+      "namespace_id": "1004",
+      "simple": { "limit": 20, "period": 60 }
     }
   ],
   // Passes wheel spins and raffle draws from the Streamers Toolbox to the
