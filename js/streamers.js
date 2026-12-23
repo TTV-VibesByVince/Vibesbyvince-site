@@ -17,6 +17,7 @@ const tabList = document.querySelector('.hub-tabs__inner');
 
 function showTab(name, { focus = false, scroll = false } = {}) {
   if (!TOOL_TABS.includes(name)) name = TOOL_TABS[0];
+  document.body.dataset.tool = name; // the page takes this tool's color (css/streamers.css)
   for (const tab of TOOL_TABS) {
     const on = tab === name;
     const btn = $(`tabbtn-${tab}`);
