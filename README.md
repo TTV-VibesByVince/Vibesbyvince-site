@@ -265,6 +265,13 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   model (`week()`) and the three templates (`DRAW`: weekly grid 1920 × 1080,
   vertical list 1080 × 1920, today 1080 × 1080); `js/streamers-schedulebuilder.js`
   is the tab. Name, logo and colors come from `TB.brandFields`.
+- **Wheel**: `js/streamers-wheel.js` draws a spin-the-wheel on a canvas.
+  The winner is picked first with `crypto.getRandomValues` and the wheel is
+  spun to land on it, so every option has the same chance. The list lives
+  only in the page; nothing is sent or saved. Up to 200 options; when the
+  slices get too thin for names, the names are left off the wheel. A list can also be uploaded
+  (or dropped) as a `.txt` (one per line) or `.csv` (first column); the file
+  is read in the browser and never uploaded anywhere.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy

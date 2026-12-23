@@ -437,6 +437,51 @@
 .label__opt { font-weight: 400; color: var(--text-dim); }
 @media (max-width: 860px) { .gc { grid-template-columns: 1fr; } }
 
+/* ---------- Wheel ---------- */
+
+.wh { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.wh__stage { display: grid; justify-items: center; gap: 18px; position: sticky; top: 130px; }
+.wh__wheel { position: relative; width: min(100%, 480px); aspect-ratio: 1; }
+.wh__wheel canvas { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 60px rgba(155, 92, 255, 0.18); transition: box-shadow 0.4s ease; }
+.wh__wheel.is-won canvas { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 79, 216, 0.35); }
+/* pointer on the right edge, pointing in at the wheel */
+.wh__pointer { position: absolute; top: 50%; right: -14px; width: 34px; height: 30px; transform: translateY(-50%); background: #fff; clip-path: polygon(0 50%, 100% 0, 100% 100%); filter: drop-shadow(-2px 3px 4px rgba(0, 0, 0, 0.5)); }
+.wh__hub { position: absolute; top: 50%; left: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid #1b1128; background: radial-gradient(circle at 35% 30%, #2a1a40, #120b1c); color: #fff; font: 700 clamp(0.9rem, 2.4vw, 1.25rem) 'Rajdhani', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease; }
+.wh__hub:hover:not(:disabled) { transform: translate(-50%, -50%) scale(1.05); }
+.wh__hub:disabled { cursor: default; color: var(--text-dim); }
+.wh__hub:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.wh__spin { min-width: 220px; }
+.wh__thin { max-width: 380px; text-align: center; }
+.wh__result { display: grid; justify-items: center; gap: 2px; text-align: center; animation: wh-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.wh__result-label { font: 400 0.8rem var(--font-pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+.wh__result-name { font: 700 clamp(1.8rem, 4.6vw, 2.8rem)/1.05 'Rajdhani', sans-serif; color: #fff; overflow-wrap: anywhere; }
+@keyframes wh-pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+.wh__side { display: grid; gap: 16px; }
+.wh__upload { display: flex; align-items: center; gap: 12px; }
+.wh__filebtn { flex: none; cursor: pointer; }
+.wh__filebtn:focus-within { color: var(--text); border-color: var(--purple); outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wh__upload .hint b { color: var(--text); }
+#wh-drop { transition: border-color 0.2s ease, background 0.2s ease; }
+#wh-drop.is-drag { border-color: var(--cyan); border-style: dashed; background: rgba(55, 242, 224, 0.06); }
+.wh__listhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.wh__listhead .label { margin: 0; }
+.wh__listbtns { display: flex; gap: 8px; }
+.ghost-btn--sm { padding: 6px 12px; cursor: pointer; }
+.ghost-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wh__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-height: 340px; overflow-y: auto; }
+.wh__item { display: grid; grid-template-columns: 12px minmax(0, 1fr) 32px; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+.wh__dot { width: 12px; height: 12px; border-radius: 50%; }
+.wh__name { overflow-wrap: anywhere; font-size: 0.92rem; }
+.wh__del { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text-dim); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.wh__del:hover, .wh__del:focus-visible { background: rgba(255, 79, 216, 0.14); color: #fff; }
+.wh__check { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text-dim); cursor: pointer; }
+.wh__check input { width: 18px; height: 18px; accent-color: var(--pink); }
+@media (max-width: 860px) {
+  .wh { grid-template-columns: 1fr; }
+  .wh__stage { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .wh__result { animation: none; } }
+
 /* ---------- smaller screens ---------- */
 
 /* Below this width two rows of five no longer fit (the "soon" tags make
