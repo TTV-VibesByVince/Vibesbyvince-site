@@ -231,8 +231,10 @@ For local testing of the stats lookup, put `FORTNITE_API_KEY=...` in a
 `streamers.html` + `css/streamers.css` (loaded after `style.css`) +
 `js/streamers.js`. Free tools for any streamer, one per tab, with the same
 tab pattern as the Fortnite Hub; `/streamers#wheel` opens a tool directly.
-To add a tool: a button and a panel in `streamers.html`, and its name in
-`TOOL_TABS` in `js/streamers.js`. Tools not built yet have `is-soon` on their
+The tabs are in three groups (On Stream, Graphics, Setup); only the open
+group's tools show. To add a tool: a button (with its `data-group`) and a
+panel in `streamers.html`, and its name in `TOOL_TABS` in `js/streamers.js`,
+in the same order as the buttons. Tools not built yet have `is-soon` on their
 tab button (shows a "soon" tag) and a "Coming soon" panel.
 
 Every tool has its own rainbow color: `--tool` near the top of
@@ -241,7 +243,7 @@ Every tool has its own rainbow color: `--tool` near the top of
 `js/streamers-electric.js` draws the spark around the open tab and the bolt
 between tabs; it doesn't run for visitors who ask for reduced motion.
 
-- **Name Overlay** (first tab): an animated browser source for OBS / Meld
+- **Name Overlay** (the one that opens first): an animated browser source for OBS / Meld
   showing the streamer's name with each service's logo in turn. The page
   is `streamers/overlay.html`; every setting is in its link
   (`/streamers/overlay?name=…&s=twitch,kick&style=cube&secs=5&gap=0`, full
