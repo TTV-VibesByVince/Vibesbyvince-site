@@ -54,7 +54,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
     </div>
@@ -481,8 +481,55 @@
   <!-- QR Code -->
   <section class="panel tabpanel" id="tab-qr" role="tabpanel" aria-labelledby="tabbtn-qr" hidden>
     <h2 class="panel__heading">QR Code</h2>
-    <p class="tool-sub">Turn any link into a QR code for your stream or panels.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Turn any link into a QR code in your own colors, for your stream, panels or prints. It's made in your browser: your link isn't sent anywhere, and the code never expires.</p>
+    <div class="maker" id="qr-tool">
+      <div class="maker__controls">
+        <div class="fld">
+          <label class="label" for="qr-link">Link</label>
+          <input class="field" type="text" inputmode="url" id="qr-link" maxlength="500" placeholder="twitch.tv/yourname" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <p class="fld-msg" id="qr-linkmsg" role="status"></p>
+        </div>
+
+        <fieldset class="fld"><legend class="label">Colors</legend>
+          <div class="themes" id="qr-themes"></div>
+          <div class="colors">
+            <label class="color"><input type="color" id="qr-fg"><span>Code</span></label>
+            <label class="color"><input type="color" id="qr-bg"><span>Background</span></label>
+          </div>
+          <p class="fld-msg" id="qr-colormsg" role="status"></p>
+          <p class="hint qr-note">A dark code on a light background scans best. Two similar colors may not scan on every phone.</p>
+        </fieldset>
+
+        <fieldset class="fld"><legend class="label">Shape</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="qr-shape" value="square" checked><span>Square</span></label>
+            <label><input class="sr" type="radio" name="qr-shape" value="round"><span>Rounded</span></label>
+          </div></fieldset>
+
+        <div class="fld">
+          <span class="label" id="qr-logo-l">Logo in the middle (optional)</span>
+          <div class="logo-pick">
+            <label class="drop" id="qr-drop"><input class="sr" type="file" id="qr-file" accept="image/*" aria-labelledby="qr-logo-l"><span class="drop__text" id="qr-filename">Choose a picture, or drop one here</span></label>
+            <button class="small-btn" type="button" id="qr-remove" hidden>Remove</button>
+          </div>
+          <p class="fld-msg" id="qr-logomsg" role="status"></p>
+        </div>
+        <fieldset class="fld" id="qr-sizes" hidden><legend class="label">Logo size</legend>
+          <div class="seg">
+            <label><input class="sr" type="radio" name="qr-size" value="0.18"><span>Small</span></label>
+            <label><input class="sr" type="radio" name="qr-size" value="0.22" checked><span>Medium</span></label>
+            <label><input class="sr" type="radio" name="qr-size" value="0.26"><span>Large</span></label>
+          </div>
+          <p class="hint qr-note">A logo covers part of the code, so the code gets extra backup squares to still scan. That's also why the logo can't be any bigger.</p>
+        </fieldset>
+      </div>
+      <div class="maker__side">
+        <div class="stage" id="qr-stage" style="--ratio:1;--w:440px"><canvas class="stage__canvas" id="qr-canvas" width="1200" height="1200" role="img" aria-label="QR code preview"></canvas></div>
+        <p class="stage-info"><span id="qr-info"></span></p>
+        <button class="btn-primary" type="button" id="qr-save">Download PNG</button>
+        <p class="hint" role="status" id="qr-saved">Always scan it with your phone before you print it or put it on stream.</p>
+      </div>
+    </div>
   </section>
 
   <!-- Guest Cam -->
@@ -600,6 +647,8 @@
 <script src="/js/streamers-wheel.js"></script>
 <script src="/js/streamers-raffle.js"></script>
 <script src="/js/streamers-mic.js"></script>
+<script src="/assets/vendor/qrcodegen/qrcodegen.js"></script>
+<script src="/js/streamers-qr.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>
