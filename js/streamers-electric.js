@@ -130,7 +130,8 @@
     let power = 1;
     if (bolt) {
       const age = now - bolt.start;
-      const a = box(bolt.from, origin);
+      // a tool in another group is hidden now: strike from the group's name
+      const a = box(bolt.from.hidden ? bar.querySelector('.hub-group.is-on') : bolt.from, origin);
       const from = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
       const to = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
       if (age < BOLT_MS) {

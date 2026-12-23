@@ -44,19 +44,24 @@
     <p class="tb-hero__text">Make your graphics, run your giveaways and check your setup. No account needed.</p>
   </header>
 
-  <!-- Tabs: one tool at a time (js/streamers.js). Links like /streamers#wheel open a tab directly. -->
+  <!-- Pick a group, then a tool; one tool at a time (js/streamers.js). Links like /streamers#wheel open a tab directly. -->
   <nav class="hub-tabs" aria-label="Streamers Toolbox tools">
-    <div class="hub-tabs__inner" role="tablist">
-      <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay">Name Overlay</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens">Screens</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
-      <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
+    <div class="hub-groups" role="group" aria-label="Kinds of tools">
+      <button type="button" class="hub-group is-on" data-group="stream" aria-pressed="true">On Stream</button>
+      <button type="button" class="hub-group" data-group="graphics" aria-pressed="false">Graphics</button>
+      <button type="button" class="hub-group" data-group="setup" aria-pressed="false">Setup</button>
+    </div>
+    <div class="hub-tabs__inner" role="tablist" aria-label="Tools">
+      <button type="button" class="hub-tab is-on" role="tab" id="tabbtn-overlay" aria-controls="tab-overlay" aria-selected="true" data-tab="overlay" data-group="stream">Name Overlay</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-screens" aria-controls="tab-screens" aria-selected="false" tabindex="-1" data-tab="screens" data-group="stream">Screens</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel" data-group="stream">Wheel</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle" data-group="stream">Raffle</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest" data-group="stream">Guest Cam</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails" data-group="graphics" hidden>Thumbnails</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule" data-group="graphics" hidden>Schedule Graphic</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr" data-group="graphics" hidden>QR Code</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic" data-group="setup" hidden>Mic Test</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username" data-group="setup" hidden>Username Check</button>
     </div>
   </nav>
 
