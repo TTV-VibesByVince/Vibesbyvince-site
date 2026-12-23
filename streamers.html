@@ -56,7 +56,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-username" aria-controls="tab-username" aria-selected="false" tabindex="-1" data-tab="username">Username Check</button>
     </div>
   </nav>
 
@@ -616,8 +616,22 @@
   <!-- Username Check -->
   <section class="panel tabpanel" id="tab-username" role="tabpanel" aria-labelledby="tabbtn-username" hidden>
     <h2 class="panel__heading">Username Check</h2>
-    <p class="tool-sub">See if a name looks free on Twitch, TikTok, YouTube, Kick, Instagram and Bluesky.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Picking a stream name? See if it looks free on Twitch, YouTube, TikTok, Kick and Bluesky, with a quick link for Instagram.</p>
+    <div class="uc">
+      <form class="linkbox" id="uc-form" autocomplete="off">
+        <label class="label" for="uc-input">Name to check</label>
+        <div class="linkbox__row">
+          <input class="field" type="text" id="uc-input" maxlength="31" placeholder="yourname" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button class="btn-primary btn-primary--sm" type="submit" id="uc-go">Check</button>
+        </div>
+        <p class="fld-msg" id="uc-msg" role="status"></p>
+      </form>
+      <div class="uc__results" id="uc-results" hidden>
+        <p class="uc__summary" id="uc-summary" role="status"></p>
+        <ul class="uc__list" id="uc-list"></ul>
+      </div>
+      <p class="hint">This is a best guess, not a promise. A name that looks free can still be banned, reserved or recently deleted, so the only sure test is signing up with it. The name you type is sent to this site's server, which asks each platform. It isn't saved with anything about you.</p>
+    </div>
   </section>
 
   <footer class="site-footer">
@@ -649,6 +663,7 @@
 <script src="/js/streamers-mic.js"></script>
 <script src="/assets/vendor/qrcodegen/qrcodegen.js"></script>
 <script src="/js/streamers-qr.js"></script>
+<script src="/js/streamers-username.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>

@@ -13,6 +13,7 @@ import { handleStreamTeams } from './streamteams.js';
 import { handleClip } from './clip.js';
 import { handleVibesmas } from './vibesmas.js';
 import { handleStage } from './stage.js';
+import { handleUsername } from './username.js';
 
 // the live connection behind "Show on stream" (a Durable Object)
 export { StageRoom } from './stage.js';
@@ -90,6 +91,11 @@ async function route(request, env, ctx) {
     // Vibesmas Tournament (/vibesmas) — see worker/vibesmas.js
     if (url.pathname === '/api/vibesmas' || url.pathname.startsWith('/api/vibesmas/')) {
       return handleVibesmas(request, env, url, ctx);
+    }
+
+    // Streamers Toolbox "Username Check" — see worker/username.js
+    if (url.pathname === '/api/streamers/username-check') {
+      return handleUsername(request, env, url);
     }
 
     // Streamers Toolbox "Show on stream" — see worker/stage.js
