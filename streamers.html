@@ -52,7 +52,7 @@
       <button type="button" class="hub-tab" role="tab" id="tabbtn-thumbnails" aria-controls="tab-thumbnails" aria-selected="false" tabindex="-1" data-tab="thumbnails">Thumbnails</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-schedule" aria-controls="tab-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">Schedule Graphic</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-wheel" aria-controls="tab-wheel" aria-selected="false" tabindex="-1" data-tab="wheel">Wheel</button>
-      <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
+      <button type="button" class="hub-tab" role="tab" id="tabbtn-raffle" aria-controls="tab-raffle" aria-selected="false" tabindex="-1" data-tab="raffle">Raffle</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-mic" aria-controls="tab-mic" aria-selected="false" tabindex="-1" data-tab="mic">Mic Test</button>
       <button type="button" class="hub-tab is-soon" role="tab" id="tabbtn-qr" aria-controls="tab-qr" aria-selected="false" tabindex="-1" data-tab="qr">QR Code</button>
       <button type="button" class="hub-tab" role="tab" id="tabbtn-guest" aria-controls="tab-guest" aria-selected="false" tabindex="-1" data-tab="guest">Guest Cam</button>
@@ -323,7 +323,7 @@
       </div>
 
       <div class="wh__side">
-        <div class="linkbox" id="wh-drop">
+        <div class="linkbox" data-drop id="wh-drop">
           <label class="label" for="wh-input">Add an option</label>
           <form class="linkbox__row" id="wh-add" autocomplete="off">
             <input class="field" type="text" id="wh-input" maxlength="40" placeholder="e.g. Play a horror game">
@@ -366,8 +366,61 @@
   <!-- Raffle -->
   <section class="panel tabpanel" id="tab-raffle" role="tabpanel" aria-labelledby="tabbtn-raffle" hidden>
     <h2 class="panel__heading">Raffle</h2>
-    <p class="tool-sub">Paste in your entrants and draw a winner.</p>
-    <p class="tool-soon"><span class="tool-soon__chip">Coming soon</span>This tool is on the way. Check back soon!</p>
+    <p class="tool-sub">Paste in your entrants and draw a winner. Your list stays in this browser tab: nothing is sent or saved.</p>
+
+    <div class="wh">
+      <div class="wh__stage rf__stage">
+        <div class="rf__reel is-idle" id="rf-reel" aria-hidden="true">
+          <div class="rf__strip" id="rf-strip"></div>
+        </div>
+        <p class="sr" id="rf-live" role="status"></p>
+        <button class="btn-primary wh__spin" type="button" id="rf-draw">Draw a winner</button>
+
+        <div class="rf__won" id="rf-won" hidden>
+          <div class="wh__listhead">
+            <span class="label" id="rf-won-label">Winners</span>
+            <div class="wh__listbtns">
+              <button class="ghost-btn ghost-btn--sm" type="button" id="rf-copy" data-copy-icon>Copy</button>
+              <button class="ghost-btn ghost-btn--sm" type="button" id="rf-reset">Start over</button>
+            </div>
+          </div>
+          <ol class="rf__winners" id="rf-winners" aria-labelledby="rf-won-label"></ol>
+        </div>
+        <canvas class="rf__confetti" id="rf-confetti" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="wh__side">
+        <div class="linkbox" data-drop id="rf-drop">
+          <label class="label" for="rf-names">Entrants</label>
+          <textarea class="field rf__names" id="rf-names" rows="10" spellcheck="false" autocomplete="off" placeholder="One name per line, or separated by commas"></textarea>
+          <div class="wh__listhead">
+            <span class="label" id="rf-count" role="status"></span>
+            <button class="ghost-btn ghost-btn--sm" type="button" id="rf-clear">Clear all</button>
+          </div>
+          <p class="fld-msg" id="rf-over" role="status" hidden></p>
+          <div class="wh__upload">
+            <label class="ghost-btn ghost-btn--sm wh__filebtn">
+              <input class="sr" type="file" id="rf-file" accept=".txt,.csv,.tsv,text/plain,text/csv">
+              Upload a list
+            </label>
+            <span class="hint">A <b>.txt</b> file with one name per line, or a <b>.csv</b> from Excel or Google Sheets (names in the first column). You can also drop the file here.</span>
+          </div>
+          <p class="fld-msg" id="rf-msg" role="status"></p>
+          <label class="tick"><input type="checkbox" id="rf-once" checked> <span>Count each name once</span></label>
+          <label class="tick"><input type="checkbox" id="rf-remove" checked> <span>Don't let anyone win twice</span></label>
+        </div>
+
+        <div class="th-tips">
+          <p class="th-tips__title">Good to know</p>
+          <ul>
+            <li>Every entry has <b>exactly the same chance</b>. The winner is picked at random before the names start rolling.</li>
+            <li>Giving out extra tickets? Turn off <b>Count each name once</b> and list a name once per ticket.</li>
+            <li>Winner not there? Just press <b>Draw another</b>.</li>
+            <li>Holds up to <b>10,000</b> names.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Mic Test -->
@@ -493,7 +546,9 @@
 <script src="/js/streamers-schedule.js"></script>
 <script src="/js/streamers-schedulebuilder.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
+<script src="/js/streamers-list.js"></script>
 <script src="/js/streamers-wheel.js"></script>
+<script src="/js/streamers-raffle.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>
 <script src="/js/easter-egg.js" defer></script>
 </body>

@@ -461,8 +461,8 @@
 .wh__filebtn { flex: none; cursor: pointer; }
 .wh__filebtn:focus-within { color: var(--text); border-color: var(--purple); outline: 2px solid var(--cyan); outline-offset: 2px; }
 .wh__upload .hint b { color: var(--text); }
-#wh-drop { transition: border-color 0.2s ease, background 0.2s ease; }
-#wh-drop.is-drag { border-color: var(--cyan); border-style: dashed; background: rgba(55, 242, 224, 0.06); }
+[data-drop] { transition: border-color 0.2s ease, background 0.2s ease; }
+[data-drop].is-drag { border-color: var(--cyan); border-style: dashed; background: rgba(55, 242, 224, 0.06); }
 .wh__listhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
 .wh__listhead .label { margin: 0; }
 .wh__listbtns { display: flex; gap: 8px; }
@@ -481,6 +481,30 @@
   .wh__stage { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .wh__result { animation: none; } }
+
+/* ---------- Raffle (layout shared with the Wheel) ---------- */
+
+.rf__stage { justify-items: stretch; }
+.rf__stage .wh__spin { justify-self: center; }
+/* a three-row window; the middle row is the one that counts */
+.rf__reel { --row: clamp(72px, 9vw, 104px); position: relative; height: calc(var(--row) * 3); overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border); background: #0d0816; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+.rf__reel::before { content: ''; position: absolute; inset: var(--row) 0; border-block: 2px solid var(--purple); background: rgba(155, 92, 255, 0.16); transition: background 0.3s ease, border-color 0.3s ease; }
+.rf__reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0d0816, transparent 33%, transparent 67%, #0d0816); }
+.rf__reel.is-won::before { border-color: var(--pink); background: rgba(255, 79, 216, 0.22); }
+.rf__strip { position: relative; will-change: transform; }
+.rf__row { display: grid; place-items: center; height: var(--row); padding: 0 16px; overflow: hidden; font: 700 clamp(2rem, 4.6vw, 3.2rem)/1.1 'Rajdhani', sans-serif; color: #fff; text-align: center; }
+.rf__row span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.rf__reel.is-won .rf__row, .rf__reel.is-idle .rf__row { transition: opacity 0.3s ease; }
+.rf__reel.is-won .rf__row { opacity: 0.25; }
+.rf__reel.is-won .rf__row:nth-last-child(2) { opacity: 1; }
+.rf__reel.is-idle .rf__row { color: var(--text-dim); font-size: clamp(1.4rem, 3vw, 2rem); }
+.rf__confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rf__won { display: grid; gap: 8px; }
+.rf__winners { margin: 0; padding: 0; list-style: none; counter-reset: won; display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
+.rf__winners li { counter-increment: won; display: flex; gap: 12px; padding: 9px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); overflow-wrap: anywhere; }
+.rf__winners li::before { content: counter(won); min-width: 1.2em; font-family: var(--font-pixel); color: var(--cyan); }
+.rf__names { min-height: 220px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+@media (max-width: 860px) { .rf__stage { position: relative; top: 0; } }
 
 /* ---------- smaller screens ---------- */
 
