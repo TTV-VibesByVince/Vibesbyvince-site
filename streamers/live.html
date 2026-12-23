@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wheel and Raffle · Streamers Toolbox</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/assets/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/streamers-live.css">
+</head>
+<body>
+<p class="lv-help" id="lv-help">Connecting…</p>
+<div class="lv" id="live">
+  <div class="lv-wheel">
+    <canvas id="lv-wheel" width="520" height="520"></canvas>
+    <span class="lv-pointer"></span>
+    <span class="lv-hub"></span>
+    <div class="lv-result" id="lv-result" hidden><span id="lv-winner"></span></div>
+  </div>
+  <div class="rf__reel is-idle" id="lv-reel"><div class="rf__strip"></div></div>
+</div>
+<canvas class="lv-confetti" id="lv-confetti"></canvas>
+<script src="/js/streamers-show.js"></script>
+<script src="/js/streamers-live.js"></script>
+</body>
+</html>

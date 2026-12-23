@@ -506,6 +506,16 @@
 .rf__names { min-height: 220px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
 @media (max-width: 860px) { .rf__stage { position: relative; top: 0; } }
 
+/* ---------- Show on stream (Wheel and Raffle) ---------- */
+
+.stg__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.stg__title { margin: 0; font: 700 1.15rem 'Rajdhani', sans-serif; color: #fff; }
+.stg__state { font-size: 0.82rem; color: var(--text-dim); }
+.stg__state.is-live { color: var(--tiktok); }
+.stg__on { display: grid; gap: 12px; }
+.stg__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.stg [hidden] { display: none; }
+
 /* ---------- smaller screens ---------- */
 
 /* Below this width two rows of five no longer fit (the "soon" tags make

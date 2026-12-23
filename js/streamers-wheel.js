@@ -1,7 +1,7 @@
 // VibesByVince — Streamers Toolbox: Wheel (the tab on /streamers)
 //
 // A spin-the-wheel picker. The list lives only in this page (nothing is
-// sent or saved). The winner is picked first with crypto.getRandomValues,
+// sent or saved, unless "Show on stream" is on: streamers-stage.js). The winner is picked first with crypto.getRandomValues,
 // then the wheel is spun so it lands on that slice, so every option has
 // exactly the same chance whatever the animation does.
 
@@ -11,121 +11,21 @@
   if (!canvas) return;
 
   const { randomBelow, cleanName, readList, bindUpload } = window.ToolboxList; // streamers-list.js
+  const { TAU, SPIN_MS, colorFor, drawWheel, spinWheel } = window.ToolboxShow; // streamers-show.js
+  const stage = window.ToolboxStage; // streamers-stage.js
 
   const MAX_OPTIONS = 200;
-  const MIN_LABEL_PX = 8; // slices thinner than this get no name
   const MAX_LEN = 40;
-  const SPIN_MS = 5200;
-  const COLORS = [
-    { bg: '#9b5cff', ink: '#ffffff' }, // purple
-    { bg: '#ff4fd8', ink: '#1a0716' }, // pink
-    { bg: '#37f2e0', ink: '#06201d' }, // cyan
-    { bg: '#2f5bff', ink: '#ffffff' }, // blue
-  ];
-  const TAU = Math.PI * 2;
 
   let options = ['Fortnite', 'Horror game', "Chat's pick", 'Just Chatting', 'Something new', 'Minecraft'];
   let rotation = 0; // radians, clockwise
   let spinning = false;
   let starter = true; // still the example list: an upload replaces it
 
-  const ctx = canvas.getContext('2d');
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // slice colours: repeat the four, but never put two of the same next to
-  // each other, including where the last slice meets the first
-  function colorFor(i, n) {
-    if (n > 1 && i === n - 1 && n % COLORS.length === 1) return COLORS[2];
-    return COLORS[i % COLORS.length];
-  }
-
-  /* ---------- drawing ---------- */
-
-  // shrink a long name down to 65% of the normal size, then trim it
-  function fitText(text, maxWidth, size) {
-    for (let s = size; s >= size * 0.65; s -= 1) {
-      ctx.font = `700 ${Math.round(s)}px Rajdhani, system-ui, sans-serif`;
-      if (ctx.measureText(text).width <= maxWidth) return text;
-    }
-    let t = text;
-    while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
-    return t + '…';
-  }
-
   function draw() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const size = canvas.clientWidth || 520;
-    if (canvas.width !== Math.round(size * dpr)) {
-      canvas.width = Math.round(size * dpr);
-      canvas.height = Math.round(size * dpr);
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const c = size / 2;
-    const r = c - 6;
-    ctx.clearRect(0, 0, size, size);
-
-    // outer ring
-    ctx.beginPath();
-    ctx.arc(c, c, r + 4, 0, TAU);
-    ctx.fillStyle = '#1b1128';
-    ctx.fill();
-
-    const n = options.length;
-    if (!n) {
-      ctx.beginPath();
-      ctx.arc(c, c, r, 0, TAU);
-      ctx.fillStyle = '#120b1c';
-      ctx.fill();
-      ctx.fillStyle = '#b3a6c9';
-      ctx.font = `600 ${Math.round(size / 24)}px Inter, system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Add some options', c, c - size / 7);
-      return;
-    }
-
-    const seg = TAU / n;
-    // the name has to fit the slice's width partway out from the middle;
-    // with lots of options the slices are too thin, so names are left off
-    const sliceWidth = (TAU * r * 0.7) / n;
-    const fontSize = Math.min(size / 17, sliceWidth * 0.85);
-    const labels = fontSize >= MIN_LABEL_PX;
-    $('wh-thin').hidden = labels;
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'right';
-
-    for (let i = 0; i < n; i++) {
-      const a0 = rotation + i * seg;
-      const col = colorFor(i, n);
-      ctx.beginPath();
-      ctx.moveTo(c, c);
-      ctx.arc(c, c, r, a0, a0 + seg);
-      ctx.closePath();
-      ctx.fillStyle = col.bg;
-      ctx.fill();
-      if (n > 1 && sliceWidth > 4) {
-        ctx.strokeStyle = 'rgba(8, 5, 13, 0.55)';
-        ctx.lineWidth = sliceWidth > 12 ? 2 : 1;
-        ctx.stroke();
-      }
-
-      if (!labels) continue;
-      ctx.save();
-      ctx.translate(c, c);
-      ctx.rotate(a0 + seg / 2);
-      ctx.fillStyle = col.ink;
-      ctx.fillText(fitText(options[i], r * 0.68, fontSize), r - 14, 0);
-      ctx.restore();
-    }
-
-    // soft inner shadow for depth
-    const g = ctx.createRadialGradient(c, c, r * 0.6, c, c, r);
-    g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(1, 'rgba(0,0,0,0.22)');
-    ctx.beginPath();
-    ctx.arc(c, c, r, 0, TAU);
-    ctx.fillStyle = g;
-    ctx.fill();
+    $('wh-thin').hidden = drawWheel(canvas, options, rotation);
   }
 
   /* ---------- list ---------- */
@@ -168,6 +68,7 @@
     starter = false;
     renderList();
     draw();
+    stage.changed('wheel');
   }
 
   function say(text, ok = false) {
@@ -255,8 +156,6 @@
     return Math.min(options.length - 1, Math.floor(a / seg));
   }
 
-  const easeOut = (t) => 1 - Math.pow(1 - t, 4);
-
   function spin() {
     if (spinning || options.length < 2) return;
     spinning = true;
@@ -269,21 +168,12 @@
     const winner = randomBelow(n);
     const offset = 0.15 + (randomBelow(1000) / 1000) * 0.7; // not on a line
     const target = -(winner + offset) * seg;
-    const turns = reduced() ? 1 : 6;
-    const from = rotation;
-    const to = target + TAU * Math.ceil((from + TAU * turns - target) / TAU);
-    const ms = reduced() ? 600 : SPIN_MS;
-    const start = performance.now();
-
-    const frame = (now) => {
-      const t = Math.min(1, (now - start) / ms);
-      rotation = from + (to - from) * easeOut(t);
-      draw();
-      if (t < 1) return requestAnimationFrame(frame);
-      rotation = to % TAU;
+    stage.play('wheel', { options, from: rotation, target, name: options[winner] });
+    const move = reduced() ? { turns: 1, ms: 600 } : { turns: 6, ms: SPIN_MS };
+    spinWheel({ from: rotation, target, ...move }, (r) => { rotation = r; draw(); }, (end) => {
+      rotation = end;
       finish(sliceAtPointer());
-    };
-    requestAnimationFrame(frame);
+    });
   }
 
   function finish(i) {
@@ -298,6 +188,7 @@
     } else {
       renderList();
       draw();
+      stage.changed('wheel');
     }
   }
 
@@ -309,4 +200,5 @@
   document.fonts.load('700 20px Rajdhani').then(draw, () => {});
   renderList();
   draw();
+  stage.register('wheel', () => ({ options, rotation }));
 })();

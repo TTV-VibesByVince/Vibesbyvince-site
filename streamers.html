@@ -305,7 +305,7 @@
   <!-- Wheel -->
   <section class="panel tabpanel" id="tab-wheel" role="tabpanel" aria-labelledby="tabbtn-wheel" hidden>
     <h2 class="panel__heading">Wheel</h2>
-    <p class="tool-sub">Add your own options, spin, and let the wheel decide. Your list stays in this browser tab: nothing is sent or saved.</p>
+    <p class="tool-sub">Add your own options, spin, and let the wheel decide. Your list stays in this browser tab unless you turn on <b>Show on stream</b>, and it's never saved.</p>
 
     <div class="wh">
       <div class="wh__stage">
@@ -351,12 +351,13 @@
           <label class="wh__check"><input type="checkbox" id="wh-remove"> <span>Remove the winner after each spin</span></label>
         </div>
 
+        <div class="linkbox stg" data-stage="wheel"></div>
+
         <div class="th-tips">
           <p class="th-tips__title">Ideas</p>
           <ul>
             <li>Let chat pick the <b>next game</b>, a <b>challenge</b> or a <b>punishment</b>.</li>
             <li>Turn on <b>Remove the winner</b> to pick a running order, one name at a time.</li>
-            <li>Show it on stream: capture this window in OBS or Meld, or share your screen.</li>
           </ul>
         </div>
       </div>
@@ -366,7 +367,7 @@
   <!-- Raffle -->
   <section class="panel tabpanel" id="tab-raffle" role="tabpanel" aria-labelledby="tabbtn-raffle" hidden>
     <h2 class="panel__heading">Raffle</h2>
-    <p class="tool-sub">Paste in your entrants and draw a winner. Your list stays in this browser tab: nothing is sent or saved.</p>
+    <p class="tool-sub">Paste in your entrants and draw a winner. Your list stays in this browser tab unless you turn on <b>Show on stream</b>, and it's never saved.</p>
 
     <div class="wh">
       <div class="wh__stage rf__stage">
@@ -409,6 +410,8 @@
           <label class="tick"><input type="checkbox" id="rf-once" checked> <span>Count each name once</span></label>
           <label class="tick"><input type="checkbox" id="rf-remove" checked> <span>Don't let anyone win twice</span></label>
         </div>
+
+        <div class="linkbox stg" data-stage="raffle"></div>
 
         <div class="th-tips">
           <p class="th-tips__title">Good to know</p>
@@ -547,6 +550,8 @@
 <script src="/js/streamers-schedulebuilder.js"></script>
 <script src="/js/streamers-guestcam.js"></script>
 <script src="/js/streamers-list.js"></script>
+<script src="/js/streamers-show.js"></script>
+<script src="/js/streamers-stage.js"></script>
 <script src="/js/streamers-wheel.js"></script>
 <script src="/js/streamers-raffle.js"></script>
 <script type="module" src="/js/copy-icon.js"></script>

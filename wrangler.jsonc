@@ -18,8 +18,20 @@
       "name": "FORTNITE_LIMITER",
       "namespace_id": "1001",
       "simple": { "limit": 10, "period": 60 }
+    },
+    // "Show on stream" connections a minute per visitor (worker/stage.js)
+    {
+      "name": "STAGE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 30, "period": 60 }
     }
   ],
+  // Passes wheel spins and raffle draws from the Streamers Toolbox to the
+  // browser source in OBS or Meld (worker/stage.js). Stores nothing.
+  "durable_objects": {
+    "bindings": [{ "name": "STAGE", "class_name": "StageRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StageRoom"] }],
   // Stream calendar database (/calendar). Created in the Cloudflare
   // dashboard: Storage & Databases → D1 → "vibesbyvince-calendar".
   "d1_databases": [
