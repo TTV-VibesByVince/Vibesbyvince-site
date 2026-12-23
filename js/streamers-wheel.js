@@ -10,11 +10,12 @@
   const canvas = $('wh-canvas');
   if (!canvas) return;
 
+  const { randomBelow, cleanName, readList, bindUpload } = window.ToolboxList; // streamers-list.js
+
   const MAX_OPTIONS = 200;
   const MIN_LABEL_PX = 8; // slices thinner than this get no name
   const MAX_LEN = 40;
   const SPIN_MS = 5200;
-  const MAX_FILE_BYTES = 512 * 1024;
   const COLORS = [
     { bg: '#9b5cff', ink: '#ffffff' }, // purple
     { bg: '#ff4fd8', ink: '#1a0716' }, // pink
@@ -30,15 +31,6 @@
 
   const ctx = canvas.getContext('2d');
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // a random whole number below n, without the small bias of % on bytes
-  function randomBelow(n) {
-    const max = Math.floor(0x100000000 / n) * n;
-    const buf = new Uint32Array(1);
-    do crypto.getRandomValues(buf);
-    while (buf[0] >= max);
-    return buf[0] % n;
-  }
 
   // slice colours: repeat the four, but never put two of the same next to
   // each other, including where the last slice meets the first
@@ -184,7 +176,7 @@
     msg.classList.toggle('fld-msg--ok', ok);
   }
 
-  const clean = (s) => s.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
+  const clean = (s) => cleanName(s, MAX_LEN);
 
   // adds names to the list; returns how many fitted
   function addItems(items) {
@@ -204,51 +196,15 @@
 
   /* ---------- uploading a list ---------- */
 
-  // CSV (from Excel or Google Sheets): the options are the first column.
-  // A file that is one long line (a,b,c) uses every cell instead.
-  // Handles quotes, and ; or tab separators as well as commas.
-  function parseCsv(text) {
-    const firstLine = text.split('\n', 1)[0];
-    const sep = [',', ';', '\t'].reduce((a, b) => (firstLine.split(b).length > firstLine.split(a).length ? b : a));
-    const rows = [];
-    let row = [];
-    let cell = '';
-    let quoted = false;
-    const endRow = () => {
-      if (row.some((c) => c.trim())) rows.push(row);
-      row = [];
-    };
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (quoted) {
-        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-        else if (ch === '"') quoted = false;
-        else cell += ch;
-      } else if (ch === '"' && !cell.trim()) quoted = true;
-      else if (ch === sep) { row.push(cell); cell = ''; }
-      else if (ch === '\n' || ch === '\r') { row.push(cell); cell = ''; endRow(); }
-      else cell += ch;
-    }
-    row.push(cell);
-    endRow();
-    return rows.length === 1 ? rows[0] : rows.map((r) => r[0] || '');
-  }
-
-  // a heading like "Name" or "Viewers" at the top of a sheet isn't an option
-  const HEADINGS = /^(names?|options?|entries|entrants?|users?(names?)?|viewers?|items?|choices?|list)$/i;
-
   async function loadFile(file) {
     if (spinning || !file) return;
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!['txt', 'csv', 'tsv'].includes(ext)) return say('Use a .txt or .csv file. From Excel or Google Sheets, save or download as CSV.');
-    if (file.size > MAX_FILE_BYTES) return say('That file is too big. Lists up to 512 KB work.');
-    let text = await file.text();
-    text = text.replace(/^\uFEFF/, '');
-    if (text.includes('\u0000')) return say("That doesn't look like a text file. Use a .txt or .csv file.");
-    let items = ext === 'txt' ? text.split(/\r?\n/) : parseCsv(text);
-    items = items.map(clean).filter(Boolean);
-    if (items.length && HEADINGS.test(items[0])) items.shift();
-    if (!items.length) return say('No names found in that file.');
+    let items;
+    try {
+      items = await readList(file, MAX_LEN);
+    } catch (err) {
+      return say(err.message);
+    }
+    if (spinning) return; // a spin started while the file was loading
     if (starter) options = [];
     const before = options.length;
     const added = addItems(items);
@@ -258,26 +214,7 @@
     else if (!before) say(`Added the first ${added} of ${items.length} from ${file.name}. The wheel holds up to ${MAX_OPTIONS}.`);
   }
 
-  $('wh-file').addEventListener('change', (e) => {
-    loadFile(e.target.files[0]);
-    e.target.value = ''; // so the same file can be picked again
-  });
-
-  // drag a file onto the options box
-  const drop = $('wh-drop');
-  ['dragenter', 'dragover'].forEach((t) =>
-    drop.addEventListener(t, (e) => {
-      if (![...e.dataTransfer.types].includes('Files')) return;
-      e.preventDefault();
-      drop.classList.add('is-drag');
-    })
-  );
-  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-drag')));
-  drop.addEventListener('drop', (e) => {
-    if (!e.dataTransfer.files.length) return;
-    e.preventDefault();
-    loadFile(e.dataTransfer.files[0]);
-  });
+  bindUpload($('wh-file'), $('wh-drop'), loadFile);
 
   $('wh-add').addEventListener('submit', (e) => {
     e.preventDefault();

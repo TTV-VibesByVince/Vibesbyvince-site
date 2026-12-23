@@ -272,6 +272,10 @@ tab button (shows a "soon" tag) and a "Coming soon" panel.
   slices get too thin for names, the names are left off the wheel. A list can also be uploaded
   (or dropped) as a `.txt` (one per line) or `.csv` (first column); the file
   is read in the browser and never uploaded anywhere.
+- **Raffle**: `js/streamers-raffle.js` draws giveaway winners from up to
+  10,000 names (typed, pasted or uploaded). Same rule as the Wheel: the
+  winner is picked first, then the names roll to it. `js/streamers-list.js`
+  holds what both tools share: the random picker and the file reader.
 - **Guest Cam**: `js/streamers-guestcam.js` makes two links (guest
   `?push=ID&password=PW&webcam`, OBS `?view=ID&password=PW&cleanoutput`)
   with a random ID and password made in the browser. They open our own copy
