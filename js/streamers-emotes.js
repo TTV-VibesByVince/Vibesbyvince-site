@@ -371,52 +371,7 @@
 
   /* ---------- saving ---------- */
 
-  const CRC = Uint32Array.from({ length: 256 }, (_, n) => {
-    for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
-    return n;
-  });
-  function crc32(data) {
-    let c = 0xffffffff;
-    for (const b of data) c = CRC[(c ^ b) & 255] ^ (c >>> 8);
-    return (c ^ 0xffffffff) >>> 0;
-  }
-
-  // A plain .zip without compression: PNGs are already compressed.
-  // files: [{ name (letters, numbers and dashes), data }]
-  function zip(files) {
-    const parts = [];
-    const index = [];
-    let at = 0;
-    const now = new Date();
-    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
-    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-    for (const { name, data } of files) {
-      const label = new TextEncoder().encode(name);
-      const info = new DataView(new ArrayBuffer(26)); // the part both headers share
-      [[0, 20], [2, 0], [4, 0], [6, time], [8, date]].forEach(([o, v]) => info.setUint16(o, v, true));
-      [[10, crc32(data)], [14, data.length], [18, data.length]].forEach(([o, v]) => info.setUint32(o, v, true));
-      info.setUint16(22, label.length, true);
-      const shared = new Uint8Array(info.buffer);
-      parts.push(Uint8Array.of(0x50, 0x4b, 3, 4), shared, label, data);
-
-      const tail = new DataView(new ArrayBuffer(14));
-      tail.setUint32(10, at, true);
-      index.push(Uint8Array.of(0x50, 0x4b, 1, 2, 20, 0), shared, new Uint8Array(tail.buffer).subarray(0, 14), label);
-      at += 30 + label.length + data.length;
-    }
-    const size = index.reduce((n, p) => n + p.length, 0);
-    const end = new DataView(new ArrayBuffer(22));
-    end.setUint32(0, 0x06054b50, true);
-    end.setUint16(8, files.length, true);
-    end.setUint16(10, files.length, true);
-    end.setUint32(12, size, true);
-    end.setUint32(16, at, true);
-    return new Blob([...parts, ...index, end], { type: 'application/zip' });
-  }
-
-  const png = (c) => new Promise((ok, no) => { c.toBlob((b) => (b ? b.arrayBuffer().then((a) => ok(new Uint8Array(a)), no) : no(new Error('no image'))), 'image/png'); });
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-  const title = () => slug(state.name) || KINDS[picked('em-kind')].file;
+  const title = () => TB.slug(state.name).slice(0, 40) || KINDS[picked('em-kind')].file;
 
   async function save(work) {
     update(); // whatever was changed last
@@ -434,15 +389,8 @@
   });
   $('em-save').addEventListener('click', () => save(async () => {
     if (made.length === 1) return TB.download(made[0], [title()]);
-    const files = await Promise.all(made.map(async (c) => ({ name: `${title()}-${c.width}x${c.width}.png`, data: await png(c) })));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(zip(files));
-    a.download = `${title()}-${KINDS[picked('em-kind')].file}-sizes.zip`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    return `${a.download}. Open it to get your ${files.length} pictures`;
+    const files = await Promise.all(made.map(async (c) => ({ name: `${title()}-${c.width}x${c.width}.png`, data: await TB.png(c) })));
+    return `${TB.downloadZip(files, `${title()}-${KINDS[picked('em-kind')].file}-sizes.zip`)}. Open it to get your ${files.length} pictures`;
   }));
 
   update();
